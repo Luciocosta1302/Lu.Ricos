@@ -458,3 +458,38 @@ html.is-natal:has(.header.is-hidden) .natal-strip { transform: translateY(-100%)
   .hd-snow i svg { animation: none; }
   .hd-tree { filter: none; opacity: .3; }
 }
+
+/* ---------- Anúncios de Natal: as artes da campanha como cartazes ----------
+   Fundo grafite com grão (os cartazes são vermelhos), três colunas também no celular, para a seção não crescer;
+   o toque abre a arte grande num <dialog>. */
+.xa { position: relative; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(80% 70% at 50% 0%, #26090e 0%, #141012 60%, #0d0c0d 100%); color: var(--x-off); }
+.xa .sec-head { border-color: rgba(233, 231, 226, .18); }
+.xa .sec-head .label { color: var(--x-gold); display: inline-flex; gap: .5rem; align-items: center; }
+.xa-hint { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: rgba(233, 231, 226, .55); align-self: end; }
+.xa-row { max-width: 1060px; margin-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.6rem, 2.4vw, 2.4rem); padding-top: clamp(1.4rem, 3vw, 2.6rem); }
+.xa-item { margin: 0; min-width: 0; display: grid; gap: .8rem; }
+.xa-open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .5); outline: 1px solid rgba(197, 161, 107, .35); outline-offset: 6px; transition: transform .5s var(--ease-out), outline-color .4s; }
+.xa-open img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xa-open:hover, .xa-open:focus-visible { transform: translateY(-4px); outline-color: rgba(197, 161, 107, .9); }
+.xa-item figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+.xa-item figcaption b { font-family: var(--font-display); font-stretch: 112%; text-transform: uppercase; font-size: clamp(.72rem, 1.1vw, .95rem); letter-spacing: -.005em; }
+.xa-item .link { color: var(--x-off); font-size: 11px; }
+.xa-note { margin-top: clamp(1.2rem, 2.4vw, 2rem); font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: rgba(233, 231, 226, .45); }
+.xa-box { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100dvh; display: none; place-items: center; }
+.xa-box[open] { display: grid; }
+.xa-box::backdrop { background: rgba(10, 8, 9, .92); backdrop-filter: blur(4px); }
+.xa-box img { max-width: min(92vw, 640px); max-height: 88dvh; width: auto; height: auto; box-shadow: 0 40px 80px rgba(0, 0, 0, .6); }
+.xa-x, .xa-nav { position: fixed; border: 0; background: rgba(233, 231, 226, .12); color: var(--x-off); width: 48px; height: 48px; border-radius: 50%; font-size: 26px; line-height: 1; cursor: pointer; }
+.xa-x { top: 16px; right: 16px; }
+.xa-nav { top: 50%; transform: translateY(-50%); } .xa-prev { left: 12px; } .xa-next { right: 12px; }
+.xa-x:hover, .xa-nav:hover { background: rgba(233, 231, 226, .24); }
+@media (max-width: 860px) {
+  .xa-hint { display: none; }
+  .xa-item { gap: .5rem; }
+  .xa-item figcaption { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .xa-item figcaption b { font-size: 10.5px; line-height: 1.15; }
+  .xa-item .link { font-size: 9.5px; }
+  .xa-open { outline-offset: 3px; box-shadow: 0 14px 26px rgba(0, 0, 0, .45); }
+  .xa-nav { top: auto; bottom: 18px; transform: none; } .xa-prev { left: calc(50% - 60px); } .xa-next { right: calc(50% - 60px); }
+}
