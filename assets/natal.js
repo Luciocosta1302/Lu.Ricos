@@ -282,7 +282,7 @@
     const pauseOffscreen = () => {
       if (!('IntersectionObserver' in window)) return;
       const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('k-paused', !e.isIntersecting)), { rootMargin: '120px 0px' });
-      $$('.xh, .xg, .xs, .xb, .natal-foot, .natal-cols, .natal-thanks, [data-natal], .k-headdeco').forEach(el => io.observe(el));
+      $$('.xh, .xg, .xs, .xb, .xa, .natal-foot, .natal-cols, .natal-thanks, [data-natal], .k-headdeco').forEach(el => io.observe(el));
     };
     setTimeout(pauseOffscreen, 0);
     if (page === 'loja') { headDeco($('main > .page-head')); $('main > .page-head').insertAdjacentHTML('afterend', `<div class="wrap natal-mini-wrap">${miniBanner(`Os relógios da vitrine para dar de presente. ${prazoTxt}`, 'index.html#presentes', 'Ver o guia de presentes')}</div>`); }
@@ -377,8 +377,36 @@
           <span class="k-float xb-s1">${star()}</span><span class="k-float xb-s2">${star()}</span><span class="k-float xb-s3">${star('silver')}</span>
         </div>`}</div></section>`;
 
-      after.insertAdjacentHTML('afterend', guia + selecao + banner);
+      // Anúncios de Natal: as artes da campanha, como numa vitrine de cartazes. Toque abre a arte grande.
+      const anuncioPic = src => `src="${src.replace(/\.jpg$/, '-600.jpg')}" srcset="${src.replace(/\.jpg$/, '-600.webp')} 540w, ${src.replace(/\.jpg$/, '.webp')} 1086w" sizes="(max-width: 860px) 33vw, 30vw"`;
+      const AN = (N.anuncios || []).map(a => ({ ...a, ps: a.ids.map(LR.byId) })).filter(a => a.ps.every(p => p && p.status !== 'esgotado'));
+      const anuncios = AN.length ? `<section class="section xa" aria-labelledby="xa-title"><div class="wrap">
+        <header class="sec-head"><span class="label"><i class="k-mini-star"></i> ${esc(N.campanha)} · Anúncios</span>
+          <h2 class="display display-m" id="xa-title">Em cartaz<br>neste Natal.</h2>
+          <span class="xa-hint">Clique para ver grande</span></header>
+        <div class="xa-row">${AN.map((a, i) => { const one = a.ps.length === 1;
+          return `<figure class="xa-item" data-reveal style="--d:${i * .08}s">
+            <button class="xa-open" type="button" data-xa="${i}" aria-label="Ver o anúncio ${esc(a.titulo)} em tamanho grande">
+              <img ${anuncioPic(a.imagem)} width="540" height="720" alt="Anúncio LU.RICOS: ${esc(a.titulo)} (${esc(a.ps.map(p => p.name).join(', '))})" loading="lazy" decoding="async"></button>
+            <figcaption><b>${esc(a.titulo)}</b><a class="link" href="${one ? LR.url.product(a.ps[0]) : 'loja.html'}">${one ? 'Ver o relógio' : 'Ver os relógios'} <span class="arrow">→</span></a></figcaption></figure>`; }).join('')}</div>
+        <p class="xa-note">Arte de campanha. Os relógios são os mesmos das fotos reais de cada página.</p></div>
+        <dialog class="xa-box" aria-label="Anúncio em tamanho grande"><button class="xa-x" type="button" aria-label="Fechar">×</button>
+          <button class="xa-nav xa-prev" type="button" aria-label="Anúncio anterior">‹</button><img alt="" decoding="async"><button class="xa-nav xa-next" type="button" aria-label="Próximo anúncio">›</button></dialog></section>` : '';
+
+      after.insertAdjacentHTML('afterend', guia + selecao + banner + anuncios);
       particles($('.xb'), { luzes: 8, neve: 40 }, reduced);
+      (function anunciosBox() {
+        const box = $('.xa-box'); if (!box || !box.showModal) return;
+        const img = $('img', box); let cur = 0;
+        const show = i => { cur = (i + AN.length) % AN.length; const a = AN[cur]; img.src = a.imagem.replace(/\.jpg$/, '.webp'); img.alt = `Anúncio LU.RICOS: ${a.titulo}`; };
+        $$('.xa-open').forEach(b => b.addEventListener('click', () => { show(+b.dataset.xa); box.showModal(); }));
+        $('.xa-x', box).addEventListener('click', () => box.close());
+        $('.xa-prev', box).addEventListener('click', () => show(cur - 1));
+        $('.xa-next', box).addEventListener('click', () => show(cur + 1));
+        box.addEventListener('click', e => { if (e.target === box) box.close(); });
+        box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+        $$('.xa-prev, .xa-next', box).forEach(b => { b.hidden = AN.length < 2; });
+      })();
       chegando();
     }
 

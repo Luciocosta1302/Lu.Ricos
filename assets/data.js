@@ -156,6 +156,13 @@ LR.natal = {
   ],
   // arte da faixa "Não deixe para a última hora"
   bannerArte: { id: 'pablo-raez-colmeia-branco', imagem: 'assets/img/natal/campanha/colmeia-branco.jpg' },
+  // anúncios da campanha (artes do dono da loja), na seção "Anúncios de Natal" da home.
+  // Cada um só aparece se todos os relógios dele estiverem à venda. Só entram artes em que o relógio é igual ao real.
+  anuncios: [
+    { imagem: 'assets/img/natal/anuncios/riviera-redoma.jpg', titulo: 'Natal na redoma', ids: ['technos-riviera'] },
+    { imagem: 'assets/img/natal/anuncios/tres-relogios.jpg', titulo: 'Tempo de presentear', ids: ['pablo-raez-rosa-dos-ventos', 'technos-riviera', 'pablo-raez-esmeralda'] },
+    { imagem: 'assets/img/natal/anuncios/riviera-classico.jpg', titulo: 'Clássico e atemporal', ids: ['technos-riviera'] },
+  ],
   // seleção de Natal: relógios em mini vitrines (plataforma + cúpula de vidro). Recorte: 600 × 828, mostrador no centro
   selecao: [
     { id: 'technos-riviera', recorte: 'assets/img/natal/vitrine/riviera.webp' },
