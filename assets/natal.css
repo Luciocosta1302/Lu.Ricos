@@ -493,3 +493,5 @@ html.is-natal:has(.header.is-hidden) .natal-strip { transform: translateY(-100%)
   .xa-open { outline-offset: 3px; box-shadow: 0 14px 26px rgba(0, 0, 0, .45); }
   .xa-nav { top: auto; bottom: 18px; transform: none; } .xa-prev { left: calc(50% - 60px); } .xa-next { right: calc(50% - 60px); }
 }
+/* botão do banner sempre acima da arte e da neve */
+.xb-btn { position: relative; z-index: 4; }
