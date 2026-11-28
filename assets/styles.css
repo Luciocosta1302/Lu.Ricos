@@ -853,3 +853,11 @@ html.from-transition .transition::after { transform: scale(1); }
 
 /* em colunas estreitas (coleções, sobre), o título desce um nível da escala */
 .col-text .display-l, .splitsec .display-l { font-size: clamp(1.78rem, 4.2vw, 4.24rem); }
+
+/* Telas de toque: sem o preenchimento que sobe no hover (não existe hover no dedo).
+   Esse ::before animado, recortado pelo canto arredondado, fazia o Chrome do Android
+   deixar de pintar parte do botão em seções com fundo texturizado. */
+@media (hover: none), (pointer: coarse) {
+  .btn { overflow: visible; isolation: auto; }
+  .btn::before { display: none; }
+}
