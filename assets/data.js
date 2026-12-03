@@ -545,7 +545,8 @@ LR.products = [
     "status": "disponivel",
     "badge": "Seminovo",
     "images": [
-      "assets/img/relogios/casio-digital-prateado-01.jpg"
+      "assets/img/relogios/casio-digital-prateado-01.jpg",
+      "assets/img/relogios/casio-digital-prateado-02.jpg"
     ],
     "colors": [
       "Branco"
