@@ -17,15 +17,16 @@
 - [Pablo Raez Romano](https://storeluricos.netlify.app/relogio-pablo-raez-romano.html): Preto · couro preto. R$ 129,99. Disponível.
 - [Pablo Raez Esmeralda](https://storeluricos.netlify.app/relogio-pablo-raez-esmeralda.html): Verde · pulseira integrada. R$ 159,99. Disponível.
 - [Sunlifex Cronógrafo](https://storeluricos.netlify.app/relogio-sunlifex-cronografo.html): Prata · visual cronógrafo. R$ 199,99. Disponível.
-- [Saint Germain Boxy Bicolor](https://storeluricos.netlify.app/relogio-saint-germain-boxy-bicolor.html): Quadrado · dourado · pulseira bicolor. R$ 299,90. Disponível.
+- [Saint Germain Boxy Bicolor](https://storeluricos.netlify.app/relogio-saint-germain-boxy-bicolor.html): Quadrado · bicolor · ponteiros azuis. R$ 299,90. Disponível.
 - [Saint Germain Mini Belle Gold](https://storeluricos.netlify.app/relogio-saint-germain-mini-belle-gold.html): Dourado · 24 mm · pulseira de elos. R$ 299,90. Disponível.
 - [Saint Germain Mini Belle Silver](https://storeluricos.netlify.app/relogio-saint-germain-mini-belle-silver.html): Prateado · 24 mm · pulseira de elos. R$ 279,90. Disponível.
 - [Saint Germain Vintage Amber](https://storeluricos.netlify.app/relogio-saint-germain-vintage-amber.html): Creme · dourado · pulseira croco marrom. R$ 269,90. Disponível.
+- [Saint Germain Houston](https://storeluricos.netlify.app/relogio-saint-germain-houston.html): Preto · 40 mm · pulseira de malha. R$ 239,90. Disponível.
 
 ## Páginas
 
 - [Vitrine](https://storeluricos.netlify.app/loja.html): todos os relógios com foto, preço e filtros por pulseira.
-- [Coleções](https://storeluricos.netlify.app/colecoes.html): Technos Riviera, Pulseira de aço, Pulseira de couro, Femininos.
+- [Coleções](https://storeluricos.netlify.app/colecoes.html): Technos Riviera, Pulseira de aço, Pulseira de couro, Saint Germain.
 - [Sobre](https://storeluricos.netlify.app/sobre.html): quem é a loja e como funciona a compra.
 - [Contato e perguntas frequentes](https://storeluricos.netlify.app/contato.html): atendimento, compra, cuidados e uso na água.
 

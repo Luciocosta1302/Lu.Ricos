@@ -419,7 +419,7 @@
       const pz = $('[data-natal-prazo]', sec); if (pz && prazo) pz.innerHTML = `<b>Em Marabá, peça até ${prazo} para receber antes do Natal</b> · `;
       if (!$('.k-bolas', sec)) sec.insertAdjacentHTML('afterbegin', `<div class="k-bolas" aria-hidden="true">${elImg('bolas', 'k-bolas-img', 240, 587)}</div>`);
       const venda = LR.products.filter(p => p.status !== 'esgotado');
-      const paraEla = p => p.collection === 'feminino'; // coleção feminina vai para "Para ela"
+      const paraEla = p => p.para === 'ela'; // campo "para" do produto (painel: Público)
       const tile = (c, i) => `<article class="pcard is-chegando" data-reveal style="--d:${(i % 4) * .08}s">
         <div class="pcard-media"><img class="main" ${pic(c.img, CARD_SIZES)} alt="${esc(c.name)}" loading="lazy">
           <span class="pcard-badge is-signal">Chega para o Natal</span><span class="pcard-note">Foto do fornecedor</span>
@@ -451,7 +451,7 @@
     function colecoes() {
       const head = $('main > .page-head'); headDeco(head);
       if (!head || $('.natal-cols')) return;
-      const cols = LR.collections.map(c => ({ c, quem: { technos: 'Para surpreender', aco: 'Para o dia a dia', couro: 'Para quem gosta do clássico', feminino: 'Para ela' }[c.slug] || '' }));
+      const cols = LR.collections.map(c => ({ c, quem: { technos: 'Para surpreender', aco: 'Para o dia a dia', couro: 'Para quem gosta do clássico', 'saint-germain': 'Novidade' }[c.slug] || '' }));
       head.insertAdjacentHTML('afterend', `<section class="natal-cols" aria-label="Coleções de Natal"><div class="wrap natal-cols-in">
         <div class="natal-cols-copy"><span class="label"><i class="k-mini-star"></i> ${esc(N.campanha)}</span><p class="natal-cols-title">Uma coleção<br>para cada presente.</p>${prazoTxt ? `<p class="natal-cols-fact">${esc(prazoTxt)}</p>` : ''}</div>
         <ul class="natal-cols-list">${cols.map(({ c, quem }) => `<li><a href="#${c.slug}"><span class="label">${esc(quem)}</span><b>${esc(c.name)}</b><span class="arrow">→</span></a></li>`).join('')}</ul>

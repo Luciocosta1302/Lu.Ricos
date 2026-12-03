@@ -18,6 +18,8 @@ export const STATUS = ['disponivel', 'esgotado', 'encomenda'];
    verificada: procedência confirmada (nota, garantia, número de série…)
    nao_se_aplica: peça sem marca de terceiros a verificar */
 export const VERIFICACAO = ['nao_informada', 'pendente', 'verificada', 'nao_se_aplica'];
+/** Público do relógio no filtro "Para ele / Para ela" do Natal. Vazio: entra em "Para ele". */
+export const PARA = ['ela', 'ele'];
 export const PODE_PUBLICAR = v => (v || 'nao_informada') !== 'pendente';
 
 export class ErroValidacao extends Error {
@@ -63,7 +65,7 @@ export function proximoCodigo(produtos) {
 /**
  * Valida e normaliza um produto vindo do painel. Mantém a mesma estrutura dos produtos já
  * cadastrados (id, stock, escolha, code, brand, name, subtitle, collection, category, price,
- * status, badge, images, colors, sizes, desc, specs) e acrescenta verificacao/verificacaoNota.
+ * status, badge, images, colors, sizes, desc, para, specs) e acrescenta verificacao/verificacaoNota.
  */
 export function validarProduto(entrada, { colecoes = [], produtos = [] } = {}) {
   const e = entrada || {}, erros = [];
@@ -102,6 +104,7 @@ export function validarProduto(entrada, { colecoes = [], produtos = [] } = {}) {
     colors: (Array.isArray(e.colors) ? e.colors : String(e.colors || '').split(',')).map(c => texto(c, 30)).filter(Boolean),
     sizes: ['Único'],
     desc: texto(e.desc, 900),
+    ...(PARA.includes(e.para) ? { para: e.para } : {}),
     specs,
     verificacao,
     verificacaoNota: texto(e.verificacaoNota, 300),

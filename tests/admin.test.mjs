@@ -80,6 +80,9 @@ test('valida produto: campos obrigatórios, coleção, fotos e id único', () =>
   assert.equal(p.verificacao, 'nao_informada');
   assert.equal(p.code, proximoCodigo(CAT.products));
   assert.deepEqual(p.colors, ['Preto']);
+  assert.equal(p.para, undefined, 'sem público, o campo não é gravado');
+  assert.equal(validarProduto(novo({ para: 'ela' }), { colecoes: CAT.collections, produtos: CAT.products }).para, 'ela');
+  assert.equal(validarProduto(novo({ para: 'todos' }), { colecoes: CAT.collections, produtos: CAT.products }).para, undefined);
 });
 
 test('aplica alterações: pendente de verificação e rascunho não vão para a vitrine', () => {
