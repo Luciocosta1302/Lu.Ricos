@@ -55,80 +55,294 @@ LR.collections = [
 // stock: unidades que você tem. 1 mostra "Peça única", 2 ou 3 mostram "Últimas N unidades".
 //        Quando vender, diminua aqui; em 0, troque o status para 'esgotado'.
 // escolha: frase que aparece no carrinho ("Boa escolha: …") para confirmar a decisão.
+// @catalogo:inicio — bloco mantido pelo painel /admin. Pode editar à mão, mas mantenha JSON válido.
 LR.products = [
   {
-    id: 'technos-riviera', stock: 1, escolha: 'o mostrador azul muda de tom com a luz, e ele ainda mostra dia e data.', code: 'LR-01', brand: 'Technos',
-    name: 'Technos Riviera', subtitle: 'Azul e dourado · pulseira bicolor',
-    collection: 'technos', category: 'Aço', price: 799.99, status: 'disponivel', badge: 'Destaque',
-    images: [IMG + 'riviera-02.jpg', IMG + 'riviera-01.jpg', IMG + 'riviera-03.jpg'],
-    colors: ['Azul'], sizes: ['Único'],
-    desc: 'Mostrador azul com acabamento solar, que muda de tom conforme a luz. Índices e ponteiros dourados, luneta canelada dourada e pulseira em aço bicolor, prata e dourado. Mostra o dia da semana e a data.',
-    specs: { 'Marca': 'Technos', 'Linha': 'Riviera', 'Mostrador': 'Azul solar, índices dourados', 'Luneta': 'Canelada, dourada', 'Funções': 'Horas, minutos, segundos, dia da semana e data', 'Máquina': 'Japonesa', 'Resistência à água': '50 m', 'Pulseira': 'Aço bicolor, prata e dourado' },
+    "id": "technos-riviera",
+    "stock": 1,
+    "escolha": "o mostrador azul muda de tom com a luz, e ele ainda mostra dia e data.",
+    "code": "LR-01",
+    "brand": "Technos",
+    "name": "Technos Riviera",
+    "subtitle": "Azul e dourado · pulseira bicolor",
+    "collection": "technos",
+    "category": "Aço",
+    "price": 799.99,
+    "status": "disponivel",
+    "badge": "Destaque",
+    "images": [
+      "assets/img/relogios/riviera-02.jpg",
+      "assets/img/relogios/riviera-01.jpg",
+      "assets/img/relogios/riviera-03.jpg"
+    ],
+    "colors": [
+      "Azul"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mostrador azul com acabamento solar, que muda de tom conforme a luz. Índices e ponteiros dourados, luneta canelada dourada e pulseira em aço bicolor, prata e dourado. Mostra o dia da semana e a data.",
+    "specs": {
+      "Marca": "Technos",
+      "Linha": "Riviera",
+      "Mostrador": "Azul solar, índices dourados",
+      "Luneta": "Canelada, dourada",
+      "Funções": "Horas, minutos, segundos, dia da semana e data",
+      "Máquina": "Japonesa",
+      "Resistência à água": "50 m",
+      "Pulseira": "Aço bicolor, prata e dourado"
+    }
   },
   {
-    id: 'pablo-raez-colmeia', stock: 2, escolha: 'o relevo em colmeia aparece a cada reflexo do mostrador.', code: 'LR-02', brand: 'Pablo Raez',
-    name: 'Pablo Raez Colmeia', subtitle: 'Azul gelo · pulseira de aço',
-    collection: 'aco', category: 'Aço', price: 159.99, status: 'disponivel', badge: '',
-    images: [IMG + 'colmeia-01.jpg', IMG + 'colmeia-02.jpg', IMG + 'colmeia-03.jpg', IMG + 'colmeia-04.jpg'],
-    colors: ['Azul gelo'], sizes: ['Único'],
-    desc: 'Mostrador azul gelo com relevo em colmeia que aparece em cada reflexo. Algarismos aplicados no 12, 6 e 9, luneta trabalhada em relevo e pulseira de aço prateada. Tem data às 3 horas.',
-    specs: { 'Marca': 'Pablo Raez', 'Mostrador': 'Azul gelo, relevo em colmeia', 'Luneta': 'Prateada, trabalhada em relevo', 'Funções': 'Horas, minutos, segundos e data', 'Movimento': 'Quartzo', 'Resistência à água': 'Water resistant (respingos)', 'Pulseira': 'Aço prateado' },
+    "id": "pablo-raez-colmeia",
+    "stock": 2,
+    "escolha": "o relevo em colmeia aparece a cada reflexo do mostrador.",
+    "code": "LR-02",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Colmeia",
+    "subtitle": "Azul gelo · pulseira de aço",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 159.99,
+    "status": "disponivel",
+    "badge": "",
+    "images": [
+      "assets/img/relogios/colmeia-01.jpg",
+      "assets/img/relogios/colmeia-02.jpg",
+      "assets/img/relogios/colmeia-03.jpg",
+      "assets/img/relogios/colmeia-04.jpg"
+    ],
+    "colors": [
+      "Azul gelo"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mostrador azul gelo com relevo em colmeia que aparece em cada reflexo. Algarismos aplicados no 12, 6 e 9, luneta trabalhada em relevo e pulseira de aço prateada. Tem data às 3 horas.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Mostrador": "Azul gelo, relevo em colmeia",
+      "Luneta": "Prateada, trabalhada em relevo",
+      "Funções": "Horas, minutos, segundos e data",
+      "Movimento": "Quartzo",
+      "Resistência à água": "Water resistant (respingos)",
+      "Pulseira": "Aço prateado"
+    }
   },
   {
-    id: 'pablo-raez-colmeia-branco', stock: 0, escolha: 'o branco com relevo em colmeia combina com qualquer roupa.', code: 'LR-08', brand: 'Pablo Raez',
-    name: 'Pablo Raez Colmeia', subtitle: 'Branco · pulseira de aço',
-    collection: 'aco', category: 'Aço', price: 159.99, status: 'esgotado', badge: '',
-    images: [IMG + 'colmeia-branco-01.jpg', IMG + 'colmeia-branco-02.jpg', IMG + 'colmeia-branco-03.jpg', IMG + 'colmeia-branco-04.jpg'],
-    colors: ['Branco'], sizes: ['Único'],
-    desc: 'Mesmo relevo em colmeia, agora em branco. Algarismos aplicados no 12, 6 e 9, luneta trabalhada em relevo e pulseira de aço prateada. Tem data às 3 horas.',
-    specs: { 'Marca': 'Pablo Raez', 'Mostrador': 'Branco, relevo em colmeia', 'Luneta': 'Prateada, trabalhada em relevo', 'Funções': 'Horas, minutos, segundos e data', 'Movimento': 'Quartzo', 'Resistência à água': 'Water resistant (respingos)', 'Pulseira': 'Aço prateado' },
+    "id": "pablo-raez-colmeia-branco",
+    "stock": 0,
+    "escolha": "o branco com relevo em colmeia combina com qualquer roupa.",
+    "code": "LR-08",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Colmeia",
+    "subtitle": "Branco · pulseira de aço",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 159.99,
+    "status": "esgotado",
+    "badge": "",
+    "images": [
+      "assets/img/relogios/colmeia-branco-01.jpg",
+      "assets/img/relogios/colmeia-branco-02.jpg",
+      "assets/img/relogios/colmeia-branco-03.jpg",
+      "assets/img/relogios/colmeia-branco-04.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mesmo relevo em colmeia, agora em branco. Algarismos aplicados no 12, 6 e 9, luneta trabalhada em relevo e pulseira de aço prateada. Tem data às 3 horas.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Mostrador": "Branco, relevo em colmeia",
+      "Luneta": "Prateada, trabalhada em relevo",
+      "Funções": "Horas, minutos, segundos e data",
+      "Movimento": "Quartzo",
+      "Resistência à água": "Water resistant (respingos)",
+      "Pulseira": "Aço prateado"
+    }
   },
   {
-    id: 'pablo-raez-classico', stock: 0, escolha: 'limpo, com pulseira de aço, combina com tudo.', code: 'LR-03', brand: 'Pablo Raez',
-    name: 'Pablo Raez Clássico', subtitle: 'Branco · pulseira de aço',
-    collection: 'aco', category: 'Aço', price: 159.99, status: 'esgotado', badge: '',
-    images: [IMG + 'classico-01.jpg', IMG + 'classico-02.jpg', IMG + 'classico-03.jpg', IMG + 'classico-04.jpg', IMG + 'classico-05.jpg'],
-    colors: ['Branco'], sizes: ['Único'],
-    desc: 'Mostrador branco com textura em linhas verticais, índices em bastão e minuteria numerada de 5 em 5. Caixa polida e pulseira de aço prateada. Um relógio limpo, que combina com tudo. Tem data às 3 horas.',
-    specs: { 'Marca': 'Pablo Raez', 'Mostrador': 'Branco, textura vertical', 'Índices': 'Bastão, com minuteria numerada', 'Funções': 'Horas, minutos, segundos e data', 'Pulseira': 'Aço prateado' },
+    "id": "pablo-raez-classico",
+    "stock": 0,
+    "escolha": "limpo, com pulseira de aço, combina com tudo.",
+    "code": "LR-03",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Clássico",
+    "subtitle": "Branco · pulseira de aço",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 159.99,
+    "status": "esgotado",
+    "badge": "",
+    "images": [
+      "assets/img/relogios/classico-01.jpg",
+      "assets/img/relogios/classico-02.jpg",
+      "assets/img/relogios/classico-03.jpg",
+      "assets/img/relogios/classico-04.jpg",
+      "assets/img/relogios/classico-05.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mostrador branco com textura em linhas verticais, índices em bastão e minuteria numerada de 5 em 5. Caixa polida e pulseira de aço prateada. Um relógio limpo, que combina com tudo. Tem data às 3 horas.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Mostrador": "Branco, textura vertical",
+      "Índices": "Bastão, com minuteria numerada",
+      "Funções": "Horas, minutos, segundos e data",
+      "Pulseira": "Aço prateado"
+    }
   },
   {
-    id: 'pablo-raez-rosa-dos-ventos', stock: 1, escolha: 'a rosa dos ventos em relevo e o couro croco chamam atenção sem exagero.', code: 'LR-04', brand: 'Pablo Raez',
-    name: 'Pablo Raez Rosa dos Ventos', subtitle: 'Branco · couro marrom',
-    collection: 'couro', category: 'Couro', price: 129.99, status: 'disponivel', badge: '',
-    images: [IMG + 'rosa-01.jpg', IMG + 'rosa-02.jpg', IMG + 'rosa-03.jpg', IMG + 'rosa-04.jpg', IMG + 'rosa-06.jpg', IMG + 'rosa-05.jpg'],
-    colors: ['Branco'], sizes: ['Único'],
-    desc: 'Mostrador branco com uma rosa dos ventos em relevo no centro, escala de 24 horas e algarismos romanos. Caixa prateada e pulseira de couro marrom com textura croco e a marca gravada por dentro. Tem data às 3 horas.',
-    specs: { 'Marca': 'Pablo Raez', 'Mostrador': 'Branco, rosa dos ventos em relevo', 'Escalas': 'Algarismos romanos e 24 horas', 'Funções': 'Horas, minutos, segundos e data', 'Movimento': 'Quartzo', 'Fundo': 'Aço inoxidável', 'Pulseira': 'Couro marrom, textura croco' },
+    "id": "pablo-raez-rosa-dos-ventos",
+    "stock": 1,
+    "escolha": "a rosa dos ventos em relevo e o couro croco chamam atenção sem exagero.",
+    "code": "LR-04",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Rosa dos Ventos",
+    "subtitle": "Branco · couro marrom",
+    "collection": "couro",
+    "category": "Couro",
+    "price": 129.99,
+    "status": "disponivel",
+    "badge": "",
+    "images": [
+      "assets/img/relogios/rosa-01.jpg",
+      "assets/img/relogios/rosa-02.jpg",
+      "assets/img/relogios/rosa-03.jpg",
+      "assets/img/relogios/rosa-04.jpg",
+      "assets/img/relogios/rosa-06.jpg",
+      "assets/img/relogios/rosa-05.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mostrador branco com uma rosa dos ventos em relevo no centro, escala de 24 horas e algarismos romanos. Caixa prateada e pulseira de couro marrom com textura croco e a marca gravada por dentro. Tem data às 3 horas.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Mostrador": "Branco, rosa dos ventos em relevo",
+      "Escalas": "Algarismos romanos e 24 horas",
+      "Funções": "Horas, minutos, segundos e data",
+      "Movimento": "Quartzo",
+      "Fundo": "Aço inoxidável",
+      "Pulseira": "Couro marrom, textura croco"
+    }
   },
   {
-    id: 'pablo-raez-romano', stock: 2, escolha: 'vai do trabalho ao casamento sem trocar de relógio.', code: 'LR-05', brand: 'Pablo Raez',
-    name: 'Pablo Raez Romano', subtitle: 'Preto · couro preto',
-    collection: 'couro', category: 'Couro', price: 129.99, status: 'disponivel', badge: '',
-    images: [IMG + 'romano-01.jpg'],
-    colors: ['Preto'], sizes: ['Único'],
-    desc: 'Mostrador preto com textura quadriculada e algarismos romanos prateados. Caixa polida e pulseira de couro preto com textura croco. Discreto e elegante, bom para o dia a dia e para ocasiões formais. Tem data às 3 horas.',
-    specs: { 'Marca': 'Pablo Raez', 'Mostrador': 'Preto, textura quadriculada', 'Escalas': 'Algarismos romanos', 'Funções': 'Horas, minutos, segundos e data', 'Movimento': 'Quartzo', 'Pulseira': 'Couro preto, textura croco' },
+    "id": "pablo-raez-romano",
+    "stock": 2,
+    "escolha": "vai do trabalho ao casamento sem trocar de relógio.",
+    "code": "LR-05",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Romano",
+    "subtitle": "Preto · couro preto",
+    "collection": "couro",
+    "category": "Couro",
+    "price": 129.99,
+    "status": "disponivel",
+    "badge": "",
+    "images": [
+      "assets/img/relogios/romano-01.jpg"
+    ],
+    "colors": [
+      "Preto"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mostrador preto com textura quadriculada e algarismos romanos prateados. Caixa polida e pulseira de couro preto com textura croco. Discreto e elegante, bom para o dia a dia e para ocasiões formais. Tem data às 3 horas.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Mostrador": "Preto, textura quadriculada",
+      "Escalas": "Algarismos romanos",
+      "Funções": "Horas, minutos, segundos e data",
+      "Movimento": "Quartzo",
+      "Pulseira": "Couro preto, textura croco"
+    }
   },
   {
-    id: 'pablo-raez-esmeralda', stock: 2, escolha: 'o verde com efeito solar muda de tom conforme a luz.', code: 'LR-06', brand: 'Pablo Raez',
-    name: 'Pablo Raez Esmeralda', subtitle: 'Verde · pulseira integrada',
-    collection: 'aco', category: 'Aço', price: 159.99, status: 'disponivel', badge: 'Novidade',
-    images: [IMG + 'verde-01.jpg', IMG + 'verde-02.jpg', IMG + 'verde-03.jpg', IMG + 'verde-04.jpg'],
-    colors: ['Verde'], sizes: ['Único'],
-    desc: 'Mostrador verde degradê com efeito solar, índices e ponteiros prateados. Caixa de aço com pulseira integrada, estilo esportivo-elegante. Mostra o dia da semana e a data.',
-    specs: { 'Marca': 'Pablo Raez', 'Mostrador': 'Verde degradê, efeito solar', 'Caixa': 'Aço, pulseira integrada', 'Funções': 'Horas, minutos, segundos, dia da semana e data', 'Movimento': 'Quartzo', 'Resistência à água': 'Water resistant 50 m', 'Pulseira': 'Aço, integrada à caixa' },
+    "id": "pablo-raez-esmeralda",
+    "stock": 2,
+    "escolha": "o verde com efeito solar muda de tom conforme a luz.",
+    "code": "LR-06",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Esmeralda",
+    "subtitle": "Verde · pulseira integrada",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 159.99,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/verde-01.jpg",
+      "assets/img/relogios/verde-02.jpg",
+      "assets/img/relogios/verde-03.jpg",
+      "assets/img/relogios/verde-04.jpg"
+    ],
+    "colors": [
+      "Verde"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mostrador verde degradê com efeito solar, índices e ponteiros prateados. Caixa de aço com pulseira integrada, estilo esportivo-elegante. Mostra o dia da semana e a data.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Mostrador": "Verde degradê, efeito solar",
+      "Caixa": "Aço, pulseira integrada",
+      "Funções": "Horas, minutos, segundos, dia da semana e data",
+      "Movimento": "Quartzo",
+      "Resistência à água": "Water resistant 50 m",
+      "Pulseira": "Aço, integrada à caixa"
+    }
   },
   {
-    id: 'sunlifex-cronografo', stock: 2, escolha: 'visual de cronógrafo, robusto, com data em janela própria.', code: 'LR-07', brand: 'Sunlifex',
-    name: 'Sunlifex Cronógrafo', subtitle: 'Prata · visual cronógrafo',
-    collection: 'aco', category: 'Aço', price: 199.99, status: 'disponivel', badge: 'Novidade',
-    images: [IMG + 'sunlifex-01.jpg', IMG + 'sunlifex-02.jpg', IMG + 'sunlifex-03.jpg', IMG + 'sunlifex-04.jpg'],
-    colors: ['Prata'], sizes: ['Único'],
-    desc: 'Mostrador prata com três sub-mostradores em estilo cronógrafo e escala na luneta. Caixa e pulseira de aço prateado, com data em janela própria. Visual técnico, para quem gosta de um relógio mais robusto.',
-    specs: { 'Marca': 'Sunlifex', 'Mostrador': 'Prata, com 3 sub-mostradores decorativos', 'Luneta': 'Prateada, com escala', 'Funções': 'Horas, minutos, segundos e data', 'Movimento': 'Quartzo', 'Pulseira': 'Aço prateado' },
-  },
+    "id": "sunlifex-cronografo",
+    "stock": 2,
+    "escolha": "visual de cronógrafo, robusto, com data em janela própria.",
+    "code": "LR-07",
+    "brand": "Sunlifex",
+    "name": "Sunlifex Cronógrafo",
+    "subtitle": "Prata · visual cronógrafo",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 199.99,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/sunlifex-01.jpg",
+      "assets/img/relogios/sunlifex-02.jpg",
+      "assets/img/relogios/sunlifex-03.jpg",
+      "assets/img/relogios/sunlifex-04.jpg"
+    ],
+    "colors": [
+      "Prata"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mostrador prata com três sub-mostradores em estilo cronógrafo e escala na luneta. Caixa e pulseira de aço prateado, com data em janela própria. Visual técnico, para quem gosta de um relógio mais robusto.",
+    "specs": {
+      "Marca": "Sunlifex",
+      "Mostrador": "Prata, com 3 sub-mostradores decorativos",
+      "Luneta": "Prateada, com escala",
+      "Funções": "Horas, minutos, segundos e data",
+      "Movimento": "Quartzo",
+      "Pulseira": "Aço prateado"
+    }
+  }
 ];
+// @catalogo:fim
 
 // ---------- Natal ----------
 // ativo: true mostra a seção de Natal na home; depois do Natal, troque para false.

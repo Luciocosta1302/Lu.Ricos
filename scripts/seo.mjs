@@ -216,8 +216,9 @@ write('robots.txt', `# ${B.name}: buscadores e assistentes de IA podem ler o sit
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
-${bots.map(b => `User-agent: ${b}\nAllow: /\nDisallow: /api/`).join('\n\n')}
+${bots.map(b => `User-agent: ${b}\nAllow: /\nDisallow: /api/\nDisallow: /admin.html`).join('\n\n')}
 
 Sitemap: ${abs('sitemap.xml')}
 `);

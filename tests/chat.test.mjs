@@ -100,7 +100,8 @@ test('nenhuma ferramenta escreve: só leitura + sinalização de interface', () 
 
 /* ---------- 11. Preço/status muda durante a conversa ---------- */
 test('11. mudança de preço/status no data.js é refletida', async () => {
-  const changed = SOURCE.replace("price: 799.99, status: 'disponivel'", "price: 849.99, status: 'esgotado'");
+  // o bloco de produtos é JSON (mantido pelo painel /admin)
+  const changed = SOURCE.replace('"price": 799.99,\n    "status": "disponivel"', '"price": 849.99,\n    "status": "esgotado"');
   assert.notEqual(changed, SOURCE, 'o teste precisa encontrar o Technos Riviera no data.js');
   const c2 = parseCatalog(changed);
   const ex = createToolExecutor(c2);

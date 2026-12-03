@@ -2,45 +2,56 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
+Disallow: /admin.html
 
 Sitemap: https://storeluricos.netlify.app/sitemap.xml

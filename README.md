@@ -66,6 +66,35 @@ nessa pasta e acrescente um item em `LR.products`.
 
 **Cores e fontes:** variáveis em `:root` no começo de `assets/styles.css`.
 
+## Painel administrativo (`/admin.html`)
+
+Cadastro de relógios, estoque, preços, fotos e status de verificação, sem editar código.
+
+| O quê | Onde fica |
+| --- | --- |
+| Catálogo publicado | bloco `@catalogo:inicio … @catalogo:fim` de `assets/data.js` (JSON). Site, páginas geradas (`scripts/seo.mjs`) e assistente leem dali |
+| Rascunhos e fotos ainda não publicadas | Netlify Blobs (privado; no computador, pasta `.admin-data/`) |
+| Publicar | um commit no GitHub com `data.js` e as fotos; o Netlify recompila o site |
+
+- **Fotos:** recortadas em 3:4 no próprio aparelho, em quatro versões (1200 e 600 px, JPG e WebP), no mesmo padrão das demais.
+- **Verificação de procedência** (`verificacao`: `nao_informada`, `pendente`, `verificada`, `nao_se_aplica`, com observação): é interna e não aparece no site. Item `pendente` fica como rascunho e não é publicado.
+- **Produto já publicado:** o endereço (`id`) não muda. Preço, estoque, fotos e textos mudam. "Tirar da vitrine" remove na próxima publicação.
+- **Estoque 0:** vira `esgotado` automaticamente.
+- **Custo:** cada publicação gera um build no Netlify. Junte várias mudanças e publique uma vez.
+
+**Configuração no Netlify** (Site configuration → Environment variables):
+
+| Variável | Para quê |
+| --- | --- |
+| `ADMIN_PASSWORD` | senha do painel (sem ela, a API responde 503) |
+| `ADMIN_SECRET` | texto aleatório longo para assinar a sessão |
+| `GITHUB_TOKEN` | token *fine-grained* só deste repositório, permissão **Contents: Read and write**. Sem ele o painel salva rascunhos mas não publica |
+| `GITHUB_REPO` / `GITHUB_BRANCH` | padrão `Luciocosta1302/Lu.Ricos` / `main` |
+
+**No computador:** `npm run dev` e abra `http://localhost:8888/admin.html` (senha `admin`, ou `ADMIN_PASSWORD=...`). Publicar grava direto em `assets/`.
+
+Segurança: sessão em cookie `HttpOnly` + `SameSite=Strict` assinado (12 h), limite de 10 tentativas de login a cada 15 min por IP, cabeçalho próprio e mesma origem nas mudanças, fotos conferidas pela assinatura do arquivo, `noindex` e `robots.txt` no painel.
+
 ## Rodar localmente
 
 ```bash

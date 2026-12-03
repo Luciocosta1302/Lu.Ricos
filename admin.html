@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel · LU.RICOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@87.5,400;87.5,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/admin/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23111214'/><text x='44' y='66' font-size='44' font-weight='800' text-anchor='middle' fill='%23e9eae6' font-family='Helvetica,Arial' letter-spacing='-3'>LR</text><circle cx='80' cy='62' r='7' fill='%23cc2744'/></svg>">
+</head>
+<body>
+  <!-- Entrar -->
+  <main class="login" data-view="login" hidden>
+    <form class="login-box" data-form="login">
+      <p class="logo">LU<i></i>RICOS</p>
+      <p class="mono">Painel administrativo</p>
+      <label>Senha <input type="password" name="senha" autocomplete="current-password" required autofocus></label>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="msg" data-msg="login" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Painel -->
+  <div data-view="painel" hidden>
+    <header class="top">
+      <p class="logo">LU<i></i>RICOS <span class="mono">Painel</span></p>
+      <span class="chip" data-modo></span>
+      <div class="top-acoes">
+        <button class="btn" type="button" data-acao="publicar" disabled>Publicar <b data-n-publicar>0</b></button>
+        <button class="btn btn-ghost" type="button" data-acao="sair">Sair</button>
+      </div>
+    </header>
+
+    <section class="barra">
+      <input type="search" placeholder="Buscar por nome, marca ou código" data-busca aria-label="Buscar">
+      <div class="filtros" role="tablist" aria-label="Filtrar">
+        <button type="button" class="filtro is-on" data-filtro="todos">Todos <b></b></button>
+        <button type="button" class="filtro" data-filtro="vitrine">Na vitrine <b></b></button>
+        <button type="button" class="filtro" data-filtro="rascunho">Rascunhos <b></b></button>
+        <button type="button" class="filtro" data-filtro="alterado">Alterações a publicar <b></b></button>
+        <button type="button" class="filtro" data-filtro="pendente">Verificação pendente <b></b></button>
+        <button type="button" class="filtro" data-filtro="esgotado">Esgotados <b></b></button>
+      </div>
+      <button class="btn" type="button" data-acao="novo">+ Novo relógio</button>
+    </section>
+
+    <section class="lista" data-lista aria-live="polite"></section>
+    <p class="vazio mono" data-vazio hidden>Nada por aqui.</p>
+  </div>
+
+  <!-- Editor -->
+  <dialog class="editor" data-editor aria-label="Editar relógio">
+    <form data-form="produto" novalidate>
+      <header class="ed-top">
+        <div><p class="mono" data-ed-estado></p><h2 data-ed-titulo>Novo relógio</h2></div>
+        <button type="button" class="x" data-acao="fechar" aria-label="Fechar">×</button>
+      </header>
+
+      <div class="ed-corpo">
+        <fieldset>
+          <legend>Fotos <span class="mono">reais, a primeira é a capa · recorte 3:4</span></legend>
+          <div class="fotos" data-fotos></div>
+          <label class="btn btn-ghost foto-add">+ Adicionar fotos <input type="file" accept="image/*" multiple data-upload hidden></label>
+          <p class="mono dica" data-upload-msg></p>
+        </fieldset>
+
+        <fieldset class="grade">
+          <legend>Identificação</legend>
+          <label class="col-2">Nome <input name="name" required maxlength="80" placeholder="Ex.: Pablo Raez Colmeia"></label>
+          <label>Marca <input name="brand" required maxlength="40" list="marcas"></label>
+          <label>Código <input name="code" maxlength="12" placeholder="automático"></label>
+          <label class="col-2">Linha de apoio <input name="subtitle" maxlength="90" placeholder="Ex.: Azul gelo · pulseira de aço"></label>
+          <label>Coleção <select name="collection" data-colecoes></select></label>
+          <label>Categoria <input name="category" maxlength="30" list="categorias" placeholder="Aço, Couro…"></label>
+          <label>Cores <input name="colors" maxlength="80" placeholder="Separe por vírgula"></label>
+          <label>Selo <input name="badge" maxlength="24" placeholder="Ex.: Destaque, Novidade"></label>
+          <p class="mono dica col-2" data-endereco></p>
+        </fieldset>
+
+        <fieldset class="grade">
+          <legend>Preço e estoque</legend>
+          <label>Preço (R$) <input name="price" type="number" inputmode="decimal" min="0" step="0.01" required></label>
+          <label>Estoque <span class="passo"><button type="button" data-passo="-1" aria-label="Menos um">−</button><input name="stock" type="number" inputmode="numeric" min="0" max="999" step="1" required><button type="button" data-passo="1" aria-label="Mais um">+</button></span></label>
+          <label>Status <select name="status"><option value="disponivel">Disponível</option><option value="encomenda">Sob encomenda</option><option value="esgotado">Esgotado</option></select></label>
+          <p class="mono dica" data-rotulo-estoque></p>
+        </fieldset>
+
+        <fieldset class="grade">
+          <legend>Texto da página</legend>
+          <label class="col-2">Descrição <textarea name="desc" rows="4" maxlength="900" placeholder="Só o que dá para ver ou confirmar na peça."></textarea></label>
+          <label class="col-2">Frase do carrinho <input name="escolha" maxlength="160" placeholder='Completa "Boa escolha: …"'></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ficha técnica <span class="mono">só características confirmadas</span></legend>
+          <div class="specs" data-specs></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-acao="spec">+ Linha</button>
+        </fieldset>
+
+        <fieldset class="grade verif">
+          <legend>Verificação de procedência <span class="mono">interno, não aparece no site</span></legend>
+          <label>Status <select name="verificacao">
+            <option value="nao_informada">Não informada</option>
+            <option value="pendente">Pendente (não vai para a vitrine)</option>
+            <option value="verificada">Verificada</option>
+            <option value="nao_se_aplica">Não se aplica</option>
+          </select></label>
+          <label class="col-2">Observação <input name="verificacaoNota" maxlength="300" placeholder="Ex.: nota fiscal nº…, cartão de garantia, nº de série…"></label>
+        </fieldset>
+      </div>
+
+      <footer class="ed-pe">
+        <p class="msg" data-msg="produto" role="alert"></p>
+        <div class="ed-botoes">
+          <button type="button" class="btn btn-ghost perigo" data-acao="remover" hidden>Remover</button>
+          <button type="button" class="btn btn-ghost" data-acao="descartar" hidden>Desfazer alterações</button>
+          <button type="submit" class="btn btn-ghost" value="rascunho">Salvar rascunho</button>
+          <button type="submit" class="btn" value="publicar">Salvar para publicar</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Publicar -->
+  <dialog class="confirma" data-confirma aria-label="Publicar alterações">
+    <form method="dialog">
+      <h2>Publicar na loja</h2>
+      <ul data-confirma-lista></ul>
+      <p class="mono dica">Vira um commit no GitHub; o Netlify atualiza o site em 1 a 3 minutos. Rascunhos e itens com verificação pendente ficam guardados.</p>
+      <p class="msg" data-msg="publicar" role="alert"></p>
+      <div class="ed-botoes"><button class="btn btn-ghost" value="cancelar">Cancelar</button><button class="btn" value="ok" data-acao="confirmar">Publicar agora</button></div>
+    </form>
+  </dialog>
+
+  <datalist id="marcas"></datalist>
+  <datalist id="categorias"><option value="Aço"><option value="Couro"><option value="Nylon"><option value="Borracha"></datalist>
+  <script src="assets/admin/admin.js"></script>
+</body>
+</html>
