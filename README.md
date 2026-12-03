@@ -66,6 +66,51 @@ nessa pasta e acrescente um item em `LR.products`.
 
 **Cores e fontes:** variáveis em `:root` no começo de `assets/styles.css`.
 
+## Painel administrativo (`/admin.html`)
+
+Cadastro de relógios, estoque, preços, fotos e status de verificação, sem editar código.
+
+| O quê | Onde fica |
+| --- | --- |
+| Catálogo publicado | bloco `@catalogo:inicio … @catalogo:fim` de `assets/data.js` (JSON). Site, páginas geradas (`scripts/seo.mjs`) e assistente leem dali |
+| Rascunhos e fotos ainda não publicadas | Netlify Blobs (privado; no computador, pasta `.admin-data/`) |
+| Publicar | um commit no GitHub com `data.js` e as fotos; o Netlify recompila o site |
+
+- **Fotos:** recortadas em 3:4 no próprio aparelho, em quatro versões (1200 e 600 px, JPG e WebP), no mesmo padrão das demais.
+- **Verificação de procedência** (`verificacao`: `nao_informada`, `pendente`, `verificada`, `nao_se_aplica`, com observação): é interna e não aparece no site. Item `pendente` fica como rascunho e não é publicado.
+- **Produto já publicado:** o endereço (`id`) não muda. Preço, estoque, fotos e textos mudam. "Tirar da vitrine" remove na próxima publicação.
+- **Estoque 0:** vira `esgotado` automaticamente.
+- **Custo:** cada publicação gera um build no Netlify. Junte várias mudanças e publique uma vez.
+
+**Configuração no Netlify** (Site configuration → Environment variables):
+
+| Variável | Para quê |
+| --- | --- |
+| `ADMIN_PASSWORD_HASH` | senha do painel **em hash** (recomendado): rode `npm run admin:senha`, digite a senha e copie a linha `scrypt$…`. Quem vê as variáveis do Netlify não enxerga a senha |
+| `ADMIN_PASSWORD` | alternativa: a senha em texto. Use uma ou outra; sem nenhuma, a API responde 503 |
+| `ADMIN_SECRET` | texto aleatório longo para assinar a sessão |
+| `GITHUB_TOKEN` | token *fine-grained* só deste repositório, permissão **Contents: Read and write**. Sem ele o painel salva rascunhos mas não publica |
+| `GITHUB_REPO` / `GITHUB_BRANCH` | padrão `Luciocosta1302/Lu.Ricos` / `main` |
+| `ADMIN_ALERTA_URL` | opcional: aviso a cada entrada e bloqueio. Ex.: `https://ntfy.sh/<tópico-secreto>` (app ntfy no celular, grátis) |
+| `ADMIN_2FA_RESET` | só se perder o celular: data/hora ISO (ex.: `2026-12-03T15:00`). O próximo login pede para configurar o aplicativo de novo; depois, apague a variável |
+
+**Verificação em duas etapas (obrigatória):** no primeiro acesso, depois da senha, o painel mostra um QR code para o
+Google Authenticator (ou Microsoft Authenticator, 1Password…). A partir daí, entrar exige senha + código de 6 dígitos.
+A chave fica só no armazém privado (Netlify Blobs), nunca no código nem no GitHub, e cada código só vale uma vez.
+
+**No computador:** `npm run dev` e abra `http://localhost:8888/admin.html` (senha `admin`, ou `ADMIN_PASSWORD=...`). Publicar grava direto em `assets/`.
+
+**Segurança**
+- Senha + código do aplicativo (TOTP, RFC 6238); o código não pode ser reutilizado.
+- Bloqueio guardado no armazém (vale mesmo se a função reiniciar): 5 erros no mesmo IP → 30 min; 20 erros em 1 h no total → painel trancado 1 h.
+- Registro dos últimos 30 acessos e tentativas no botão "Segurança", com "Sair de todos os aparelhos".
+- Sessão em cookie `HttpOnly` + `SameSite=Strict` + `Secure`, assinada, 12 h. Trocar `ADMIN_PASSWORD` derruba todas as sessões.
+- Mudanças só com cabeçalho próprio e da mesma origem; fotos conferidas pela assinatura do arquivo.
+- `admin.html` com CSP restrita, `X-Frame-Options: DENY`, sem cache, `noindex` e fora do `robots.txt`.
+- Chat (`/api/chat`): limite por IP guardado no Netlify Blobs (8 por minuto, 120 por dia), que não zera quando a função reinicia.
+- Nenhuma chave no código: `.env` no `.gitignore` e histórico do Git verificado (sem chaves de API, tokens ou senhas).
+- O token do GitHub só pode mexer em arquivos deste repositório. Toda publicação é um commit, e dá para desfazer pelo GitHub.
+
 ## Rodar localmente
 
 ```bash

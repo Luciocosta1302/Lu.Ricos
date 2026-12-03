@@ -177,3 +177,21 @@ export async function answer({ catalog, history, provider }) {
     handoff: handoff || !!out.refused,
   };
 }
+
+/**
+ * Limite guardado no armazém (Netlify Blobs): vale entre instâncias da função e depois de reinícios.
+ * Primeiro consulta o limite em memória (rápido, barra rajadas); depois o guardado.
+ * Se o armazém falhar, não derruba o chat: fica valendo só o limite em memória.
+ */
+export function createPersistentRateLimiter(armazem, { perMinute, perDay } = LIMITS.rate, memoria = createRateLimiter({ perMinute, perDay })) {
+  return async function allow(ip, now = Date.now()) {
+    if (!memoria(ip, now)) return false;
+    const key = `chat-limite:${(ip || 'anon').replace(/[^a-z0-9.:]/gi, '_')}`;
+    try {
+      const list = ((await armazem.ler(key)) || []).filter(t => now - t < 86_400_000);
+      if (list.filter(t => now - t < 60_000).length >= perMinute || list.length >= perDay) { await armazem.gravar(key, list); return false; }
+      list.push(now); await armazem.gravar(key, list);
+      return true;
+    } catch { return true; }
+  };
+}
