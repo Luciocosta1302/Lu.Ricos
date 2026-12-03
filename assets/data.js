@@ -57,6 +57,14 @@ LR.collections = [
     cover: IMG + 'sg-boxy-bicolor-01.jpg',
     intro: 'Quatro femininos de caixa pequena, dourados, prateados e bicolor, e o Houston, todo preto, de 40 mm.',
   },
+  {
+    slug: 'digital',
+    name: 'Digitais',
+    code: 'COL. 05',
+    season: 'Vintage',
+    cover: IMG + 'casio-digital-prateado-01.jpg',
+    intro: 'Relógio digital com visual dos anos 80: caixa pequena, visor iluminado e pulseira prateada.',
+  },
 ];
 
 // status: 'disponivel' | 'esgotado' | 'encomenda'
@@ -521,6 +529,40 @@ LR.products = [
       "Mostrador": "Preto, índices prateados em traço",
       "Ponteiros": "Prateados",
       "Pulseira": "Malha preta, estilo milanesa"
+    }
+  },
+  {
+    "id": "casio-digital-prateado",
+    "stock": 1,
+    "escolha": "o digital prateado com visual dos anos 80 combina com qualquer roupa.",
+    "code": "LR-14",
+    "brand": "Casio",
+    "name": "Casio Digital Prateado",
+    "subtitle": "Digital · mostrador branco · pulseira prateada",
+    "collection": "digital",
+    "category": "Metal",
+    "price": 229.9,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/casio-digital-prateado-01.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Relógio digital com caixa pequena de cantos arredondados, mostrador branco e pulseira prateada, no visual vintage que voltou com força. O mostrador indica alarme, luz e os botões de modo e reset.",
+    "para": "ela",
+    "specs": {
+      "Marca": "Casio",
+      "Tipo": "Digital",
+      "Caixa": "Prateada, quadrada de cantos arredondados",
+      "Mostrador": "Branco, visor digital",
+      "Funções indicadas no mostrador": "Alarme, luz, modo, start e reset",
+      "Resistência à água": "Water resist (indicado no mostrador)",
+      "Pulseira": "Metal prateado"
     }
   }
 ];
