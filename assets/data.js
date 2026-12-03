@@ -49,11 +49,20 @@ LR.collections = [
     cover: IMG + 'rosa-04.jpg',
     intro: 'Couro com textura croco e caixa prateada. Leves, confortáveis e com ar clássico.',
   },
+  {
+    slug: 'saint-germain',
+    name: 'Saint Germain',
+    code: 'COL. 04',
+    season: 'Novidade',
+    cover: IMG + 'sg-boxy-bicolor-01.jpg',
+    intro: 'Quatro femininos de caixa pequena, dourados, prateados e bicolor, e o Houston, todo preto, de 40 mm.',
+  },
 ];
 
 // status: 'disponivel' | 'esgotado' | 'encomenda'
 // stock: unidades que você tem. 1 mostra "Peça única", 2 ou 3 mostram "Últimas N unidades".
 //        Quando vender, diminua aqui; em 0, troque o status para 'esgotado'.
+// para: 'ela' ou 'ele' (opcional), usado no filtro "Para ele / Para ela" do Natal. Sem ele, o relógio entra em "Para ele".
 // escolha: frase que aparece no carrinho ("Boa escolha: …") para confirmar a decisão.
 // @catalogo:inicio — bloco mantido pelo painel /admin. Pode editar à mão, mas mantenha JSON válido.
 LR.products = [
@@ -340,6 +349,179 @@ LR.products = [
       "Movimento": "Quartzo",
       "Pulseira": "Aço prateado"
     }
+  },
+  {
+    "id": "saint-germain-boxy-bicolor",
+    "stock": 1,
+    "escolha": "a caixa quadrada bicolor combina com joias prata e douradas.",
+    "code": "LR-09",
+    "brand": "Saint Germain",
+    "name": "Saint Germain Boxy Bicolor",
+    "subtitle": "Quadrado · bicolor · ponteiros azuis",
+    "collection": "saint-germain",
+    "category": "Metal",
+    "price": 299.9,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/sg-boxy-bicolor-01.jpg",
+      "assets/img/relogios/sg-boxy-bicolor-02.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Caixa quadrada prateada com moldura dourada, mostrador branco com índices dourados em traço e ponteiros azuis. A pulseira de elos mistura prata e dourado, então combina com joias das duas cores.",
+    "para": "ela",
+    "specs": {
+      "Marca": "Saint Germain",
+      "Modelo": "Boxy Bicolor Gold",
+      "Caixa": "Quadrada, prateada com moldura dourada",
+      "Mostrador": "Branco, índices dourados em traço",
+      "Ponteiros": "Azuis",
+      "Coroa": "Dourada",
+      "Pulseira": "Elos bicolor, prata e dourado"
+    }
+  },
+  {
+    "id": "saint-germain-mini-belle-gold",
+    "stock": 1,
+    "escolha": "a caixa de 24 mm fica delicada no pulso e o dourado combina com tudo.",
+    "code": "LR-10",
+    "brand": "Saint Germain",
+    "name": "Saint Germain Mini Belle Gold",
+    "subtitle": "Dourado · 24 mm · pulseira de elos",
+    "collection": "saint-germain",
+    "category": "Metal",
+    "price": 299.9,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/sg-mini-belle-gold-01.jpg",
+      "assets/img/relogios/sg-mini-belle-gold-02.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Caixa redonda dourada de 24 mm, pequena e delicada no pulso. Mostrador branco com índices e ponteiros dourados, e pulseira de elos dourada.",
+    "para": "ela",
+    "specs": {
+      "Marca": "Saint Germain",
+      "Modelo": "Mini Belle Gold",
+      "Caixa": "Redonda, dourada, 24 mm",
+      "Mostrador": "Branco, índices dourados em traço",
+      "Ponteiros": "Dourados",
+      "Pulseira": "Elos dourados"
+    }
+  },
+  {
+    "id": "saint-germain-mini-belle-silver",
+    "stock": 1,
+    "escolha": "a caixa de 24 mm fica delicada no pulso e o prateado vai do trabalho à festa.",
+    "code": "LR-11",
+    "brand": "Saint Germain",
+    "name": "Saint Germain Mini Belle Silver",
+    "subtitle": "Prateado · 24 mm · pulseira de elos",
+    "collection": "saint-germain",
+    "category": "Metal",
+    "price": 279.9,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/sg-mini-belle-silver-01.jpg",
+      "assets/img/relogios/sg-mini-belle-silver-02.jpg",
+      "assets/img/relogios/sg-mini-belle-silver-03.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Caixa redonda prateada de 24 mm, pequena e delicada no pulso. Mostrador branco com índices e ponteiros prateados, e pulseira de elos prateada.",
+    "para": "ela",
+    "specs": {
+      "Marca": "Saint Germain",
+      "Modelo": "Mini Belle Silver",
+      "Caixa": "Redonda, prateada, 24 mm",
+      "Mostrador": "Branco, índices prateados em traço",
+      "Ponteiros": "Prateados",
+      "Pulseira": "Elos prateados"
+    }
+  },
+  {
+    "id": "saint-germain-vintage-amber",
+    "stock": 1,
+    "escolha": "os algarismos romanos e a pulseira croco marrom dão o ar vintage.",
+    "code": "LR-12",
+    "brand": "Saint Germain",
+    "name": "Saint Germain Vintage Amber",
+    "subtitle": "Creme · dourado · pulseira croco marrom",
+    "collection": "saint-germain",
+    "category": "Croco",
+    "price": 269.9,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/sg-vintage-amber-01.jpg",
+      "assets/img/relogios/sg-vintage-amber-02.jpg",
+      "assets/img/relogios/sg-vintage-amber-03.jpg"
+    ],
+    "colors": [
+      "Creme"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Caixa redonda dourada com mostrador creme, algarismos romanos no 12, 3, 6 e 9 e ponteiros azuis. A pulseira croco marrom, com costura aparente, completa o visual vintage.",
+    "para": "ela",
+    "specs": {
+      "Marca": "Saint Germain",
+      "Modelo": "Vintage Amber",
+      "Caixa": "Redonda, dourada",
+      "Mostrador": "Creme, algarismos romanos",
+      "Ponteiros": "Azuis",
+      "Pulseira": "Croco marrom, com costura aparente"
+    }
+  },
+  {
+    "id": "saint-germain-houston",
+    "stock": 1,
+    "escolha": "todo preto e de mostrador limpo, combina com qualquer roupa.",
+    "code": "LR-13",
+    "brand": "Saint Germain",
+    "name": "Saint Germain Houston",
+    "subtitle": "Preto · 40 mm · pulseira de malha",
+    "collection": "saint-germain",
+    "category": "Metal",
+    "price": 239.9,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/sg-houston-01.jpg",
+      "assets/img/relogios/sg-houston-02.jpg",
+      "assets/img/relogios/sg-houston-03.jpg"
+    ],
+    "colors": [
+      "Preto"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Caixa redonda preta de 40 mm com mostrador preto, índices em traço e ponteiros prateados. Pulseira de malha preta, no estilo milanesa. Visual minimalista, sem números e sem data.",
+    "specs": {
+      "Marca": "Saint Germain",
+      "Modelo": "Houston Full Black",
+      "Caixa": "Redonda, preta, 40 mm",
+      "Mostrador": "Preto, índices prateados em traço",
+      "Ponteiros": "Prateados",
+      "Pulseira": "Malha preta, estilo milanesa"
+    }
   }
 ];
 // @catalogo:fim
@@ -388,10 +570,6 @@ LR.natal = {
     { id: 'pablo-raez-retangular', name: 'Pablo Raez Retangular', subtitle: 'Branco · couro preto · algarismos romanos', para: 'ele', img: IMG + 'natal/retangular.jpg' },
     { id: 'pablo-raez-integrado', name: 'Pablo Raez Integrado', subtitle: 'Branco · pulseira integrada · dia e data', para: 'ele', img: IMG + 'natal/integrado-branco.jpg' },
     { id: 'pablo-raez-canelado', name: 'Pablo Raez Canelado', subtitle: 'Branco · luneta canelada · pulseira de aço', para: 'ele', img: IMG + 'natal/canelado.jpg' },
-    { id: 'saint-germain-classico', name: 'Saint Germain Clássico', subtitle: 'Creme · dourado · couro croco caramelo', para: 'ela', img: IMG + 'natal/sg-classico-couro.jpg' },
-    { id: 'saint-germain-quadrado-dourado', name: 'Saint Germain Quadrado', subtitle: 'Branco · dourado · pulseira de aço', para: 'ela', img: IMG + 'natal/sg-quadrado-dourado.jpg' },
-    { id: 'saint-germain-quadrado-prata', name: 'Saint Germain Quadrado', subtitle: 'Branco · prateado · pulseira de aço', para: 'ela', img: IMG + 'natal/sg-quadrado-prata.jpg' },
-    { id: 'saint-germain-bicolor', name: 'Saint Germain Bicolor', subtitle: 'Branco · dourado e prata', para: 'ela', img: IMG + 'natal/sg-bicolor.jpg' },
   ],
 };
 

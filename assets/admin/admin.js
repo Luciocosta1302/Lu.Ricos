@@ -93,7 +93,7 @@
     const it = chave ? itens().find(i => i.chave === chave) : null;
     const p = it?.produto || { status: 'disponivel', stock: 1, collection: '', category: 'Aço', specs: {}, images: [], verificacao: 'nao_informada' };
     editando = { idOriginal: it ? it.chave : null, publicado: !!it?.publicado, fotos: [...(p.images || [])] };
-    for (const campo of ['name', 'brand', 'code', 'subtitle', 'collection', 'category', 'badge', 'price', 'stock', 'status', 'desc', 'escolha', 'verificacao', 'verificacaoNota']) {
+    for (const campo of ['name', 'brand', 'code', 'subtitle', 'collection', 'category', 'badge', 'price', 'stock', 'status', 'desc', 'escolha', 'para', 'verificacao', 'verificacaoNota']) {
       if (form.elements[campo]) form.elements[campo].value = p[campo] ?? '';
     }
     form.elements.colors.value = (p.colors || []).join(', ');
@@ -136,7 +136,7 @@
     for (const l of $$('.spec', form)) { const [k, v] = $$('input', l).map(i => i.value.trim()); if (k && v) specs[k] = v; }
     return {
       name: f.name.value, brand: f.brand.value, code: f.code.value, subtitle: f.subtitle.value, collection: f.collection.value, category: f.category.value,
-      badge: f.badge.value, colors: f.colors.value, price: Number(f.price.value), stock: Number(f.stock.value), status: f.status.value,
+      badge: f.badge.value, colors: f.colors.value, price: Number(f.price.value), stock: Number(f.stock.value), status: f.status.value, para: f.para.value,
       desc: f.desc.value, escolha: f.escolha.value, specs, images: editando.fotos, verificacao: f.verificacao.value, verificacaoNota: f.verificacaoNota.value,
       ...(editando.publicado ? { id: editando.idOriginal } : {}),
     };
