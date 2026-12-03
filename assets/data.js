@@ -57,6 +57,14 @@ LR.collections = [
     cover: IMG + 'sg-boxy-bicolor-01.jpg',
     intro: 'Quatro femininos de caixa pequena, dourados, prateados e bicolor, e o Houston, todo preto, de 40 mm.',
   },
+  {
+    slug: 'digital',
+    name: 'Digitais',
+    code: 'COL. 05',
+    season: 'Vintage',
+    cover: IMG + 'casio-digital-prateado-01.jpg',
+    intro: 'Relógio digital com visual dos anos 80: caixa pequena, visor iluminado e pulseira prateada.',
+  },
 ];
 
 // status: 'disponivel' | 'esgotado' | 'encomenda'
@@ -522,6 +530,42 @@ LR.products = [
       "Ponteiros": "Prateados",
       "Pulseira": "Malha preta, estilo milanesa"
     }
+  },
+  {
+    "id": "casio-digital-prateado",
+    "stock": 1,
+    "escolha": "o digital prateado com visual dos anos 80 combina com qualquer roupa.",
+    "code": "LR-14",
+    "brand": "Casio",
+    "name": "Casio Digital Prateado",
+    "subtitle": "Digital · seminovo, sem uso · pulseira prateada",
+    "collection": "digital",
+    "category": "Metal",
+    "price": 149.9,
+    "status": "disponivel",
+    "badge": "Seminovo",
+    "images": [
+      "assets/img/relogios/casio-digital-prateado-01.jpg",
+      "assets/img/relogios/casio-digital-prateado-02.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Relógio digital com caixa pequena de cantos arredondados, mostrador branco e pulseira prateada, no visual vintage que voltou com força. O mostrador indica alarme, luz e os botões de modo e reset. Peça seminova: veio de segunda mão, sem uso.",
+    "para": "ela",
+    "specs": {
+      "Marca": "Casio",
+      "Tipo": "Digital",
+      "Estado": "Seminovo, sem uso",
+      "Caixa": "Prateada, quadrada de cantos arredondados",
+      "Mostrador": "Branco, visor digital",
+      "Funções indicadas no mostrador": "Alarme, luz, modo, start e reset",
+      "Resistência à água": "Water resist (indicado no mostrador)",
+      "Pulseira": "Metal prateado"
+    }
   }
 ];
 // @catalogo:fim
@@ -586,6 +630,16 @@ LR.hero = [
 ];
 
 LR.articles = [
+  { slug: 'relogio-feminino', title: 'Relógio feminino: tamanho, formato e como combinar', kicker: 'Guia', date: '2026-12-03', cover: IMG + 'sg-boxy-bicolor-02.jpg', excerpt: 'O que olhar na hora de escolher e o que está em alta: caixa pequena, formato quadrado e bicolor.', body: [
+    'Nos últimos anos, os relógios grandes tomaram conta dos pulsos. Agora, revistas de moda e lojas apontam o caminho contrário: caixas menores, formatos clássicos e metais misturados. Veja o que olhar na hora de escolher um relógio feminino.',
+    'Comece pelo tamanho da caixa, medido em milímetros de um lado ao outro, sem contar a coroa. Para a maioria dos pulsos femininos, caixas de 32 a 38 mm são consideradas o tamanho padrão. Quem tem o pulso fino costuma se dar melhor com modelos menores, abaixo de 30 mm, que ficam delicados e não sobram nas laterais. Uma regra prática: as pontas da caixa, onde a pulseira encaixa, não devem passar da largura do pulso.',
+    'Depois, o formato. O redondo é o mais versátil e combina com tudo. O quadrado e o retangular voltaram com força: são formatos de linhas retas, inspirados em relógios clássicos, que vão bem tanto com roupa de trabalho quanto com vestido de festa.',
+    'Dourado, prateado ou bicolor? A dica mais simples é combinar com as joias que você mais usa. Se anel, brinco e pulseira são dourados, vá de dourado; se são de prata, de prateado. O bicolor, que mistura os dois, é a escolha de quem usa joias das duas cores, e aparece em várias listas de tendências de 2026.',
+    'Repare no mostrador. Branco ou creme, com índices em traço, é o mais fácil de combinar. Algarismos romanos e ponteiros azuis dão o ar vintage, outra tendência que continua forte. Mostrador e caixa pretos são para quem prefere um visual minimalista.',
+    'Por fim, a pulseira. Os elos de metal são resistentes, aguentam o dia a dia e o ajuste é feito tirando elos. A pulseira com textura croco é mais leve e tem cara de relógio antigo, mas pede cuidado com água e perfume.',
+    'Na hora de usar, relógio pequeno combina com pulseiras finas no mesmo pulso. Use o relógio sozinho em ocasiões formais e, no dia a dia, junto com uma ou duas pulseiras delicadas. Evite empilhar peças grossas, que escondem o mostrador.',
+    'Na vitrine da LU.RICOS, a coleção Saint Germain tem quatro femininos nessa linha: o Boxy Bicolor, quadrado; os Mini Belle de 24 mm, dourado e prateado; e o Vintage Amber, com algarismos romanos e pulseira croco marrom. Em Marabá, entregamos em até 2 dias úteis, e pedindo até 22 de dezembro chega antes do Natal. Se ficar em dúvida, mande a medida do pulso pelo WhatsApp que a gente ajuda a escolher.',
+  ] },
   { slug: 'aco-ou-couro', title: 'Aço ou couro?', kicker: 'Guia', date: '2026-11-06', cover: IMG + 'rosa-05.jpg', excerpt: 'As duas pulseiras têm vantagens. O que muda é o seu dia a dia.', body: [
     'A pulseira de aço é a mais resistente. Aguenta suor, respingos e uso diário sem marcar, e combina tanto com roupa social quanto com camiseta. É um pouco mais pesada no pulso, e o ajuste é feito tirando ou colocando elos.',
     'A pulseira de couro é mais leve e confortável, e dá ao relógio um ar mais clássico. Ela pede um pouco mais de cuidado: evite molhar e não passe perfume ou creme direto nela. Com o tempo, o couro amacia e se molda ao pulso.',

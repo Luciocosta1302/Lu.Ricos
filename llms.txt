@@ -1,6 +1,6 @@
 # LU.RICOS
 
-> Loja de relógios em Marabá-PA. Vende Technos, Pablo Raez, Sunlifex e Saint Germain, com fotos reais de cada peça e preço na vitrine (R$ 129,99 a R$ 799,99). A compra é fechada pelo WhatsApp.
+> Loja de relógios em Marabá-PA. Vende Technos, Pablo Raez, Sunlifex, Saint Germain e Casio, com fotos reais de cada peça e preço na vitrine (R$ 129,99 a R$ 799,99). A compra é fechada pelo WhatsApp.
 
 - Atendimento: atendimento online, Seg–Sáb, 10h–19h
 - WhatsApp: +55 94 98137-1647 (https://wa.me/5594981371647)
@@ -22,16 +22,18 @@
 - [Saint Germain Mini Belle Silver](https://storeluricos.netlify.app/relogio-saint-germain-mini-belle-silver.html): Prateado · 24 mm · pulseira de elos. R$ 279,90. Disponível.
 - [Saint Germain Vintage Amber](https://storeluricos.netlify.app/relogio-saint-germain-vintage-amber.html): Creme · dourado · pulseira croco marrom. R$ 269,90. Disponível.
 - [Saint Germain Houston](https://storeluricos.netlify.app/relogio-saint-germain-houston.html): Preto · 40 mm · pulseira de malha. R$ 239,90. Disponível.
+- [Casio Digital Prateado](https://storeluricos.netlify.app/relogio-casio-digital-prateado.html): Digital · seminovo, sem uso · pulseira prateada. R$ 149,90. Disponível.
 
 ## Páginas
 
 - [Vitrine](https://storeluricos.netlify.app/loja.html): todos os relógios com foto, preço e filtros por pulseira.
-- [Coleções](https://storeluricos.netlify.app/colecoes.html): Technos Riviera, Pulseira de aço, Pulseira de couro, Saint Germain.
+- [Coleções](https://storeluricos.netlify.app/colecoes.html): Technos Riviera, Pulseira de aço, Pulseira de couro, Saint Germain, Digitais.
 - [Sobre](https://storeluricos.netlify.app/sobre.html): quem é a loja e como funciona a compra.
 - [Contato e perguntas frequentes](https://storeluricos.netlify.app/contato.html): atendimento, compra, cuidados e uso na água.
 
 ## Optional
 
+- [Relógio feminino: tamanho, formato e como combinar](https://storeluricos.netlify.app/artigo-relogio-feminino.html): O que olhar na hora de escolher e o que está em alta: caixa pequena, formato quadrado e bicolor.
 - [Aço ou couro?](https://storeluricos.netlify.app/artigo-aco-ou-couro.html): As duas pulseiras têm vantagens. O que muda é o seu dia a dia.
 - [Como cuidar do seu relógio](https://storeluricos.netlify.app/artigo-como-cuidar.html): Alguns hábitos simples fazem o relógio durar muitos anos com cara de novo.
 - [Por que quartzo](https://storeluricos.netlify.app/artigo-por-que-quartzo.html): Preciso, prático e quase sem manutenção. Entenda o mecanismo dos relógios da vitrine.

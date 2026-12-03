@@ -451,7 +451,7 @@
     function colecoes() {
       const head = $('main > .page-head'); headDeco(head);
       if (!head || $('.natal-cols')) return;
-      const cols = LR.collections.map(c => ({ c, quem: { technos: 'Para surpreender', aco: 'Para o dia a dia', couro: 'Para quem gosta do clássico', 'saint-germain': 'Novidade' }[c.slug] || '' }));
+      const cols = LR.collections.map(c => ({ c, quem: { technos: 'Para surpreender', aco: 'Para o dia a dia', couro: 'Para quem gosta do clássico', 'saint-germain': 'Novidade', digital: 'Para o dia a dia' }[c.slug] || '' }));
       head.insertAdjacentHTML('afterend', `<section class="natal-cols" aria-label="Coleções de Natal"><div class="wrap natal-cols-in">
         <div class="natal-cols-copy"><span class="label"><i class="k-mini-star"></i> ${esc(N.campanha)}</span><p class="natal-cols-title">Uma coleção<br>para cada presente.</p>${prazoTxt ? `<p class="natal-cols-fact">${esc(prazoTxt)}</p>` : ''}</div>
         <ul class="natal-cols-list">${cols.map(({ c, quem }) => `<li><a href="#${c.slug}"><span class="label">${esc(quem)}</span><b>${esc(c.name)}</b><span class="arrow">→</span></a></li>`).join('')}</ul>
