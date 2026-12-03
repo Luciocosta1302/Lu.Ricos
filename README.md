@@ -90,10 +90,23 @@ Cadastro de relógios, estoque, preços, fotos e status de verificação, sem ed
 | `ADMIN_SECRET` | texto aleatório longo para assinar a sessão |
 | `GITHUB_TOKEN` | token *fine-grained* só deste repositório, permissão **Contents: Read and write**. Sem ele o painel salva rascunhos mas não publica |
 | `GITHUB_REPO` / `GITHUB_BRANCH` | padrão `Luciocosta1302/Lu.Ricos` / `main` |
+| `ADMIN_ALERTA_URL` | opcional: aviso a cada entrada e bloqueio. Ex.: `https://ntfy.sh/<tópico-secreto>` (app ntfy no celular, grátis) |
+| `ADMIN_2FA_RESET` | só se perder o celular: data/hora ISO (ex.: `2026-12-03T15:00`). O próximo login pede para configurar o aplicativo de novo; depois, apague a variável |
+
+**Verificação em duas etapas (obrigatória):** no primeiro acesso, depois da senha, o painel mostra um QR code para o
+Google Authenticator (ou Microsoft Authenticator, 1Password…). A partir daí, entrar exige senha + código de 6 dígitos.
+A chave fica só no armazém privado (Netlify Blobs), nunca no código nem no GitHub, e cada código só vale uma vez.
 
 **No computador:** `npm run dev` e abra `http://localhost:8888/admin.html` (senha `admin`, ou `ADMIN_PASSWORD=...`). Publicar grava direto em `assets/`.
 
-Segurança: sessão em cookie `HttpOnly` + `SameSite=Strict` assinado (12 h), limite de 10 tentativas de login a cada 15 min por IP, cabeçalho próprio e mesma origem nas mudanças, fotos conferidas pela assinatura do arquivo, `noindex` e `robots.txt` no painel.
+**Segurança**
+- Senha + código do aplicativo (TOTP, RFC 6238); o código não pode ser reutilizado.
+- Bloqueio guardado no armazém (vale mesmo se a função reiniciar): 5 erros no mesmo IP → 30 min; 20 erros em 1 h no total → painel trancado 1 h.
+- Registro dos últimos 30 acessos e tentativas no botão "Segurança", com "Sair de todos os aparelhos".
+- Sessão em cookie `HttpOnly` + `SameSite=Strict` + `Secure`, assinada, 12 h. Trocar `ADMIN_PASSWORD` derruba todas as sessões.
+- Mudanças só com cabeçalho próprio e da mesma origem; fotos conferidas pela assinatura do arquivo.
+- `admin.html` com CSP restrita, `X-Frame-Options: DENY`, sem cache, `noindex` e fora do `robots.txt`.
+- O token do GitHub só pode mexer em arquivos deste repositório. Toda publicação é um commit, e dá para desfazer pelo GitHub.
 
 ## Rodar localmente
 

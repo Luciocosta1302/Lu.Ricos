@@ -24,6 +24,7 @@
     });
     const dados = await r.json().catch(() => ({}));
     if (r.status === 401 && rota !== 'login') { mostrar('login'); throw new Error(dados.mensagem || 'Sessão expirada.'); }
+    if (r.status === 403 && dados.erro === 'configurar2fa') { iniciar2fa(); throw new Error(dados.mensagem); }
     if (!r.ok) { const e = new Error(dados.mensagem || 'Não foi possível concluir.'); e.dados = dados; throw e; }
     return dados;
   }
@@ -229,17 +230,60 @@
     } catch (err) { msg('publicar', err.message); }
   };
 
-  /* ---------- Entrada, filtros, sair ---------- */
-  $('[data-form="login"]').addEventListener('submit', async e => {
+  /* ---------- Entrada: senha + código do aplicativo ---------- */
+  const formLogin = $('[data-form="login"]');
+  formLogin.addEventListener('submit', async e => {
     e.preventDefault(); msg('login', '');
-    try { await api('POST', 'login', { senha: e.target.elements.senha.value }); e.target.reset(); mostrar('painel'); await carregar(); }
-    catch (err) { msg('login', err.message); }
+    const el = formLogin.elements;
+    try {
+      const r = await api('POST', 'login', { senha: el.senha.value, codigo: el.codigo.value });
+      formLogin.reset(); $('[data-campo-codigo]').hidden = true;
+      if (r.configurar2fa) return iniciar2fa();
+      mostrar('painel'); await carregar();
+    } catch (err) {
+      if (err.dados?.pedirCodigo) {
+        $('[data-campo-codigo]').hidden = false; el.codigo.value = ''; el.codigo.focus();
+        if (!err.dados.erro || el.codigo.dataset.tentou) msg('login', err.message); else msg('login', 'Agora digite o código de 6 dígitos do aplicativo.', true);
+        el.codigo.dataset.tentou = '1';
+      } else msg('login', err.message);
+    }
   });
+
+  /* ---------- Primeiro acesso: QR do aplicativo autenticador ---------- */
+  async function iniciar2fa() {
+    mostrar('config2fa'); msg('config2fa', '');
+    try {
+      const r = await api('POST', '2fa/iniciar');
+      const qr = qrcode(0, 'M'); qr.addData(r.uri); qr.make();
+      $('[data-qr]').innerHTML = qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
+      $('[data-chave]').textContent = r.chave.match(/.{1,4}/g).join(' ');
+      $('[data-form="config2fa"]').elements.codigo.focus();
+    } catch (err) { msg('config2fa', err.message); }
+  }
+  $('[data-form="config2fa"]').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { await api('POST', '2fa/ativar', { codigo: e.target.elements.codigo.value }); e.target.reset(); mostrar('painel'); await carregar(); }
+    catch (err) { msg('config2fa', err.message); }
+  });
+
+  /* ---------- Segurança ---------- */
+  const seg = $('[data-seg]');
+  $('[data-acao="seguranca"]').onclick = async () => {
+    const r = await api('GET', 'seguranca');
+    const EV = { entrada: 'Entrou', falha: 'Tentativa errada', '2FA ativado': 'Aplicativo autenticador ativado', 'saiu de todos': 'Saiu de todos os aparelhos', 'senha certa, configurando 2FA': 'Senha certa, configurando o aplicativo' };
+    $('[data-seg-status]').innerHTML = `Verificação em duas etapas: <b>${r.doisFatores ? 'ativa' : 'desligada'}</b>${r.desde ? ` desde ${new Date(r.desde).toLocaleDateString('pt-BR')}` : ''}. Aviso de entrada: <b>${r.alerta ? 'ligado' : 'desligado (defina ADMIN_ALERTA_URL)'}</b>.`;
+    $('[data-seg-lista]').innerHTML = r.registro.map(x => `<li class="${x.evento === 'falha' ? 'falha' : x.evento === 'entrada' ? 'entrada' : ''}"><b>${esc(EV[x.evento] || x.evento)}</b><span>${esc(new Date(x.em).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }))}</span><span class="mono">IP ${esc(x.ip || '?')}${x.extra ? ' · ' + esc(x.extra) : ''}</span></li>`).join('') || '<li>Nada registrado.</li>';
+    seg.showModal();
+  };
+  $('[data-acao="sair-todos"]').onclick = async () => {
+    if (!confirm('Encerrar o acesso em todos os aparelhos, inclusive este?')) return;
+    await api('POST', 'sair-todos').catch(() => {}); seg.close(); mostrar('login');
+  };
   $('[data-acao="sair"]').onclick = async () => { await api('POST', 'sair').catch(() => {}); mostrar('login'); };
   $('[data-acao="novo"]').onclick = () => abrir(null);
   $('[data-lista]').addEventListener('click', e => { const b = e.target.closest('[data-chave]'); if (b) abrir(b.dataset.chave); });
   $$('[data-filtro]').forEach(b => b.onclick = () => { filtro = b.dataset.filtro; render(); });
   $('[data-busca]').addEventListener('input', e => { busca = e.target.value; render(); });
 
-  api('GET', 'sessao').then(() => { mostrar('painel'); return carregar(); }).catch(() => mostrar('login'));
+  api('GET', 'sessao').then(r => { if (r.configurar2fa) return iniciar2fa(); mostrar('painel'); return carregar(); }).catch(() => mostrar('login'));
 })();

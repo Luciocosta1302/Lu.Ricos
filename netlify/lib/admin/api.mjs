@@ -1,7 +1,9 @@
 /* ============================================================
    Painel /admin — API (testável sem Netlify).
    Rotas (todas em /api/admin/…):
-     POST login · POST sair · GET sessao
+     POST login (senha + código do app) · POST sair · POST sair-todos · GET sessao
+     POST 2fa/iniciar · POST 2fa/ativar   primeiro acesso: QR do aplicativo
+     GET  seguranca                últimos acessos e tentativas
      GET  catalogo                 publicados + alterações + fotos novas
      PUT  produto                  salva como rascunho ou marca para publicar
      DELETE produto/:id            remove rascunho ou marca publicado para sair
@@ -10,7 +12,8 @@
      POST publicar                 um commit com catálogo + fotos
    ============================================================ */
 import { lerCatalogo, gravarCatalogo, validarProduto, aplicarAlteracoes, ErroValidacao, PASTA_FOTOS, PODE_PUBLICAR, slug } from './catalogo.mjs';
-import { senhaConfere, criarToken, tokenValido, lerCookie, cookieSessao, cookieSaida } from './sessao.mjs';
+import { senhaConfere, criarToken, lerToken, lerCookie, cookieSessao, cookieSaida } from './sessao.mjs';
+import { criarSeguranca, conferirCodigo, novaChave, uriApp } from './seguranca.mjs';
 
 const DATA_JS = 'assets/data.js';
 const MAX_FOTO = 2_500_000; // bytes por arquivo
@@ -28,7 +31,7 @@ function ehImagem(buf) {
   return jpeg || webp;
 }
 
-export async function handleAdmin(req, { armazem, repositorio, senha, segredo, ip = '', limiteLogin = () => true, agora = Date.now, log = console }) {
+export async function handleAdmin(req, { armazem, repositorio, senha, segredo, ip = '', limiteLogin = () => true, alerta = async () => {}, alertaConfigurado = false, resetar2fa = '', agora = Date.now, log = console }) {
   const url = new URL(req.url);
   const rota = url.pathname.replace(/^\/api\/admin\/?/, '');
   const metodo = req.method;
@@ -43,15 +46,64 @@ export async function handleAdmin(req, { armazem, repositorio, senha, segredo, i
     if (req.headers.get('x-lr-admin') !== '1' || (origem && origem !== url.origin)) return json(403, { erro: 'proibido' });
   }
 
+  const seg = criarSeguranca({ armazem, alerta, agora });
+  // ADMIN_2FA_RESET=<data e hora ISO>: ignora a configuração feita antes disso (celular perdido)
+  const ler2fa = async () => { const d = (await armazem.ler('2fa')) || {}; return resetar2fa && d.desde && d.desde < resetar2fa ? {} : d; };
+  const entrar = async (passo, v) => {
+    await seg.sucesso(ip, passo);
+    return json(200, { ok: true }, { 'set-cookie': cookieSessao(criarToken(cfg, agora(), { v }), seguro) });
+  };
+
+  /* ---------- Login: senha + código do aplicativo (2FA) ---------- */
   if (rota === 'login' && metodo === 'POST') {
-    if (!limiteLogin(ip)) return json(429, { erro: 'tentativas', mensagem: 'Muitas tentativas. Aguarde 15 minutos.' });
+    const bloqueio = await seg.bloqueio(ip);
+    if (bloqueio || !limiteLogin(ip)) return json(429, { erro: 'tentativas', mensagem: bloqueio || 'Muitas tentativas. Aguarde.' });
     let corpo = {}; try { corpo = await req.json(); } catch { /* corpo vazio */ }
-    if (!senhaConfere(corpo.senha, senha)) return json(401, { erro: 'senha', mensagem: 'Senha incorreta.' });
-    return json(200, { ok: true }, { 'set-cookie': cookieSessao(criarToken(cfg, agora()), seguro) });
+    if (!senhaConfere(corpo.senha, senha)) { await seg.falha(ip, 'senha errada'); return json(401, { erro: 'senha', mensagem: 'Senha ou código incorreto.' }); }
+    const dois = await ler2fa(), estado = await seg.ler();
+    if (!dois.ativo) {
+      // primeiro acesso (ou 2FA reiniciado): sessão curta que só serve para configurar o aplicativo
+      await seg.evento(ip, 'senha certa, configurando 2FA');
+      return json(200, { ok: true, configurar2fa: true }, { 'set-cookie': cookieSessao(criarToken(cfg, agora(), { v: estado.versaoSessao, esc: 'config2fa' }), seguro, 600) });
+    }
+    if (!String(corpo.codigo || '').trim()) return json(401, { erro: 'codigo', pedirCodigo: true, mensagem: 'Digite o código de 6 dígitos do aplicativo.' });
+    const passo = conferirCodigo(dois.chave, corpo.codigo, agora());
+    if (passo == null || passo <= (estado.ultimoPasso || 0)) { await seg.falha(ip, passo == null ? 'código errado' : 'código já usado'); return json(401, { erro: 'codigo', pedirCodigo: true, mensagem: 'Senha ou código incorreto.' }); }
+    return entrar(passo, estado.versaoSessao);
   }
-  if (!tokenValido(lerCookie(req), cfg, agora())) return json(401, { erro: 'sessao', mensagem: 'Entre com a senha do painel.' });
+
+  const sessao = lerToken(lerCookie(req), cfg, agora());
+  const estadoSeg = sessao ? await seg.ler() : null;
+  if (!sessao || sessao.v !== estadoSeg.versaoSessao) return json(401, { erro: 'sessao', mensagem: 'Entre com a senha do painel.' }, sessao ? { 'set-cookie': cookieSaida(seguro) } : {});
+
+  /* ---------- Configuração do aplicativo (só com a sessão curta) ---------- */
+  if (sessao.esc === 'config2fa') {
+    if (rota === '2fa/iniciar' && metodo === 'POST') {
+      const chave = novaChave();
+      await armazem.gravar('2fa-pendente', { chave, em: agora() });
+      return json(200, { ok: true, chave, uri: uriApp(chave) });
+    }
+    if (rota === '2fa/ativar' && metodo === 'POST') {
+      let corpo = {}; try { corpo = await req.json(); } catch { /* vazio */ }
+      const pend = await armazem.ler('2fa-pendente');
+      const passo = pend && agora() - pend.em < 10 * 60_000 ? conferirCodigo(pend.chave, corpo.codigo, agora()) : null;
+      if (passo == null) { await seg.falha(ip, 'código errado ao configurar 2FA'); return json(400, { erro: 'codigo', mensagem: 'Código não confere. Confira o horário do celular e tente o código novo.' }); }
+      await armazem.gravar('2fa', { chave: pend.chave, ativo: true, desde: new Date(agora()).toISOString() });
+      await armazem.apagar('2fa-pendente');
+      await seg.evento(ip, '2FA ativado');
+      return entrar(passo, estadoSeg.versaoSessao);
+    }
+    if (rota === 'sessao' && metodo === 'GET') return json(200, { ok: true, configurar2fa: true });
+    return json(403, { erro: 'configurar2fa', mensagem: 'Configure a verificação em duas etapas primeiro.' });
+  }
+
   if (rota === 'sair' && metodo === 'POST') return json(200, { ok: true }, { 'set-cookie': cookieSaida(seguro) });
   if (rota === 'sessao' && metodo === 'GET') return json(200, { ok: true, modo: repositorio.modo });
+  if (rota === 'seguranca' && metodo === 'GET') {
+    const d = await ler2fa();
+    return json(200, { registro: estadoSeg.registro, doisFatores: !!d.ativo, desde: d.desde || null, alerta: !!alertaConfigurado });
+  }
+  if (rota === 'sair-todos' && metodo === 'POST') { await seg.novaVersaoSessao(ip); return json(200, { ok: true }, { 'set-cookie': cookieSaida(seguro) }); }
 
   const lerAlteracoes = async () => (await armazem.ler('alteracoes')) || {};
   const lerFotos = async () => (await armazem.ler('fotos')) || [];

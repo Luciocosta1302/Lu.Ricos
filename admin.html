@@ -18,8 +18,28 @@
       <p class="logo">LU<i></i>RICOS</p>
       <p class="mono">Painel administrativo</p>
       <label>Senha <input type="password" name="senha" autocomplete="current-password" required autofocus></label>
+      <label data-campo-codigo hidden>Código do aplicativo <input name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" placeholder="6 dígitos"></label>
       <button class="btn" type="submit">Entrar</button>
       <p class="msg" data-msg="login" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Primeiro acesso: verificação em duas etapas -->
+  <main class="login" data-view="config2fa" hidden>
+    <form class="login-box config2fa" data-form="config2fa">
+      <p class="logo">LU<i></i>RICOS</p>
+      <h1>Proteja o painel</h1>
+      <ol>
+        <li>Instale o <b>Google Authenticator</b> (ou Microsoft Authenticator) no seu celular.</li>
+        <li>No aplicativo, toque em <b>+</b> e escaneie o código abaixo.</li>
+        <li>Digite o código de 6 dígitos que aparecer.</li>
+      </ol>
+      <div class="qr" data-qr aria-label="QR code para o aplicativo autenticador"></div>
+      <details><summary class="mono">Não consegue escanear?</summary><p class="mono dica">No aplicativo, escolha "inserir chave" e digite:</p><code data-chave></code></details>
+      <label>Código do aplicativo <input name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="6 dígitos" required></label>
+      <button class="btn" type="submit">Ativar e entrar</button>
+      <p class="msg" data-msg="config2fa" role="alert"></p>
+      <p class="mono dica">A partir de agora o painel pede a senha e o código do celular. Sem o celular, a senha sozinha não entra.</p>
     </form>
   </main>
 
@@ -30,6 +50,7 @@
       <span class="chip" data-modo></span>
       <div class="top-acoes">
         <button class="btn" type="button" data-acao="publicar" disabled>Publicar <b data-n-publicar>0</b></button>
+        <button class="btn btn-ghost" type="button" data-acao="seguranca">Segurança</button>
         <button class="btn btn-ghost" type="button" data-acao="sair">Sair</button>
       </div>
     </header>
@@ -135,8 +156,21 @@
     </form>
   </dialog>
 
+  <!-- Segurança -->
+  <dialog class="confirma" data-seg aria-label="Segurança do painel">
+    <form method="dialog">
+      <h2>Segurança</h2>
+      <p data-seg-status></p>
+      <h3 class="mono">Últimos acessos e tentativas</h3>
+      <ul class="registro" data-seg-lista></ul>
+      <p class="mono dica">Entrou alguém que não foi você? Toque em "Sair de todos os aparelhos" e troque ADMIN_PASSWORD no Netlify.</p>
+      <div class="ed-botoes"><button class="btn btn-ghost perigo" type="button" data-acao="sair-todos">Sair de todos os aparelhos</button><button class="btn" value="ok">Fechar</button></div>
+    </form>
+  </dialog>
+
   <datalist id="marcas"></datalist>
   <datalist id="categorias"><option value="Aço"><option value="Couro"><option value="Nylon"><option value="Borracha"></datalist>
+  <script src="assets/admin/qrcode.js"></script>
   <script src="assets/admin/admin.js"></script>
 </body>
 </html>

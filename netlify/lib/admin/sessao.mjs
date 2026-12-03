@@ -19,26 +19,31 @@ export function senhaConfere(tentativa, senha) {
   return crypto.timingSafeEqual(a, b);
 }
 
-export function criarToken(cfg, agora = Date.now()) {
-  const dados = b64(JSON.stringify({ exp: agora + DURACAO_MS }));
+/* v: versão das sessões ("sair de todos os aparelhos" aumenta e derruba as antigas)
+   esc: 'total' ou 'config2fa' (só pode configurar a verificação em duas etapas, vale 10 min) */
+export function criarToken(cfg, agora = Date.now(), { v = 1, esc = 'total' } = {}) {
+  const exp = agora + (esc === 'total' ? DURACAO_MS : 10 * 60_000);
+  const dados = b64(JSON.stringify({ exp, v, esc }));
   return `${dados}.${assinar(dados, cfg)}`;
 }
 
-export function tokenValido(token, cfg, agora = Date.now()) {
-  if (!cfg.senha || typeof token !== 'string' || !token.includes('.')) return false;
+/** Devolve o conteúdo da sessão ({ exp, v, esc }) ou null. */
+export function lerToken(token, cfg, agora = Date.now()) {
+  if (!cfg.senha || typeof token !== 'string' || !token.includes('.')) return null;
   const [dados, ass] = token.split('.');
   const esperado = assinar(dados, cfg);
-  if (ass.length !== esperado.length || !crypto.timingSafeEqual(Buffer.from(ass), Buffer.from(esperado))) return false;
-  try { return JSON.parse(Buffer.from(dados, 'base64url').toString()).exp > agora; } catch { return false; }
+  if (!ass || ass.length !== esperado.length || !crypto.timingSafeEqual(Buffer.from(ass), Buffer.from(esperado))) return null;
+  try { const t = JSON.parse(Buffer.from(dados, 'base64url').toString()); return t.exp > agora ? { v: 1, esc: 'total', ...t } : null; } catch { return null; }
 }
+export const tokenValido = (token, cfg, agora) => !!lerToken(token, cfg, agora);
 
 export function lerCookie(req, nome = COOKIE) {
   const m = (req.headers.get('cookie') || '').match(new RegExp(`(?:^|;\\s*)${nome}=([^;]+)`));
   return m ? decodeURIComponent(m[1]) : null;
 }
 
-export const cookieSessao = (token, seguro) =>
-  `${COOKIE}=${encodeURIComponent(token)}; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=${DURACAO_MS / 1000}${seguro ? '; Secure' : ''}`;
+export const cookieSessao = (token, seguro, maxAgeS = DURACAO_MS / 1000) =>
+  `${COOKIE}=${encodeURIComponent(token)}; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=${maxAgeS}${seguro ? '; Secure' : ''}`;
 export const cookieSaida = seguro => `${COOKIE}=; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=0${seguro ? '; Secure' : ''}`;
 
 /** Limita tentativas de login por IP (10 a cada 15 min). */

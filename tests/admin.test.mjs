@@ -7,6 +7,7 @@ import { lerCatalogo, gravarCatalogo, validarProduto, aplicarAlteracoes, proximo
 import { criarToken, tokenValido, senhaConfere, limitadorLogin } from '../netlify/lib/admin/sessao.mjs';
 import { handleAdmin } from '../netlify/lib/admin/api.mjs';
 import { armazemMemoria, repositorioGitHub } from '../netlify/lib/admin/armazenamento.mjs';
+import { codigo, conferirCodigo, base32, deBase32, PASSO } from '../netlify/lib/admin/seguranca.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const FONTE = fs.readFileSync(path.join(root, 'assets/data.js'), 'utf8');
@@ -22,7 +23,7 @@ const novo = (extra = {}) => ({
   specs: { Mostrador: 'Preto' }, ...extra,
 });
 
-function ambiente() {
+function ambiente(extraDeps = {}) {
   const arquivos = { 'assets/data.js': FONTE };
   const commits = [];
   const repositorio = {
@@ -30,16 +31,36 @@ function ambiente() {
     async lerTexto(f) { return arquivos[f]; },
     async publicar(lista, msg) { commits.push({ lista, msg }); for (const a of lista) arquivos[a.caminho] = a.texto ?? a.base64; return { commit: 'abc123' }; },
   };
-  const deps = { armazem: armazemMemoria(), repositorio, senha: 'segredo-forte', segredo: 'x', agora: () => 1_000_000 };
-  let cookie = '';
+  const relogio = { t: 1_800_000_000_000 };
+  const alertas = [];
+  const deps = { armazem: armazemMemoria(), repositorio, senha: 'segredo-forte', segredo: 'x', agora: () => relogio.t, alerta: async t => { alertas.push(t); }, ...extraDeps };
+  let cookie = '', ip = '1.1.1.1';
   const chamar = async (metodo, rota, corpo, extra = {}) => {
     const headers = { 'content-type': 'application/json', origin: 'https://loja.test', ...(metodo !== 'GET' ? { 'x-lr-admin': '1' } : {}), ...(cookie ? { cookie } : {}), ...extra };
-    const r = await handleAdmin(new Request(`https://loja.test/api/admin/${rota}`, { method: metodo, headers, body: corpo ? JSON.stringify(corpo) : undefined }), deps);
+    const r = await handleAdmin(new Request(`https://loja.test/api/admin/${rota}`, { method: metodo, headers, body: corpo ? JSON.stringify(corpo) : undefined }), { ...deps, ip });
     const sc = r.headers.get('set-cookie'); if (sc) cookie = sc.split(';')[0];
     const tipo = r.headers.get('content-type') || '';
     return { status: r.status, corpo: tipo.includes('json') ? await r.json() : Buffer.from(await r.arrayBuffer()) };
   };
-  return { arquivos, commits, deps, chamar, entrar: () => chamar('POST', 'login', { senha: 'segredo-forte' }) };
+  const passoAtual = () => Math.floor(relogio.t / 1000 / PASSO);
+  let chave = null;
+  /** Primeiro acesso completo: senha → QR → código → sessão total. */
+  const configurar = async () => {
+    const l = await chamar('POST', 'login', { senha: 'segredo-forte' });
+    assert.equal(l.corpo.configurar2fa, true);
+    const i = await chamar('POST', '2fa/iniciar');
+    chave = i.corpo.chave;
+    const a = await chamar('POST', '2fa/ativar', { codigo: codigo(chave, passoAtual()) });
+    assert.equal(a.status, 200);
+    return chave;
+  };
+  /** Login normal depois de configurado (avança 30 s para não repetir código). */
+  const login = async (cod) => { relogio.t += PASSO * 1000; return chamar('POST', 'login', { senha: 'segredo-forte', codigo: cod ?? codigo(chave, passoAtual()) }); };
+  return {
+    arquivos, commits, deps, chamar, relogio, alertas, configurar, login, passoAtual,
+    get chave() { return chave; }, setIp: v => { ip = v; }, limparCookie: () => { cookie = ''; }, getCookie: () => cookie, setCookie: c => { cookie = c; },
+    entrar: configurar,
+  };
 }
 
 /* ---------- Catálogo ---------- */
@@ -91,7 +112,7 @@ test('API exige login e o cabeçalho do painel', async () => {
   assert.equal((await chamar('POST', 'login', { senha: 'errada' })).status, 401);
   assert.equal((await chamar('POST', 'login', { senha: 'segredo-forte' }, { 'x-lr-admin': '' })).status, 403);
   assert.equal((await chamar('POST', 'login', { senha: 'segredo-forte' }, { origin: 'https://outro.site' })).status, 403);
-  assert.equal((await entrar()).status, 200);
+  await entrar();
   assert.equal((await chamar('GET', 'catalogo')).status, 200);
 });
 
@@ -184,4 +205,97 @@ test('GitHub: publica tudo num único commit', async () => {
   assert.deepEqual(chamadas.map(c => c.join(' ')), [
     'GET /git/ref/heads/main', 'GET /git/commits/c0', 'POST /git/blobs', 'POST /git/blobs', 'POST /git/trees', 'POST /git/commits', 'PATCH /git/refs/heads/main',
   ]);
+});
+
+/* ---------- Segurança: 2FA, bloqueio, sessões ---------- */
+test('TOTP confere com o vetor do RFC 6238', () => {
+  const chave = base32(Buffer.from('12345678901234567890'));
+  assert.equal(chave, 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ');
+  assert.equal(deBase32(chave).toString(), '12345678901234567890');
+  assert.equal(codigo(chave, Math.floor(59 / 30)), '287082');
+  assert.equal(codigo(chave, Math.floor(1111111109 / 30)), '081804');
+  assert.equal(conferirCodigo(chave, '287 082', 59_000), 1);
+  assert.equal(conferirCodigo(chave, '287082', 61_000), 1, 'aceita o código do passo anterior (relógio atrasado)');
+  assert.equal(conferirCodigo(chave, '287082', 59_000 + 120_000), null);
+  assert.equal(conferirCodigo(chave, '12345', 59_000), null);
+});
+
+test('primeiro acesso: a senha só libera a configuração do aplicativo', async () => {
+  const { chamar } = ambiente();
+  const l = await chamar('POST', 'login', { senha: 'segredo-forte' });
+  assert.equal(l.status, 200);
+  assert.equal(l.corpo.configurar2fa, true);
+  assert.equal((await chamar('GET', 'catalogo')).status, 403, 'sem 2FA não vê o catálogo');
+  assert.equal((await chamar('POST', 'publicar')).status, 403);
+  const i = await chamar('POST', '2fa/iniciar');
+  assert.match(i.corpo.uri, /^otpauth:\/\/totp\/LU\.RICOS:painel\?secret=[A-Z2-7]+/);
+  assert.equal((await chamar('POST', '2fa/ativar', { codigo: '000000' })).status, 400);
+});
+
+test('com 2FA ativo: sem código, código errado e código repetido não entram', async () => {
+  const env = ambiente();
+  await env.configurar();
+  env.limparCookie();
+  env.relogio.t += 30_000;
+  const semCodigo = await env.chamar('POST', 'login', { senha: 'segredo-forte' });
+  assert.equal(semCodigo.status, 401); assert.equal(semCodigo.corpo.pedirCodigo, true);
+  assert.equal((await env.login('123456')).status, 401);
+  const cod = codigo(env.chave, env.passoAtual() + 1);
+  env.relogio.t += 30_000;
+  assert.equal((await env.chamar('POST', 'login', { senha: 'segredo-forte', codigo: cod })).status, 200);
+  env.limparCookie();
+  assert.equal((await env.chamar('POST', 'login', { senha: 'segredo-forte', codigo: cod })).status, 401, 'o mesmo código não serve duas vezes');
+  assert.equal((await env.chamar('POST', 'login', { senha: 'errada', codigo: codigo(env.chave, env.passoAtual()) })).status, 401);
+});
+
+test('bloqueio fica guardado: 5 erros no mesmo IP travam 30 min, mesmo com a senha certa', async () => {
+  const env = ambiente();
+  await env.configurar(); env.limparCookie();
+  for (let i = 0; i < 5; i++) await env.chamar('POST', 'login', { senha: 'x' });
+  const r = await env.login();
+  assert.equal(r.status, 429);
+  // outra "instância" da função, mesmo armazém: continua bloqueado
+  const outra = await handleAdmin(new Request('https://loja.test/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-lr-admin': '1' }, body: JSON.stringify({ senha: 'segredo-forte', codigo: codigo(env.chave, env.passoAtual()) }) }), { ...env.deps, ip: '1.1.1.1' });
+  assert.equal(outra.status, 429);
+  env.setIp('2.2.2.2');
+  assert.equal((await env.login()).status, 200, 'outro aparelho não é afetado');
+  env.setIp('1.1.1.1'); env.relogio.t += 31 * 60_000; env.limparCookie();
+  assert.equal((await env.login()).status, 200, 'libera depois de 30 min');
+  assert.ok(env.alertas.some(a => /bloqueado/.test(a)));
+});
+
+test('20 erros em 1 h, de vários IPs, trancam o painel', async () => {
+  const env = ambiente();
+  await env.configurar(); env.limparCookie();
+  for (let i = 0; i < 20; i++) { env.setIp(`9.9.9.${i}`); await env.chamar('POST', 'login', { senha: 'x' }); }
+  env.setIp('3.3.3.3');
+  assert.equal((await env.login()).status, 429);
+  assert.ok(env.alertas.some(a => /trancado/.test(a)));
+});
+
+test('registro de acessos, alerta na entrada e "sair de todos os aparelhos"', async () => {
+  const env = ambiente();
+  await env.configurar();
+  assert.ok(env.alertas.some(a => /entrada/.test(a)));
+  const s = await env.chamar('GET', 'seguranca');
+  assert.equal(s.corpo.doisFatores, true);
+  assert.ok(s.corpo.registro.some(r => r.evento === 'entrada'));
+  const antigo = env.getCookie();
+  await env.chamar('POST', 'sair-todos');
+  env.setCookie(antigo);
+  assert.equal((await env.chamar('GET', 'catalogo')).status, 401, 'sessão antiga deixa de valer');
+});
+
+test('ADMIN_2FA_RESET: configuração anterior é ignorada e o app é configurado de novo', async () => {
+  const env = ambiente();
+  await env.configurar(); env.limparCookie();
+  env.deps.resetar2fa = new Date(env.relogio.t + 60_000).toISOString();
+  env.relogio.t += 120_000;
+  const l = await env.chamar('POST', 'login', { senha: 'segredo-forte' });
+  assert.equal(l.corpo.configurar2fa, true);
+  const i = await env.chamar('POST', '2fa/iniciar');
+  assert.equal((await env.chamar('POST', '2fa/ativar', { codigo: codigo(i.corpo.chave, env.passoAtual()) })).status, 200);
+  env.limparCookie(); env.relogio.t += 30_000;
+  const l2 = await env.chamar('POST', 'login', { senha: 'segredo-forte' });
+  assert.equal(l2.corpo.pedirCodigo, true, 'a nova configuração vale');
 });

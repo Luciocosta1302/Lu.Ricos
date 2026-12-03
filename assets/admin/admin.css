@@ -108,3 +108,18 @@ legend { font: 700 13px var(--font-display); font-stretch: 112%; text-transform:
 .confirma form { padding: 20px; }
 .confirma ul { padding-left: 1.1rem; margin: 1rem 0; }
 .confirma li { margin: .25rem 0; }
+
+/* segurança */
+.config2fa { width: min(400px, 100%); }
+.config2fa h1 { margin: .2rem 0 0; font: 800 24px/1.1 var(--font-display); font-stretch: 112%; text-transform: uppercase; }
+.config2fa ol { margin: 0; padding-left: 1.1rem; font-size: 14px; display: grid; gap: .3rem; }
+.qr { background: #fff; border-radius: 14px; padding: 14px; width: max-content; margin: 0 auto; }
+.qr svg, .qr img { display: block; width: 220px; height: 220px; }
+code { display: block; font: 500 13px var(--font-mono); letter-spacing: .12em; word-break: break-all; background: #f6f6f3; border: 1px solid var(--line); border-radius: 10px; padding: .6rem; margin-top: .4rem; }
+details summary { cursor: pointer; }
+.registro { list-style: none; padding: 0; max-height: 46vh; overflow-y: auto; }
+.registro li { display: grid; grid-template-columns: auto 1fr; gap: .1rem .6rem; padding: .45rem 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.registro li .mono { grid-column: 1 / -1; }
+.registro .falha { color: var(--red); }
+.registro .entrada { color: var(--ok); }
+h3.mono { margin: 1rem 0 .2rem; }
