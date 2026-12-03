@@ -669,6 +669,7 @@
 
     jornal() {
       const [first, ...rest] = LR.articles;
+      const jc = $('[data-jcount]'); if (jc) jc.textContent = `${pad(LR.articles.length)} textos`;
       const f = $('[data-jfeature]');
       if (f) f.innerHTML = `
 <figure class="img-reveal parallax-wrap" data-cursor="Ler"><a href="${LR.url.article(first)}"><img ${pic(first.cover, '(max-width: 860px) 100vw, 58vw')} alt="" data-parallax=".1" fetchpriority="high"></a></figure>
