@@ -86,7 +86,8 @@ Cadastro de relógios, estoque, preços, fotos e status de verificação, sem ed
 
 | Variável | Para quê |
 | --- | --- |
-| `ADMIN_PASSWORD` | senha do painel (sem ela, a API responde 503) |
+| `ADMIN_PASSWORD_HASH` | senha do painel **em hash** (recomendado): rode `npm run admin:senha`, digite a senha e copie a linha `scrypt$…`. Quem vê as variáveis do Netlify não enxerga a senha |
+| `ADMIN_PASSWORD` | alternativa: a senha em texto. Use uma ou outra; sem nenhuma, a API responde 503 |
 | `ADMIN_SECRET` | texto aleatório longo para assinar a sessão |
 | `GITHUB_TOKEN` | token *fine-grained* só deste repositório, permissão **Contents: Read and write**. Sem ele o painel salva rascunhos mas não publica |
 | `GITHUB_REPO` / `GITHUB_BRANCH` | padrão `Luciocosta1302/Lu.Ricos` / `main` |
@@ -106,6 +107,8 @@ A chave fica só no armazém privado (Netlify Blobs), nunca no código nem no Gi
 - Sessão em cookie `HttpOnly` + `SameSite=Strict` + `Secure`, assinada, 12 h. Trocar `ADMIN_PASSWORD` derruba todas as sessões.
 - Mudanças só com cabeçalho próprio e da mesma origem; fotos conferidas pela assinatura do arquivo.
 - `admin.html` com CSP restrita, `X-Frame-Options: DENY`, sem cache, `noindex` e fora do `robots.txt`.
+- Chat (`/api/chat`): limite por IP guardado no Netlify Blobs (8 por minuto, 120 por dia), que não zera quando a função reinicia.
+- Nenhuma chave no código: `.env` no `.gitignore` e histórico do Git verificado (sem chaves de API, tokens ou senhas).
 - O token do GitHub só pode mexer em arquivos deste repositório. Toda publicação é um commit, e dá para desfazer pelo GitHub.
 
 ## Rodar localmente

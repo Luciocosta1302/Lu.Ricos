@@ -55,3 +55,19 @@ export function limitadorLogin({ max = 10, janelaMs = 15 * 60 * 1000 } = {}) {
     l.push(agora); t.set(ip, l); return true;
   };
 }
+
+/* ---------- Senha guardada como hash (ADMIN_PASSWORD_HASH) ----------
+   Formato: scrypt$<sal base64url>$<hash base64url>. Gere com: npm run admin:senha
+   Assim nem quem vê as variáveis do Netlify enxerga a senha. */
+const SCRYPT = { N: 16384, r: 8, p: 1, keylen: 32 };
+export function gerarHash(senha, sal = crypto.randomBytes(16)) {
+  const h = crypto.scryptSync(String(senha), sal, SCRYPT.keylen, { N: SCRYPT.N, r: SCRYPT.r, p: SCRYPT.p });
+  return `scrypt$${sal.toString('base64url')}$${h.toString('base64url')}`;
+}
+export function hashConfere(tentativa, hash) {
+  const [tipo, sal, esperado] = String(hash || '').split('$');
+  if (tipo !== 'scrypt' || !sal || !esperado || typeof tentativa !== 'string') return false;
+  const h = crypto.scryptSync(tentativa, Buffer.from(sal, 'base64url'), SCRYPT.keylen, { N: SCRYPT.N, r: SCRYPT.r, p: SCRYPT.p });
+  const e = Buffer.from(esperado, 'base64url');
+  return e.length === h.length && crypto.timingSafeEqual(h, e);
+}

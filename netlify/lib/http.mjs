@@ -27,7 +27,7 @@ export async function handleChat(req, { ip, provider, loadCatalog, rateLimit, cl
   if (req.method !== 'POST') return json(405, { error: 'method_not_allowed' }, { allow: 'POST' });
   if (!originAllowed(req, allowedOrigins)) return json(403, { error: 'forbidden' });
   if (!(req.headers.get('content-type') || '').includes('application/json')) return json(415, { error: 'unsupported_media_type' });
-  if (!rateLimit(ip)) return json(429, { error: 'rate_limited', message: 'Você enviou muitas mensagens seguidas. Aguarde um minuto.' });
+  if (!(await rateLimit(ip))) return json(429, { error: 'rate_limited', message: 'Você enviou muitas mensagens seguidas. Aguarde um minuto.' });
 
   let history;
   try {

@@ -165,3 +165,19 @@ test('rate limiting por IP', async () => {
   const res = await handleChat(req(ask('oi')), deps({ rateLimit: () => false }));
   assert.equal(res.status, 429);
 });
+
+/* ---------- Limite persistente (vale entre instâncias da função) ---------- */
+test('limite do chat guardado no armazém: nova instância continua limitada', async () => {
+  const { createPersistentRateLimiter } = await import('../netlify/lib/agent.mjs');
+  const { armazemMemoria } = await import('../netlify/lib/admin/armazenamento.mjs');
+  const armazem = armazemMemoria();
+  const a = createPersistentRateLimiter(armazem, { perMinute: 3, perDay: 10 });
+  for (let i = 0; i < 3; i++) assert.equal(await a('5.5.5.5', 1000 + i), true);
+  assert.equal(await a('5.5.5.5', 1010), false);
+  const b = createPersistentRateLimiter(armazem, { perMinute: 3, perDay: 10 }); // "outra instância"
+  assert.equal(await b('5.5.5.5', 1020), false, 'memória nova, mas o armazém lembra');
+  assert.equal(await b('6.6.6.6', 1020), true);
+  assert.equal(await b('5.5.5.5', 70_000), true, 'passou 1 minuto');
+  const falho = createPersistentRateLimiter({ ler: async () => { throw new Error('x'); }, gravar: async () => {} }, { perMinute: 3, perDay: 10 });
+  assert.equal(await falho('7.7.7.7', 0), true, 'se o armazém cair, o chat continua');
+});

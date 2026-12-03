@@ -12,7 +12,7 @@
      POST publicar                 um commit com catálogo + fotos
    ============================================================ */
 import { lerCatalogo, gravarCatalogo, validarProduto, aplicarAlteracoes, ErroValidacao, PASTA_FOTOS, PODE_PUBLICAR, slug } from './catalogo.mjs';
-import { senhaConfere, criarToken, lerToken, lerCookie, cookieSessao, cookieSaida } from './sessao.mjs';
+import { senhaConfere, hashConfere, criarToken, lerToken, lerCookie, cookieSessao, cookieSaida } from './sessao.mjs';
 import { criarSeguranca, conferirCodigo, novaChave, uriApp } from './seguranca.mjs';
 
 const DATA_JS = 'assets/data.js';
@@ -31,14 +31,17 @@ function ehImagem(buf) {
   return jpeg || webp;
 }
 
-export async function handleAdmin(req, { armazem, repositorio, senha, segredo, ip = '', limiteLogin = () => true, alerta = async () => {}, alertaConfigurado = false, resetar2fa = '', agora = Date.now, log = console }) {
+export async function handleAdmin(req, { armazem, repositorio, senha, senhaHash = '', segredo, ip = '', limiteLogin = () => true, alerta = async () => {}, alertaConfigurado = false, resetar2fa = '', agora = Date.now, log = console }) {
   const url = new URL(req.url);
   const rota = url.pathname.replace(/^\/api\/admin\/?/, '');
   const metodo = req.method;
   const seguro = url.protocol === 'https:';
-  const cfg = { senha, segredo };
+  // a senha pode vir pronta (ADMIN_PASSWORD) ou como hash (ADMIN_PASSWORD_HASH, preferível)
+  const credencial = senhaHash || senha;
+  const cfg = { senha: credencial, segredo };
+  const senhaCerta = t => (senhaHash ? hashConfere(t, senhaHash) : senhaConfere(t, senha));
 
-  if (!senha) return json(503, { erro: 'config', mensagem: 'Defina a variável ADMIN_PASSWORD no Netlify para usar o painel.' });
+  if (!credencial) return json(503, { erro: 'config', mensagem: 'Defina ADMIN_PASSWORD_HASH (ou ADMIN_PASSWORD) no Netlify para usar o painel.' });
 
   // Mudanças só do próprio site (cookie SameSite=Strict + cabeçalho próprio + mesma origem)
   if (metodo !== 'GET') {
@@ -59,7 +62,7 @@ export async function handleAdmin(req, { armazem, repositorio, senha, segredo, i
     const bloqueio = await seg.bloqueio(ip);
     if (bloqueio || !limiteLogin(ip)) return json(429, { erro: 'tentativas', mensagem: bloqueio || 'Muitas tentativas. Aguarde.' });
     let corpo = {}; try { corpo = await req.json(); } catch { /* corpo vazio */ }
-    if (!senhaConfere(corpo.senha, senha)) { await seg.falha(ip, 'senha errada'); return json(401, { erro: 'senha', mensagem: 'Senha ou código incorreto.' }); }
+    if (!senhaCerta(corpo.senha)) { await seg.falha(ip, 'senha errada'); return json(401, { erro: 'senha', mensagem: 'Senha ou código incorreto.' }); }
     const dois = await ler2fa(), estado = await seg.ler();
     if (!dois.ativo) {
       // primeiro acesso (ou 2FA reiniciado): sessão curta que só serve para configurar o aplicativo

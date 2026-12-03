@@ -299,3 +299,15 @@ test('ADMIN_2FA_RESET: configuração anterior é ignorada e o app é configurad
   const l2 = await env.chamar('POST', 'login', { senha: 'segredo-forte' });
   assert.equal(l2.corpo.pedirCodigo, true, 'a nova configuração vale');
 });
+
+test('senha guardada como hash (ADMIN_PASSWORD_HASH)', async () => {
+  const { gerarHash, hashConfere } = await import('../netlify/lib/admin/sessao.mjs');
+  const h = gerarHash('uma senha bem longa');
+  assert.match(h, /^scrypt\$[\w-]+\$[\w-]+$/);
+  assert.ok(hashConfere('uma senha bem longa', h));
+  assert.ok(!hashConfere('outra', h) && !hashConfere('x', 'lixo'));
+  const env = ambiente({ senha: '', senhaHash: h });
+  assert.equal((await env.chamar('POST', 'login', { senha: 'segredo-forte' })).status, 401);
+  const r = await env.chamar('POST', 'login', { senha: 'uma senha bem longa' });
+  assert.equal(r.status, 200); assert.equal(r.corpo.configurar2fa, true);
+});

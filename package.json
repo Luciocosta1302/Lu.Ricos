@@ -8,7 +8,8 @@
     "dev": "node scripts/dev-server.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:live": "node tests/live-smoke.mjs",
-    "seo": "node scripts/seo.mjs"
+    "seo": "node scripts/seo.mjs",
+    "admin:senha": "node scripts/admin-senha.mjs"
   },
   "engines": {
     "node": ">=20"

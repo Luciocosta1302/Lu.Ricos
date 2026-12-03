@@ -1,7 +1,8 @@
 /* ============================================================
    Netlify Function — /api/admin/* (painel administrativo)
    Variáveis de ambiente (Netlify → Site configuration → Environment variables):
-     ADMIN_PASSWORD  senha do painel (obrigatória)
+     ADMIN_PASSWORD_HASH senha do painel em hash (gere com: npm run admin:senha), preferível
+     ADMIN_PASSWORD  alternativa: a senha em texto (use uma ou outra)
      ADMIN_SECRET    texto aleatório longo para assinar a sessão (recomendado)
      GITHUB_TOKEN    token "fine-grained" só deste repositório, Contents: read and write
      GITHUB_REPO     dono/repositório (padrão: Luciocosta1302/Lu.Ricos)
@@ -38,6 +39,7 @@ export default async (req, context) => handleAdmin(req, {
     ? repositorioGitHub({ token: env.GITHUB_TOKEN, repo: env.GITHUB_REPO || 'Luciocosta1302/Lu.Ricos', branch: env.GITHUB_BRANCH || 'main' })
     : somenteLeitura,
   senha: env.ADMIN_PASSWORD,
+  senhaHash: env.ADMIN_PASSWORD_HASH || '',
   segredo: env.ADMIN_SECRET,
   ip: context?.ip || req.headers.get('x-nf-client-connection-ip') || '',
   limiteLogin, // limite rápido em memória; o bloqueio que vale fica no armazém
