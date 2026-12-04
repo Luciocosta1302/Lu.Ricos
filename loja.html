@@ -57,8 +57,21 @@
     </div>
   </section>
   <section class="wrap">
+    <form class="filters" data-filters role="search" aria-label="Buscar e filtrar relógios" onsubmit="return false">
+      <div class="filters-search">
+        <label class="sr-only" for="busca">Buscar relógio</label>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="busca" type="search" name="q" placeholder="Buscar modelo, marca ou cor" autocomplete="off" enterkeyhint="search" data-q>
+      </div>
+      <div class="filters-selects">
+        <div class="select"><label class="sr-only" for="f-para">Público</label><select id="f-para" name="para" data-f="para"><option value="">Masculino e feminino</option></select></div>
+        <div class="select"><label class="sr-only" for="f-marca">Marca</label><select id="f-marca" name="marca" data-f="marca"><option value="">Todas as marcas</option></select></div>
+        <div class="select"><label class="sr-only" for="f-preco">Preço</label><select id="f-preco" name="preco" data-f="preco"><option value="">Qualquer preço</option></select></div>
+        <button class="filters-clear" type="button" data-clear hidden>Limpar filtros ×</button>
+      </div>
+    </form>
     <div class="toolbar">
-      <div class="chips" data-chips></div>
+      <div class="chips" data-chips aria-label="Pulseira"></div>
       <div class="toolbar-right">
         <button class="chip is-active" type="button" data-col-filter hidden></button>
         <div class="select"><label class="sr-only" for="sort">Ordenar</label><select id="sort" data-sort><option value="padrao">Ordenar: padrão</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome A–Z</option></select></div>
@@ -220,7 +233,7 @@
     <div class="pcard-price num">R$ 149,90</div>
   </div>
 </article><!--/pre--></div>
-    <p class="empty" data-empty hidden>Nenhum relógio nesta combinação.</p>
+    <div class="empty" data-empty hidden><p>Nenhum relógio com essa busca ou filtro.</p><p><button class="link" type="button" data-clear>Limpar e ver todos <span class="arrow">→</span></button></p></div>
   </section>
 
   <section class="section wrap">
