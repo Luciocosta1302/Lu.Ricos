@@ -538,12 +538,12 @@ LR.products = [
     "code": "LR-14",
     "brand": "Casio",
     "name": "Casio Digital Prateado",
-    "subtitle": "Digital · seminovo, sem uso · pulseira prateada",
+    "subtitle": "Digital · novo, nunca usado · pulseira prateada",
     "collection": "digital",
     "category": "Metal",
     "price": 149.9,
     "status": "disponivel",
-    "badge": "Seminovo",
+    "badge": "Novidade",
     "images": [
       "assets/img/relogios/casio-digital-prateado-01.jpg",
       "assets/img/relogios/casio-digital-prateado-02.jpg"
@@ -554,12 +554,12 @@ LR.products = [
     "sizes": [
       "Único"
     ],
-    "desc": "Relógio digital com caixa pequena de cantos arredondados, mostrador branco e pulseira prateada, no visual vintage que voltou com força. O mostrador indica alarme, luz e os botões de modo e reset. Peça seminova: veio de segunda mão, sem uso.",
+    "desc": "Relógio digital com caixa pequena de cantos arredondados, mostrador branco e pulseira prateada, no visual vintage que voltou com força. O mostrador indica alarme, luz e os botões de modo e reset. Nunca foi usado: ainda está com a película de proteção.",
     "para": "ela",
     "specs": {
       "Marca": "Casio",
       "Tipo": "Digital",
-      "Estado": "Seminovo, sem uso",
+      "Estado": "Novo, nunca usado, com película de proteção",
       "Caixa": "Prateada, quadrada de cantos arredondados",
       "Mostrador": "Branco, visor digital",
       "Funções indicadas no mostrador": "Alarme, luz, modo, start e reset",
