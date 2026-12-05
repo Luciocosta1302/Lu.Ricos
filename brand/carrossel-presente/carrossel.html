@@ -1,0 +1,127 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+/* Carrossel "Qual relógio dar de presente pra ela?" — LU.RICOS, Natal 2026.
+   Toques do Lúcio: arte panorâmica que atravessa os slides, fundo com textura de papel,
+   raios de sol, ondas em faixas, recortes colados sobre formas e título com sombra em relevo.
+   Na identidade da loja: vermelho Estojo, creme, ouro e grafite; Archivo + Cormorant itálico + Martian Mono.
+   6 slides de 1080 × 1350 = tela de 6480 × 1350, cortada em 6 pelo script de render. */
+:root { --red: #b91f3a; --red2: #cc2744; --red3: #8f1529; --ink: #111214; --cream: #f3ead8; --cream2: #e6d8bc; --gold: #c9a462; --gold2: #f3d9a0; }
+html, body { margin: 0; background: #000; }
+#c { position: relative; width: 6480px; height: 1350px; overflow: hidden; background: var(--red); font-family: Archivo, sans-serif; color: var(--cream); }
+#c * { box-sizing: border-box; }
+.a { position: absolute; }
+.mono { font: 500 22px "Martian Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+/* título com sombra em relevo (o "3D" dos carrosséis do Lúcio) */
+.relevo { text-shadow: 3px 3px 0 var(--gold), 6px 6px 0 var(--gold), 9px 9px 0 var(--red3), 12px 12px 0 var(--red3), 14px 16px 22px rgba(0,0,0,.35); }
+.big { font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: .88; }
+.it { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 700; color: var(--gold2); letter-spacing: -.01em; line-height: .9; }
+.logo { font-weight: 800; font-size: 44px; font-stretch: 125%; letter-spacing: -.01em; }
+.logo i { display: inline-block; width: 9px; height: 9px; background: var(--red2); margin: 0 3px; }
+.logo.cream i { background: var(--gold2); }
+/* textura de papel: manchas grandes + grão fino */
+.tex { inset: 0; pointer-events: none; }
+.tex.mancha { z-index: 1; opacity: .55; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0045' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .08  0 0 0 0 .14  0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"); }
+.tex.grao { z-index: 60; opacity: .16; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.tex.risco { z-index: 2; opacity: .18; mix-blend-mode: screen; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .8  0 0 0 2.2 -1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E"); }
+/* arco creme onde cada relógio fica, com textura de papel própria */
+.arco { z-index: 6; border-radius: 300px 300px 18px 18px; background: var(--cream); box-shadow: 0 30px 60px rgba(60,0,10,.35); overflow: hidden; }
+.arco::before { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .78  0 0 0 0 .66  0 0 0 0 .45  0 0 0 1.2 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); }
+.arco::after { content: ""; position: absolute; inset: 14px; border: 2px solid var(--gold); border-radius: 286px 286px 10px 10px; opacity: .8; }
+.watch { z-index: 20; filter: drop-shadow(0 34px 30px rgba(40,0,8,.45)) drop-shadow(0 6px 8px rgba(0,0,0,.3)); }
+.num { z-index: 8; font-weight: 800; font-stretch: 125%; font-size: 230px; line-height: .8; color: transparent; -webkit-text-stroke: 3px var(--gold2); opacity: .9; }
+.glint { z-index: 30; width: 80px; height: 80px; mix-blend-mode: screen; }
+.glint::before, .glint::after { content: ""; position: absolute; left: 50%; top: 50%; background: radial-gradient(closest-side, #fff, rgba(255,240,210,.6) 30%, transparent); }
+.glint::before { width: 100%; height: 6%; transform: translate(-50%, -50%); } .glint::after { width: 6%; height: 100%; transform: translate(-50%, -50%); }
+.chip { display: inline-flex; align-items: center; gap: 14px; padding: 16px 26px; border-radius: 999px; background: var(--cream); color: var(--ink); }
+.fact { display: flex; align-items: center; gap: 22px; font: 500 30px/1.25 Archivo, sans-serif; color: var(--ink); }
+.fact svg { width: 54px; height: 54px; flex: none; padding: 12px; border-radius: 50%; background: var(--red2); fill: none; stroke: var(--cream); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<body>
+<div id="c"></div>
+<script>
+const W = 1080, H = 1350, R = '../recortes-png/', NATAL = '../recortes-natal-ia/';
+const perfis = [
+  { img: 'sg-mini-belle-silver.png', ar: 639 / 1600, antes: 'Para quem é', palavra: 'Discreta', nome: 'Saint Germain Mini Belle Silver', fato: '24 mm · prateado · combina com tudo', g: [.5, .245] },
+  { img: 'sg-mini-belle-gold.png', ar: 666 / 1600, antes: 'Para quem ama', palavra: 'Dourado', nome: 'Saint Germain Mini Belle Gold', fato: '24 mm · dourado · delicado no pulso', g: [.24, .27] },
+  { img: 'sg-vintage-amber.png', ar: 666 / 1589, antes: 'Para quem curte', palavra: 'Vintage', nome: 'Saint Germain Vintage Amber', fato: 'Romanos · ponteiros azuis · couro croco', g: [.62, .25] },
+  { img: 'sg-boxy-bicolor.png', ar: 601 / 1600, antes: 'Para quem mistura', palavra: 'Prata<br>e ouro', nome: 'Saint Germain Boxy Bicolor', fato: 'Caixa quadrada · pulseira bicolor', g: [.3, .3] },
+];
+
+/* raios de sol saindo da emenda dos slides 1 e 2 (atravessam a divisão, como no carrossel da Liga) */
+const raios = `<div class="a" style="left:${W - 1300}px;top:${H - 1300}px;width:2600px;height:2600px;z-index:2;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg, rgba(255,215,200,.16) 0 7deg, transparent 7deg 15deg);
+  -webkit-mask-image:radial-gradient(closest-side, #000 25%, transparent 92%);mask-image:radial-gradient(closest-side, #000 25%, transparent 92%)"></div>`;
+
+/* fita dourada ondulada que corre o carrossel inteiro, por trás dos arcos */
+const fita = (() => { let d = 'M -20 1140'; for (let x = 0; x <= 6480 + 540; x += 540) d += ` C ${x + 180} 1060, ${x + 360} 1220, ${x + 540} 1140`;
+  return `<svg class="a" width="6480" height="1350" style="left:0;top:0;z-index:4"><path d="${d}" fill="none" stroke="#f3d9a0" stroke-width="10" opacity=".55"/><path d="${d}" transform="translate(0 26)" fill="none" stroke="#c9a462" stroke-width="3" opacity=".6" stroke-dasharray="2 14" stroke-linecap="round"/></svg>`; })();
+
+/* ondas em faixas na base, contínuas de ponta a ponta */
+const ondas = (() => { const cores = ['#f3ead8', '#c9a462', '#f3ead8', '#8f1529']; let s = '';
+  cores.forEach((c, i) => { const y = 1236 + i * 30; let d = `M 0 ${y}`; for (let x = 0; x < 6480; x += 180) d += ` q 45 -22 90 0 t 90 0`; d += ` V 1350 H 0 Z`; s += `<path d="${d}" fill="${c}"/>`; });
+  return `<svg class="a" width="6480" height="1350" style="left:0;top:0;z-index:12">${s}</svg>`; })();
+
+const estrela = (x, y, s = 1, z = 25) => `<svg class="a" viewBox="0 0 40 40" style="left:${x}px;top:${y}px;width:${40 * s}px;z-index:${z}"><path d="M20 0 C21 14 26 19 40 20 C26 21 21 26 20 40 C19 26 14 21 0 20 C14 19 19 14 20 0Z" fill="#f3d9a0"/></svg>`;
+
+/* slide 1: capa */
+const capa = `
+  <div class="a logo cream" style="left:64px;top:70px;z-index:40">LU<i></i>RICOS</div>
+  <div class="a mono" style="right:${6480 - W + 64}px;top:82px;z-index:40;opacity:.85">Guia de Natal · 2026</div>
+  <div class="a big relevo" style="left:64px;top:250px;z-index:30;font-size:150px;font-stretch:118%">Qual<br>relógio</div>
+  <div class="a it relevo" style="left:70px;top:520px;z-index:30;font-size:150px;text-shadow:3px 3px 0 #8f1529,6px 6px 0 #8f1529,10px 12px 20px rgba(0,0,0,.3)">dar de<br>presente</div>
+  <div class="a big relevo" style="left:64px;top:790px;z-index:30;font-size:150px;font-stretch:118%">pra ela?</div>
+  <div class="a mono" style="left:64px;top:960px;z-index:30;opacity:.9;line-height:1.6;letter-spacing:.1em">4 relógios novos,<br>um para cada estilo.</div>
+  <img class="a watch" src="${NATAL}caixa-presente.png" style="left:850px;top:930px;width:300px;transform:rotate(9deg);z-index:22">
+  ${estrela(780, 880, 1.4)}${estrela(1010, 860, .8)}${estrela(560, 210, .9)}
+  <div class="a chip mono" style="left:64px;top:1118px;z-index:40;font-size:20px">Arrasta <span style="color:var(--red2);font-size:28px">→</span></div>`;
+
+/* slides 2 a 5: um perfil por slide, arco de um lado e texto do outro (alternando) */
+const slide = (p, k) => {
+  const x0 = k * W, direita = k % 2 === 1;
+  const aw = 470, ah = 880, ax = x0 + (direita ? 1080 - 56 - aw : 56), ay = 300;
+  const wh = 1080, ww = wh * p.ar, wx = ax + aw / 2 - ww / 2, wy = 150;
+  const tx = x0 + (direita ? 64 : 56 + aw + 40), tw = 1080 - aw - 56 - 40 - 64;
+  return `
+  <div class="a arco" style="left:${ax}px;top:${ay}px;width:${aw}px;height:${ah}px"></div>
+  <img class="a watch" src="${R}${p.img}" style="left:${wx}px;top:${wy}px;width:${ww}px">
+  <div class="a glint" style="left:${wx + ww * p.g[0] - 40}px;top:${wy + wh * p.g[1] - 40}px"></div>
+  <div class="a num" style="left:${tx - 6}px;top:150px">0${k}</div>
+  <div class="a" style="left:${tx}px;top:430px;width:${tw}px;z-index:30">
+    <div class="it" style="font-size:66px">${p.antes}</div>
+    <div class="big relevo" style="font-size:${p.palavra.includes('<br>') ? 100 : 104}px;font-stretch:80%;margin-top:14px">${p.palavra}</div>
+    <div style="width:70px;height:4px;background:var(--gold2);margin:44px 0 30px"></div>
+    <div class="mono" style="font-size:20px;line-height:1.6;letter-spacing:.1em">${p.nome}</div>
+    <div style="font:400 28px/1.35 Archivo, sans-serif;margin-top:14px;opacity:.9">${p.fato}</div>
+  </div>
+  ${estrela(direita ? ax - 30 : ax + aw - 20, ay - 40, 1.2)}`;
+};
+
+/* slide 6: fechamento, num bloco creme que entra pela emenda (como o bloco amarelo do carrossel de verão) */
+const x6 = 5 * W;
+const icone = { pin: '<path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>', card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>', gift: '<rect x="4" y="10" width="16" height="10" rx="1"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-3-6-3-6 0M12 7c2-3 6-3 6 0"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>' };
+const ic = k => `<svg viewBox="0 0 24 24">${icone[k]}</svg>`;
+const fim = `
+  <svg class="a" width="1300" height="1350" style="left:${x6 - 120}px;top:0;z-index:7"><path d="M 120 0 H 1300 V 1350 H 120 C 40 1150, 210 1000, 120 800 C 30 600, 200 420, 120 230 C 80 140, 130 60, 120 0 Z" fill="#f3ead8"/></svg>
+  <div class="a" style="left:${x6 - 120}px;top:0;width:1300px;height:1350px;z-index:8;opacity:.45;mix-blend-mode:multiply;clip-path:path('M 120 0 H 1300 V 1350 H 120 C 40 1150, 210 1000, 120 800 C 30 600, 200 420, 120 230 C 80 140, 130 60, 120 0 Z');background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .78  0 0 0 0 .66  0 0 0 0 .45  0 0 0 1.2 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E&quot;)"></div>
+  <div class="a logo" style="left:${x6 + 150}px;top:70px;z-index:40;color:var(--ink)">LU<i></i>RICOS</div>
+  <div class="a" style="left:${x6 + 150}px;top:220px;z-index:30;color:var(--ink)">
+    <div class="mono" style="color:var(--red3)">Presente que chega a tempo</div>
+    <div class="it" style="font-size:84px;color:var(--ink);margin-top:26px">Peça até</div>
+    <div class="big" style="font-size:250px;font-stretch:112%;color:var(--red2);text-shadow:4px 4px 0 var(--gold),8px 8px 0 var(--ink);margin-top:6px">22/12</div>
+    <div style="font:500 36px/1.3 Archivo, sans-serif;margin-top:26px;max-width:780px">e ele chega antes do Natal em Marabá.</div>
+  </div>
+  <div class="a" style="left:${x6 + 150}px;top:770px;z-index:30;display:grid;gap:26px">
+    <div class="fact">${ic('pin')}Entrega em Marabá em até 2 dias úteis</div>
+    <div class="fact">${ic('card')}Pix ou cartão, com opção de parcelar</div>
+    <div class="fact">${ic('gift')}Cada um é peça única</div>
+    <div class="fact">${ic('chat')}Chama no direct ou no WhatsApp</div>
+  </div>
+  <div class="a mono" style="left:${x6 + 150}px;top:1160px;z-index:40;color:var(--ink);font-size:20px">@lu.ricos · storeluricos.netlify.app</div>
+  ${estrela(x6 + 900, 230, 1.3, 31)}${estrela(x6 + 960, 330, .7, 31)}`;
+
+document.getElementById('c').innerHTML = `
+  <div class="a tex mancha"></div><div class="a tex risco"></div>
+  ${raios}${fita}${ondas}${capa}${perfis.map((p, i) => slide(p, i + 1)).join('')}${fim}
+  <div class="a tex grao"></div>`;
+</script>
