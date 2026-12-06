@@ -325,7 +325,7 @@ LR.products = [
   },
   {
     "id": "sunlifex-cronografo",
-    "stock": 2,
+    "stock": 0,
     "escolha": "visual de cronógrafo, robusto, com data em janela própria.",
     "code": "LR-07",
     "brand": "Sunlifex",
@@ -334,8 +334,8 @@ LR.products = [
     "collection": "aco",
     "category": "Aço",
     "price": 199.99,
-    "status": "disponivel",
-    "badge": "Novidade",
+    "status": "esgotado",
+    "badge": "",
     "images": [
       "assets/img/relogios/sunlifex-01.jpg",
       "assets/img/relogios/sunlifex-02.jpg",
