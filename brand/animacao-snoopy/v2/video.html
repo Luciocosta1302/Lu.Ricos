@@ -56,10 +56,11 @@ function cronografo() {
     <circle cx="200" cy="200" r="160" fill="#2b2b2d"/>${sub(200, 120)}${sub(280, 200)}${sub(200, 280)}${sub(120, 200)}
     <g class="crono"><line x1="200" y1="228" x2="200" y2="44" stroke="#fff" stroke-width="3"/><circle cx="200" cy="200" r="7" fill="#fff"/></g></svg>`;
 }
-const lua = `<svg viewBox="0 0 400 400" width="100%" height="100%"><circle cx="200" cy="200" r="198" fill="#d8d8d8"/>${[[120, 140, 34], [250, 110, 22], [280, 250, 40], [150, 280, 26], [210, 200, 16], [90, 230, 14]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#bdbdbd"/><circle cx="${x + 4}" cy="${y + 4}" r="${r * .8}" fill="#c9c9c9"/>`).join('')}<circle cx="200" cy="200" r="198" fill="url(#ret)"/></svg>`;
-const terra = `<svg viewBox="0 0 300 300" width="100%" height="100%"><circle cx="150" cy="150" r="148" fill="#9ec1d9"/><path d="M60 90 C 90 60 140 70 150 100 C 160 130 120 150 100 170 C 80 190 50 160 60 90 Z M170 170 C 200 150 250 170 240 210 C 230 250 190 250 180 230 C 170 210 150 190 170 170 Z M160 40 C 190 30 220 50 210 70 C 200 85 170 75 160 40 Z" fill="#7fae86"/><circle cx="150" cy="150" r="148" fill="url(#ret)"/></svg>`;
+const lua = `<img src="img/lua.png" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.15))">`;
+const terra = `<img src="img/terra.png" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.15))">`;
 const explosao = `<svg viewBox="0 0 300 300" width="100%" height="100%"><path d="M150 0 L172 92 L262 40 L208 122 L300 150 L208 178 L262 260 L172 208 L150 300 L128 208 L38 260 L92 178 L0 150 L92 122 L38 40 L128 92 Z" fill="#f2e48c"/><circle cx="150" cy="150" r="46" fill="#fffbe6"/></svg>`;
 const energia = `<svg viewBox="0 0 200 200" width="100%" height="100%"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#1b1b1c" stroke-width="10"/><path d="M100 40 V100" stroke="#1b1b1c" stroke-width="14" stroke-linecap="round"/><path d="M62 66 A 50 50 0 1 0 138 66" fill="none" stroke="#1b1b1c" stroke-width="14" stroke-linecap="round"/><line class="corte" x1="30" y1="170" x2="170" y2="30" stroke="#cc2744" stroke-width="16" stroke-linecap="round"/></svg>`;
+const explosaoAnim = `<div style="position:relative;width:100%;height:100%">${Array.from({ length: 10 }, (_, i) => `<img class="qd" src="img/expl-${String(i).padStart(2, '0')}.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0">`).join('')}</div>`;
 const brilho = `<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21 14 26 19 40 20 C26 21 21 26 20 40 C19 26 14 21 0 20 C14 19 19 14 20 0Z" fill="#f2e48c"/></svg>`;
 const seta = (rot = 0) => `<svg viewBox="0 0 220 140" width="100%" height="100%" style="transform:rotate(${rot}deg)"><path class="traco" d="M10 120 C 70 120 120 90 170 30" fill="none" stroke="#cc2744" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="ponta" d="M140 34 L172 26 L170 60" fill="none" stroke="#cc2744" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg>`;
 const circulo = `<svg viewBox="0 0 300 300" width="100%" height="100%"><ellipse class="traco" cx="150" cy="150" rx="135" ry="128" fill="none" stroke="#cc2744" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-8 150 150)"/></svg>`;
@@ -87,10 +88,12 @@ const C = [
    { x: 600, y: 700, w: 400, h: 400, at: W(3.5), anim: 'grow', html: '<div class="sol" style="width:100%;height:100%"></div>' },
    { x: 640, y: 680, w: 330, h: 460, at: W(3.68), anim: 'stamp', html: img(I + 'broche-nasa.png'), r: 6, sfx: 'stamp' },
    { x: 600, y: 1150, w: 420, h: 80, at: W(4.24), anim: 'pop', html: txt('tag', 'Prêmio da NASA', 'display:inline-block') },
+   { x: 870, y: 590, w: 150, h: 134, at: W(4.24), anim: 'pop', html: img(I + 'nasa-logo.png'), z: 4 },
    { x: 0, y: 0, w: 1080, h: 200, at: 0, html: '<div class="credito">Imagens: Peanuts · NASA</div>' },
  ]},
  { leg: [[0, 'Em 1968, a NASA escolheu um mascote de segurança pros astronautas: o Snoopy.'], [W(6.36), 'E o próprio criador dele, o Charles Schulz, desenhou o broche.']], els: [
    { x: 60, y: 230, w: 960, h: 340, at: W(.2), anim: 'left', html: txt('out', '1968', 'font-size:330px'), out: W(6.3) },
+   { x: 820, y: 560, w: 190, h: 170, at: W(2.16), anim: 'pop', html: img(I + 'nasa-logo.png'), out: W(6.3), z: 4, sfx: 'pop' },
    { x: 110, y: 600, w: 860, h: 540, at: W(2.98), anim: 'up', html: foto(I + 'pelucia-artemis.jpg', false, '50% 40%'), r: -2, out: W(6.8), sfx: 'papel' },
    { x: 120, y: 1150, w: 860, h: 60, at: W(3.2), anim: 'fade', html: txt('mono', 'O Snoopy de pelúcia voou na nave Artemis I, em 2022', 'font-size:18px;color:#555'), out: W(6.8) },
    { x: 640, y: 560, w: 380, h: 140, at: W(5.52), anim: 'pop', html: txt('mao', 'o Snoopy!', 'font-size:96px'), out: W(6.8), sfx: 'pop' },
@@ -125,8 +128,8 @@ const C = [
    { x: 800, y: 700, w: 230, h: 230, at: W(1.36), anim: 'pop', html: lua, out: W(3.7) },
    { x: 300, y: 820, w: 160, h: 140, at: W(1.36), anim: 'fade', html: img(I + 'ic-capsula.png'), fn: 'viajar', out: W(3.7), sfx: 'whoosh' },
    { x: 120, y: 560, w: 840, h: 820, at: W(3.76), anim: 'slam', html: foto(P + 'as13-59-8500.jpg', true, '50% 50%'), sfx: 'explosao', fn: 'tremer' },
-   { x: 620, y: 480, w: 420, h: 420, at: W(3.76), anim: 'boom', html: explosao, z: 5 },
-   { x: 80, y: 250, w: 940, h: 260, at: W(4.48), anim: 'up', html: txt('head', '“Houston, <span class="mao" style="font-size:120px">tivemos um problema.</span>”', 'font-size:80px') },
+   { x: 470, y: 330, w: 620, h: 800, at: W(3.76), anim: 'fade', html: explosaoAnim, fn: 'sprite', z: 5 },
+   { x: 80, y: 250, w: 940, h: 260, at: W(4.48), anim: 'up', html: txt('head', '“Houston, <span class="mao" style="font-size:120px">tivemos um problema.</span>”', 'font-size:80px'), fn: 'glitch' },
    { x: 560, y: 1230, w: 460, h: 140, at: W(8.48), anim: 'stamp', html: txt('stamp', 'BEM GRANDE', 'font-size:66px;display:inline-block;background:#efefed'), z: 6, sfx: 'stamp' },
    { x: 0, y: 0, w: 1080, h: 200, at: 0, html: '<div class="credito">Fotos: NASA</div>' },
  ]},
@@ -249,6 +252,16 @@ const FN = {
   cronometro(el, e, lt) { const secs = 14 * eInOut(seg(lt, W(.32), W(2.9))); el.querySelectorAll('.crono').forEach(g => g.setAttribute('transform', `rotate(${secs * 6} 200 200)`)); },
   contador(el, e, lt) { const secs = Math.floor(14 * eInOut(seg(lt, W(.32), W(2.9)))); const s = el.querySelector('.cnt'); const v = `00:${String(secs).padStart(2, '0')}`; if (s.textContent !== v) s.textContent = v; },
   pontos(el, e, lt) { el.querySelectorAll('.pt').forEach((p, i) => { const q = seg(lt, e.at + i * .006, e.at + i * .006 + .2); p.setAttribute('opacity', i === 99 ? q : q * (1 - seg(lt, W(7.64), W(8.0)) * .75)); if (i === 99) p.setAttribute('r', 13 + seg(lt, W(7.64), W(7.9)) * 7); }); },
+  sprite(el, e, lt) { const qd = el.querySelectorAll('.qd'), k = seg(lt, e.at, e.at + 1.2), i = Math.min(9, Math.floor(k * 10)); qd.forEach((q, j) => q.style.opacity = j === i ? 1 : 0); el.style.transform = `scale(${1 + k * .15})`; },
+  glitch(el, e, lt) {
+    const u = lt - e.at; if (u < 0 || u > 1.9) { el.style.textShadow = ''; return; }
+    const f = Math.floor(lt * 30), r = n => ((Math.sin(f * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;   // pseudo-aleatório estável por quadro
+    const forte = (u < .25 || (u > .9 && u < 1.05) || (u > 1.6 && u < 1.72)) ? 1 : .25;
+    const dx = (r(1) - .5) * 26 * forte, dy = (r(2) - .5) * 8 * forte;
+    el.style.transform += ` translate(${dx}px, ${dy}px)`;
+    el.style.textShadow = `${-6 * forte}px 0 rgba(204,39,68,.75), ${6 * forte}px 0 rgba(40,170,200,.6)`;
+    el.style.clipPath = forte === 1 && r(3) > .5 ? `inset(${Math.floor(r(4) * 60)}% 0 ${Math.floor(r(5) * 30)}% 0)` : 'none';
+  },
   apagar(el, e, lt) { el.style.opacity = parseFloat(el.style.opacity) * (1 - seg(lt, W(2.72), W(3.2)) * .8); },
 };
 
