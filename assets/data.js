@@ -695,6 +695,9 @@ LR.collection = slug => LR.collections.find(c => c.slug === slug);
 LR.norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 LR.publico = p => p.para === 'ela' ? 'ela' : 'ele';
 LR.PUBLICOS = [['ele', 'Masculino'], ['ela', 'Feminino']];
+/* "Feminino" ou "Masculino": aparece no card, na página do relógio e no título da página,
+   para a pessoa saber o público sem precisar perguntar */
+LR.genero = p => LR.publico(p) === 'ela' ? 'Feminino' : 'Masculino';
 LR.PRECOS = [
   { k: 'ate-150', label: 'Até R$ 150', min: 0, max: 150 },
   { k: '150-250', label: 'R$ 150 a R$ 250', min: 150, max: 250 },

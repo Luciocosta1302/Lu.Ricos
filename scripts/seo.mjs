@@ -62,7 +62,7 @@ const crumbs = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map
 const product = p => ({
   '@type': 'Product', '@id': `${abs(LR.url.product(p))}#produto`, name: p.name, sku: p.code, mpn: p.code,
   description: p.desc, image: p.images.map(abs), url: abs(LR.url.product(p)),
-  brand: { '@type': 'Brand', name: p.brand }, category: `Relógios > Pulseira de ${p.category.toLowerCase()}`, color: p.colors.join(', '),
+  brand: { '@type': 'Brand', name: p.brand }, audience: { '@type': 'PeopleAudience', suggestedGender: LR.publico(p) === 'ela' ? 'female' : 'male' }, category: `Relógios > Pulseira de ${p.category.toLowerCase()}`, color: p.colors.join(', '),
   additionalProperty: Object.entries(p.specs || {}).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
   offers: { '@type': 'Offer', url: abs(LR.url.product(p)), price: p.price.toFixed(2), priceCurrency: B.currency, availability: AVAIL[p.status] || AVAIL.disponivel, seller: { '@id': `${SITE}/#loja` } },
 });
@@ -112,13 +112,13 @@ const CARD_SIZES = '(max-width: 520px) 50vw, (max-width: 860px) 50vw, (max-width
 const badgeClass = p => p.status === 'esgotado' ? 'is-out' : /destaque|novidade|edição|encomenda/i.test(p.badge) ? 'is-signal' : '';
 const card = (p, i) => `
 <article class="pcard ${p.status === 'esgotado' ? 'is-out' : ''}" data-id="${p.id}">
-  <a class="pcard-link" href="${LR.url.product(p)}" aria-label="${esc(p.name)} — ${esc(p.subtitle)}"></a>
+  <a class="pcard-link" href="${LR.url.product(p)}" aria-label="${esc(p.name)}, relógio ${LR.genero(p).toLowerCase()} — ${esc(p.subtitle)}"></a>
   <div class="pcard-media">
     <img class="main" ${pic(p.images[0], CARD_SIZES)} alt="${esc(p.name)}" loading="${i < 3 ? 'eager' : 'lazy'}">
     ${p.badge ? `<span class="pcard-badge ${badgeClass(p)}">${esc(p.badge)}</span>` : ''}
   </div>
   <div class="pcard-info">
-    <div><h3 class="pcard-name">${esc(p.name)}</h3><p class="pcard-sub">${esc(p.code)} · ${esc(p.subtitle)}</p></div>
+    <div><h3 class="pcard-name">${esc(p.name)}</h3><p class="pcard-sub">${esc(p.code)} · <b class="pcard-genero">${LR.genero(p)}</b> · ${esc(p.subtitle)}</p></div>
     <div class="pcard-price num">${price(p.price)}</div>
   </div>
 </article>`;
@@ -129,9 +129,9 @@ const written = [];
 for (const p of LR.products) {
   const col = LR.collection(p.collection);
   const url = abs(LR.url.product(p));
-  const desc = `${p.name} (${p.subtitle.replace(' · ', ', ')}) por ${price(p.price)}. ${p.desc}`.slice(0, 158).replace(/\s+\S*$/, '…');
+  const desc = `Relógio ${LR.genero(p).toLowerCase()} ${p.name} (${p.subtitle.replace(' · ', ', ')}) por ${price(p.price)}. ${p.desc}`.slice(0, 158).replace(/\s+\S*$/, '…');
   let html = head(produtoTpl, {
-    title: `${p.name} — ${price(p.price)} · ${B.name}`, description: desc, url, image: p.images[0], type: 'product',
+    title: `${p.name} · Relógio ${LR.genero(p).toLowerCase()} — ${price(p.price)} · ${B.name}`, description: desc, url, image: p.images[0], type: 'product',
     jsonld: ld(product(p), crumbs([['Início', ''], ['Vitrine', 'loja.html'], [p.name, LR.url.product(p)]])),
   });
   html = html.replace('<body data-page="produto">', `<body data-page="produto" data-product="${p.id}">`);
@@ -139,8 +139,8 @@ for (const p of LR.products) {
 <div class="pdp-gallery">${p.images.map((s, i) => `<figure><img ${pic(s, '(max-width: 860px) 100vw, 58vw')} alt="${esc(p.name)} — vista ${i + 1}" loading="${i ? 'lazy' : 'eager'}"></figure>`).join('')}</div>
 <div class="pdp-info">
   <div class="crumbs"><a class="label" href="loja.html">Vitrine</a><span class="label">/</span><a class="label" href="colecoes.html#${col.slug}">${esc(col.name)}</a><span class="label">/</span><span class="label label-ink">${esc(p.code)}</span></div>
-  <div><div class="pdp-top"><span class="label">${esc(p.code)}${p.badge ? ` · ${esc(p.badge)}` : ''}</span><span class="pdp-price num">${price(p.price)}</span></div>
-  <h1 class="display pdp-title">${esc(p.name)}</h1><p class="muted">${esc(p.subtitle)}</p></div>
+  <div><div class="pdp-top"><span class="label">${esc(p.code)} · ${LR.genero(p)}${p.badge ? ` · ${esc(p.badge)}` : ''}</span><span class="pdp-price num">${price(p.price)}</span></div>
+  <h1 class="display pdp-title">${esc(p.name)}</h1><p class="muted"><span class="pdp-genero">Relógio ${LR.genero(p).toLowerCase()}</span> · ${esc(p.subtitle)}</p></div>
   <p class="pdp-desc">${esc(p.desc)}</p>
   <ul class="spec-list">${Object.entries(p.specs || {}).map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join('')}</ul>
   <p class="pdp-desc">${STATUS[p.status]}${LR.stockLabel(p, true) ? ` · ${LR.stockLabel(p, true)}` : ''}. ${B.entrega}. ${B.pagamento}. Compra pelo WhatsApp. <a href="${wa(`Olá! Tenho interesse no ${p.code} ${p.name}.`)}">Falar no WhatsApp</a></p>

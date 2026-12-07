@@ -331,6 +331,8 @@ main.page-enter { animation: page-in 1s var(--ease-out); }
 .pcard-info { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; padding: 1rem 1rem 1.1rem; align-items: start; }
 .pcard-name { font-family: var(--font-display); font-weight: 500; letter-spacing: -.02em; text-transform: uppercase; font-size: 1rem; line-height: 1.1; }
 .pcard-sub { color: var(--mute); font-size: 12px; margin-top: .25rem; }
+.pcard-genero { font-weight: 600; color: var(--ink); }
+.pdp-genero { font-weight: 600; color: var(--ink); }
 .pcard-price { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
 .pcard.is-out .pcard-media img { filter: grayscale(1) contrast(.9); opacity: .55; }
 .pcard a.pcard-link { position: absolute; inset: 0; z-index: 1; }

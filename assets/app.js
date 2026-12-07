@@ -265,7 +265,7 @@
         out.innerHTML = list.length ? list.slice(0, 4).map(p => `
 <a class="mres" href="${LR.url.product(p)}" data-transition-label="${esc(p.name)}">
   <img ${pic(p.images[0], '56px')} alt="" loading="lazy">
-  <span><strong>${esc(p.name)}</strong><small>${esc(p.code)} · ${p.status === 'esgotado' ? 'Esgotado' : LR.format.price(p.price)}</small></span>
+  <span><strong>${esc(p.name)}</strong><small>${esc(p.code)} · ${LR.genero(p)} · ${p.status === 'esgotado' ? 'Esgotado' : LR.format.price(p.price)}</small></span>
 </a>`).join('') + `<a class="mres-all" href="loja.html?q=${encodeURIComponent(q)}">${list.length > 4 ? `Ver os ${list.length} resultados` : 'Ver na vitrine'} <span class="arrow">→</span></a>`
           : `<p class="mres-none">Nenhum relógio com “${esc(q)}”. Tente a marca, a cor ou o tipo de pulseira.</p>`;
       };
@@ -549,7 +549,7 @@
       const label = p.status === 'esgotado' ? 'Esgotado' : p.status === 'encomenda' ? 'Encomendar' : 'Adicionar';
       return `
 <article class="pcard ${p.status === 'esgotado' ? 'is-out' : ''}" data-reveal style="--d:${(i % 4) * .08}s" data-id="${p.id}">
-  <a class="pcard-link" href="${LR.url.product(p)}" aria-label="${esc(p.name)} — ${esc(p.subtitle)}" data-cursor="Ver"></a>
+  <a class="pcard-link" href="${LR.url.product(p)}" aria-label="${esc(p.name)}, relógio ${LR.genero(p).toLowerCase()} — ${esc(p.subtitle)}" data-cursor="Ver"></a>
   <div class="pcard-media">
     <img class="main" ${pic(p.images[0], CARD_SIZES)} alt="${esc(p.name)}" loading="${opts.eager && i < 3 ? 'eager' : 'lazy'}">
     ${p.images[1] ? `<img class="alt" ${pic(p.images[1], CARD_SIZES)} alt="" loading="lazy" aria-hidden="true">` : ''}
@@ -558,7 +558,7 @@
     <div class="pcard-quick">${p.status === 'esgotado' ? `<a class="btn btn-ghost" style="width:100%" href="${wa(`Olá! Quero ser avisado quando ${p.code} ${p.name} voltar.`)}" target="_blank" rel="noopener">Avise-me</a>` : `<button class="btn" type="button" data-add="${p.id}">${label} <span class="arrow">+</span></button>`}</div>
   </div>
   <div class="pcard-info">
-    <div><h3 class="pcard-name">${esc(p.name)}</h3><p class="pcard-sub">${esc(p.code)} · ${esc(p.subtitle)}</p></div>
+    <div><h3 class="pcard-name">${esc(p.name)}</h3><p class="pcard-sub">${esc(p.code)} · <b class="pcard-genero">${LR.genero(p)}</b> · ${esc(p.subtitle)}</p></div>
     <div class="pcard-price num">${LR.format.price(p.price)}</div>
   </div>
 </article>`;
@@ -656,7 +656,7 @@
       const p = LR.byId(document.body.dataset.product || qid) || LR.products[0];
       // endereço antigo (produto.html?id=…): vai para a página própria do relógio
       if (qid && !document.body.dataset.product && LR.byId(qid)) { location.replace(LR.url.product(p)); return; }
-      if (!document.body.dataset.product) document.title = `${p.name} — ${p.code} · ${B.name}`;
+      if (!document.body.dataset.product) document.title = `${p.name} · Relógio ${LR.genero(p).toLowerCase()} — ${p.code} · ${B.name}`;
       const col = LR.collection(p.collection);
       let color = p.colors[0], size = p.sizes[0];
       const root = $('[data-pdp]');
@@ -667,9 +667,9 @@
 <div class="pdp-info">
   <div class="crumbs"><a class="label" href="loja.html">Vitrine</a><span class="label">/</span><a class="label" href="colecoes.html#${col.slug}">${esc(col.name)}</a><span class="label">/</span><span class="label label-ink">${esc(p.code)}</span></div>
   <div>
-    <div class="pdp-top"><span class="label">${esc(p.code)} ${p.badge ? `· <span style="color:${p.status === 'esgotado' ? 'inherit' : 'var(--signal)'}">${esc(p.badge)}</span>` : ''}</span><span class="pdp-price num">${LR.format.price(p.price)}</span></div>
+    <div class="pdp-top"><span class="label">${esc(p.code)} · ${LR.genero(p)} ${p.badge ? `· <span style="color:${p.status === 'esgotado' ? 'inherit' : 'var(--signal)'}">${esc(p.badge)}</span>` : ''}</span><span class="pdp-price num">${LR.format.price(p.price)}</span></div>
     <h1 class="display pdp-title split" style="margin-top:.6rem">${esc(p.name)}</h1>
-    <p class="muted" style="margin-top:.6rem">${esc(p.subtitle)}</p>
+    <p class="muted" style="margin-top:.6rem"><span class="pdp-genero">Relógio ${LR.genero(p).toLowerCase()}</span> · ${esc(p.subtitle)}</p>
     ${LR.stockLabel(p, true) ? `<p class="stock-tag"><i></i>${esc(LR.stockLabel(p, true))}</p>` : ''}
   </div>
   <p class="pdp-desc" data-reveal>${esc(p.desc)}</p>
