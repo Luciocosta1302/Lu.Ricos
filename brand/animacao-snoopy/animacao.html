@@ -244,24 +244,24 @@ V.innerHTML = DEFS + `
 /* ---------- roteiro: cena, início, fim e legenda ---------- */
 const CENAS = [
   { id: 'c1', a: 0, b: 4.6 },
-  { id: 'c1b', a: 4.6, b: 10.4, leg: 'Em 1969, o módulo lunar da Apollo 10 se chamava... Snoopy.' },
-  { id: 'c2', a: 10.4, b: 15.2, leg: 'Em 1970, a Apollo 13 partiu para a Lua.' },
-  { id: 'c3', a: 15.2, b: 20.2, leg: 'No caminho, um tanque de oxigênio explodiu.' },
-  { id: 'c4', a: 20.2, b: 25.6, leg: 'Para voltar, o motor tinha que ligar no tempo exato.' },
-  { id: 'c5', a: 25.6, b: 32, leg: 'O tempo foi marcado no cronógrafo do pulso. Sem pressão, né?' },
-  { id: 'c6', a: 32, b: 37, leg: 'Pousaram no mar em 17 de abril de 1970.' },
-  { id: 'c7', a: 37, b: 42.8, leg: 'A NASA deu à marca do relógio seu prêmio de segurança.' },
-  { id: 'c8o', a: 42.8, b: 48, leg: 'Edições Speedmaster Snoopy em 2003, 2015 e 2020.' },
-  { id: 'c8t', a: 48, b: 52.8, leg: 'A Timex coloca o Snoopy nos relógios desde os anos 60.' },
-  { id: 'c8s', a: 52.8, b: 57.4, leg: 'Edição de 55 anos do Seiko 5 Sports, com o Snoopy surfista.' },
-  { id: 'c8m', a: 57.4, b: 62, leg: 'O MoonSwatch Snoopy: branco em março e preto em abril de 2024.' },
-  { id: 'c8r', a: 62, b: 66.6, leg: 'Orient e Peanuts comemoraram 75 anos com edições limitadas.' },
-  { id: 'c8a', a: 66.6, b: 71.2, leg: 'Cinco relógios Snoopy Flying Ace, 250 peças de cada.' },
-  { id: 'c8f', a: 71.2, b: 76.2, leg: 'Edições de 25 a 50 peças desde 2021.' },
-  { id: 'c8', a: 76.2, b: 81.2, leg: 'Do espaço ao pulso de gente comum.' },
-  { id: 'c9', a: 81.2, b: 85.5 },
+  { id: 'c1b', a: 4.6, b: 15.63, leg: 'Em 1969, o módulo lunar da Apollo 10 se chamava... Snoopy.' },
+  { id: 'c2', a: 15.63, b: 20.43, leg: 'Em 1970, a Apollo 13 partiu para a Lua.' },
+  { id: 'c3', a: 20.43, b: 25.56, leg: 'No caminho, um tanque de oxigênio explodiu.' },
+  { id: 'c4', a: 25.56, b: 32.28, leg: 'Para voltar, o motor tinha que ligar no tempo exato.' },
+  { id: 'c5', a: 32.28, b: 38.68, leg: 'O tempo foi marcado no cronógrafo do pulso. Sem pressão, né?' },
+  { id: 'c6', a: 38.68, b: 43.68, leg: 'Pousaram no mar em 17 de abril de 1970.' },
+  { id: 'c7', a: 43.68, b: 51.86, leg: 'A NASA deu à marca do relógio seu prêmio de segurança.' },
+  { id: 'c8o', a: 51.86, b: 58.38, leg: 'Edições Speedmaster Snoopy em 2003, 2015 e 2020.' },
+  { id: 'c8t', a: 58.38, b: 64.21, leg: 'A Timex coloca o Snoopy nos relógios desde os anos 60.' },
+  { id: 'c8s', a: 64.21, b: 69.02, leg: 'Edição de 55 anos do Seiko 5 Sports, com o Snoopy surfista.' },
+  { id: 'c8m', a: 69.02, b: 73.95, leg: 'O MoonSwatch Snoopy: branco em março e preto em abril de 2024.' },
+  { id: 'c8r', a: 73.95, b: 79.55, leg: 'Orient e Peanuts comemoraram 75 anos com edições limitadas.' },
+  { id: 'c8a', a: 79.55, b: 84.15, leg: 'Cinco relógios Snoopy Flying Ace, 250 peças de cada.' },
+  { id: 'c8f', a: 84.15, b: 89.15, leg: 'Edições de 25 a 50 peças desde 2021.' },
+  { id: 'c8', a: 89.15, b: 94.15, leg: 'Do espaço ao pulso de gente comum.' },
+  { id: 'c9', a: 94.15, b: 98.94 },
 ];
-const DUR = 85.5;
+const DUR = 98.94;
 const $ = id => document.getElementById(id);
 const set = (id, { x = 0, y = 0, s = 1, r = 0, o, sx } = {}) => { const e = typeof id === 'string' ? $(id) : id; e.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${sx !== undefined ? sx : s}, ${s})`; if (o !== undefined) e.style.opacity = o; };
 const rot = (root, sel, deg, cx = 200, cy = 200) => root.querySelectorAll(sel).forEach(g => g.setAttribute('transform', `rotate(${deg} ${cx} ${cy})`));
@@ -392,11 +392,11 @@ const ANIM = {
    (pontos de passagem suavizados + uma onda leve). Entra e sai devagar. */
 const VOOS = [
   // canto de baixo à esquerda: entra pela esquerda, faz uma volta e sai subindo pela esquerda
-  { a: 13.5, b: 19, pts: [[-260, 1720], [120, 1690], [330, 1600], [300, 1470], [130, 1440], [-260, 1380]], onda: 26 },
+  { a: 21.63, b: 27.13, pts: [[-260, 1720], [120, 1690], [330, 1600], [300, 1470], [130, 1440], [-260, 1380]], onda: 26 },
   // canto de cima à direita: entra pela direita, desce em ondas e volta pela direita
-  { a: 44, b: 49.5, pts: [[1340, 260], [960, 200], [790, 300], [860, 420], [1040, 380], [1340, 330]], onda: 22 },
+  { a: 52.86, b: 58.36, pts: [[1340, 260], [960, 200], [790, 300], [860, 420], [1040, 380], [1340, 330]], onda: 22 },
   // faixa de baixo: atravessa a tela da esquerda para a direita em ondas
-  { a: 70, b: 76, pts: [[-280, 1760], [200, 1690], [540, 1770], [880, 1690], [1360, 1740]], onda: 30 },
+  { a: 84.55, b: 90.55, pts: [[-280, 1760], [200, 1690], [540, 1770], [880, 1690], [1360, 1740]], onda: 30 },
 ];
 const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return .5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); };
 function noVoo(v, u) {
