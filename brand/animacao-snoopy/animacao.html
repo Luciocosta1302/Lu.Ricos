@@ -11,7 +11,7 @@
 html, body { margin: 0; background: var(--paper); }
 #v { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #efefed url(ref/papel.jpg) center/cover; font-family: Archivo, sans-serif; color: var(--ink); }
 .a { position: absolute; }
-.cena { position: absolute; inset: 0; opacity: 0; }
+.cena { position: absolute; inset: 0; opacity: 0; z-index: 1; }
 .grain { inset: 0; z-index: 90; opacity: .07; mix-blend-mode: multiply; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .4  0 0 0 0 .4  0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .recorte { filter: drop-shadow(0 18px 22px rgba(0,0,0,.16)) drop-shadow(0 3px 4px rgba(0,0,0,.12)); }
 .sol { border-radius: 50%; background: var(--yellow); }
@@ -108,7 +108,6 @@ V.innerHTML = DEFS + `
   <div class="a sol" id="c1sol" style="left:290px;top:860px;width:500px;height:500px"></div>
   <img class="a recorte" id="c1rel" src="ref/omega.png" style="left:330px;top:720px;height:780px">
   <div class="a head" id="c1t" style="left:80px;top:250px;width:960px;font-size:84px">${palavras('Por que esse')} <span class="w mao" style="font-size:124px;color:#cc2744">cachorrinho</span><br>${palavras('tá em relógio de')}<br>${palavras('astronauta?')}</div>
-  <div class="a aside" id="c1as" style="left:600px;top:560px;font-size:56px;transform-origin:0 50%">(spoiler: ele não<br>sabe ver as horas)</div>
   <div class="a mono credito">Imagem: Omega</div>
 </div>
 <div class="cena" id="c1b">
@@ -158,16 +157,26 @@ V.innerHTML = DEFS + `
   <div class="a mono" id="c7k" style="left:80px;top:260px">O prêmio da NASA</div>
   <div class="a head" id="c7t" style="left:80px;top:310px;font-size:150px;font-stretch:112%">Silver<br><span class="mao" style="font-size:190px;font-weight:600;letter-spacing:0">Snoopy</span></div>
   <div class="a aside" id="c7as" style="left:620px;top:560px;font-size:54px">um broche de<br>cachorrinho. sim.</div>
-  <div class="a mono credito">Foto do broche: reprodução</div>
+  <div class="a foto" id="c7bolsa" style="left:90px;top:1000px;width:320px;height:320px"><img src="ref/bolsa.jpg" style="filter:grayscale(1) contrast(1.05)"></div>
+  <div class="a mono credito">Imagens: reprodução · Omega</div>
 </div>
 <div class="cena" id="c8o">
   <div class="a sol" id="c8osol" style="left:330px;top:720px;width:440px;height:440px"></div>
-  <img class="a recorte" id="c8oimg" src="ref/omega.png" style="left:250px;top:560px;height:700px">
+  <img class="a recorte" id="c8oimg" src="ref/omega.png" style="left:150px;top:560px;height:700px">
   <div class="a mono" id="c8ok" style="left:80px;top:260px">Omega Speedmaster</div>
   <div class="a head" id="c8ot" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("A Omega fez do prêmio")} <span class="w mao" style="font-size:120px;color:#cc2744">uma coleção.</span></div>
-  <div class="a aside" id="c8oas" style="left:680px;top:820px;font-size:50px;line-height:1.05;width:360px">1.970 peças em 2015.<br>sacou o número?</div>
+  <div class="a foto" id="c8ofoto" style="left:580px;top:700px;width:400px;height:500px"><img src="ref/caixa-lua.jpg" style="filter:none"></div>
   <div class="a head chip" id="c8oy0" style="left:80px;top:1300px;font-size:64px">2003</div><div class="a head chip" id="c8oy1" style="left:270px;top:1300px;font-size:64px">2015</div><div class="a head chip" id="c8oy2" style="left:460px;top:1300px;font-size:64px">2020</div>
-  <div class="a mono credito">Imagem: Omega</div>
+  <div class="a mono credito">Imagens: Omega · reprodução</div>
+</div>
+<div class="cena" id="c8s">
+  <div class="a sol" id="c8ssol" style="left:330px;top:720px;width:440px;height:440px"></div>
+  <img class="a recorte" id="c8simg" src="ref/seiko.png" style="left:250px;top:560px;height:700px">
+  <div class="a mono" id="c8sk" style="left:80px;top:260px">Seiko 5 Sports · 2023</div>
+  <div class="a head" id="c8st" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("Até a Seiko")} <span class="w mao" style="font-size:120px;color:#cc2744">entrou na onda.</span></div>
+  <div class="a aside" id="c8sas" style="left:680px;top:820px;font-size:50px;line-height:1.05;width:360px">de prancha<br>de surfe</div>
+  
+  <div class="a mono credito">Imagem: Seiko</div>
 </div>
 <div class="cena" id="c8m">
   <div class="a sol" id="c8msol" style="left:330px;top:720px;width:440px;height:440px"></div>
@@ -180,12 +189,21 @@ V.innerHTML = DEFS + `
 </div>
 <div class="cena" id="c8t">
   <div class="a sol" id="c8tsol" style="left:330px;top:720px;width:440px;height:440px"></div>
-  <img class="a recorte" id="c8timg" src="ref/timex.png" style="left:230px;top:560px;height:620px">
+  <img class="a recorte" id="c8timg" src="ref/timex3.png" style="left:90px;top:700px;height:470px">
   <div class="a mono" id="c8tk" style="left:80px;top:260px">Timex · desde os anos 60</div>
   <div class="a head" id="c8tt" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("Há décadas no mostrador da")} <span class="w mao" style="font-size:120px;color:#cc2744">Timex.</span></div>
-  <div class="a aside" id="c8tas" style="left:680px;top:820px;font-size:50px;line-height:1.05;width:360px">e ele ainda não<br>aprendeu a ver as horas</div>
+  <div class="a aside" id="c8tas" style="left:600px;top:1190px;font-size:50px;line-height:1.05;width:360px">até fantasiado<br>de múmia</div>
   
   <div class="a mono credito">Imagem: Timex</div>
+</div>
+<div class="cena" id="c8r">
+  <div class="a sol" id="c8rsol" style="left:330px;top:720px;width:440px;height:440px"></div>
+  <img class="a recorte" id="c8rimg" src="ref/orient.png" style="left:260px;top:560px;height:640px">
+  <div class="a mono" id="c8rk" style="left:80px;top:260px">Orient · 2025</div>
+  <div class="a head" id="c8rt" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("75 anos.")} <span class="w mao" style="font-size:120px;color:#cc2744">Dos dois.</span></div>
+  <div class="a aside" id="c8ras" style="left:680px;top:820px;font-size:50px;line-height:1.05;width:360px">tirando um cochilo<br>no mostrador</div>
+  
+  <div class="a mono credito">Imagem: Orient</div>
 </div>
 <div class="cena" id="c8a">
   <div class="a sol" id="c8asol" style="left:330px;top:720px;width:440px;height:440px"></div>
@@ -196,10 +214,19 @@ V.innerHTML = DEFS + `
   
   <div class="a mono credito">Imagem: AVI-8</div>
 </div>
+<div class="cena" id="c8f">
+  <div class="a sol" id="c8fsol" style="left:330px;top:720px;width:440px;height:440px"></div>
+  <img class="a recorte" id="c8fimg" src="ref/franck.png" style="left:290px;top:560px;height:760px">
+  <div class="a mono" id="c8fk" style="left:80px;top:260px">Franck Muller × Bamford</div>
+  <div class="a head" id="c8ft" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("E chegou")} <span class="w mao" style="font-size:120px;color:#cc2744">ao luxo.</span></div>
+  <div class="a aside" id="c8fas" style="left:680px;top:820px;font-size:50px;line-height:1.05;width:360px">e os números vêm<br>embaralhados mesmo</div>
+  
+  <div class="a mono credito">Imagem: Bamford Watch Department</div>
+</div>
 <div class="cena" id="c8">
   <div class="a head" id="c8t" style="left:80px;top:260px;width:920px;font-size:90px">${palavras('E o cachorrinho')} <span class="w mao" style="font-size:130px;color:#cc2744">virou lenda.</span></div>
-  ${[['moonswatch', 551 / 998, 110, 600, -6], ['omega', 336 / 610, 600, 580, 5], ['timex', 610 / 1048, 120, 1010, 4], ['avi8', 731 / 1420, 620, 1000, -5]].map(([n, ar, x, y, r], i) => `<img class="a recorte" id="c8i${i}" src="ref/${n}.png" data-r="${r}" style="left:${x}px;top:${y}px;height:${i < 2 ? 460 : 400}px">`).join('')}
-  <div class="a mono credito">Imagens: Swatch · Omega · Timex · AVI-8</div>
+  ${[['moonswatch', 110, 560, 400, -6], ['omega', 420, 540, 420, 3], ['seiko', 700, 580, 380, 7], ['timex', 40, 960, 340, -4], ['orient', 300, 990, 300, 5], ['avi8', 560, 950, 350, -5], ['franck', 820, 940, 360, 6]].map(([n, x, y, h, r], i) => `<img class="a recorte" id="c8i${i}" src="ref/${n}.png" data-r="${r}" style="left:${x}px;top:${y}px;height:${h}px">`).join('')}
+  <div class="a mono credito">Imagens: Swatch · Omega · Seiko · Timex · Orient · AVI-8 · Bamford</div>
 </div>
 <div class="cena" id="c9">
   <div class="a sol" id="c9sol" style="left:340px;top:560px;width:400px;height:400px"></div>
@@ -209,6 +236,8 @@ V.innerHTML = DEFS + `
   <div class="a mono" id="c9at" style="left:0;width:1080px;text-align:center;top:975px">@lu.ricos</div>
   ${[['esmeralda', 774 / 1391], ['colmeia', 620 / 1400], ['riviera', 635 / 997]].map(([n, ar], i) => `<img class="a recorte" id="c9r${i}" src="loja/${n}.png" style="left:${[150, 410, 690][i]}px;top:${1090 + (i === 1 ? 0 : 40)}px;height:${i === 1 ? 420 : 340}px">`).join('')}
 </div>
+<div class="a" id="fogBg" style="left:0;top:0;width:300px;height:321px;z-index:0;transform-origin:50% 50%"><img src="ref/foguete-snoopy.png" style="width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18))"></div>
+<div class="a" id="rastro" style="left:0;top:0;width:1080px;height:1920px;z-index:0;pointer-events:none"></div>
 <div class="a pilula" id="leg" style="opacity:0"></div>
 <div class="a grain"></div>`;
 
@@ -222,14 +251,17 @@ const CENAS = [
   { id: 'c5', a: 25.6, b: 32, leg: 'O tempo foi marcado no cronógrafo do pulso. Sem pressão, né?' },
   { id: 'c6', a: 32, b: 37, leg: 'Pousaram no mar em 17 de abril de 1970.' },
   { id: 'c7', a: 37, b: 42.8, leg: 'A NASA deu à marca do relógio seu prêmio de segurança.' },
-  { id: 'c8o', a: 42.8, b: 48.4, leg: 'Edições Speedmaster Snoopy em 2003, 2015 e 2020.' },
-  { id: 'c8m', a: 48.4, b: 53.4, leg: 'Vendido só nas lojas Swatch.' },
-  { id: 'c8t', a: 53.4, b: 58.2, leg: 'A Timex coloca o Snoopy nos relógios desde os anos 60.' },
-  { id: 'c8a', a: 58.2, b: 63.4, leg: 'Cinco relógios Snoopy Flying Ace, 250 peças de cada.' },
-  { id: 'c8', a: 63.4, b: 68.4, leg: 'Do espaço ao pulso de gente comum.' },
-  { id: 'c9', a: 68.4, b: 72.5 },
+  { id: 'c8o', a: 42.8, b: 48, leg: 'Edições Speedmaster Snoopy em 2003, 2015 e 2020.' },
+  { id: 'c8t', a: 48, b: 52.8, leg: 'A Timex coloca o Snoopy nos relógios desde os anos 60.' },
+  { id: 'c8s', a: 52.8, b: 57.4, leg: 'Edição de 55 anos do Seiko 5 Sports, com o Snoopy surfista.' },
+  { id: 'c8m', a: 57.4, b: 62, leg: 'O MoonSwatch Snoopy: branco em março e preto em abril de 2024.' },
+  { id: 'c8r', a: 62, b: 66.6, leg: 'Orient e Peanuts comemoraram 75 anos com edições limitadas.' },
+  { id: 'c8a', a: 66.6, b: 71.2, leg: 'Cinco relógios Snoopy Flying Ace, 250 peças de cada.' },
+  { id: 'c8f', a: 71.2, b: 76.2, leg: 'Edições de 25 a 50 peças desde 2021.' },
+  { id: 'c8', a: 76.2, b: 81.2, leg: 'Do espaço ao pulso de gente comum.' },
+  { id: 'c9', a: 81.2, b: 85.5 },
 ];
-const DUR = 72.5;
+const DUR = 85.5;
 const $ = id => document.getElementById(id);
 const set = (id, { x = 0, y = 0, s = 1, r = 0, o, sx } = {}) => { const e = typeof id === 'string' ? $(id) : id; e.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${sx !== undefined ? sx : s}, ${s})`; if (o !== undefined) e.style.opacity = o; };
 const rot = (root, sel, deg, cx = 200, cy = 200) => root.querySelectorAll(sel).forEach(g => g.setAttribute('transform', `rotate(${deg} ${cx} ${cy})`));
@@ -237,6 +269,27 @@ const entra = (lt, d = 0, dur = .55) => eOut(seg(lt, d, d + dur));
 const palavrasEm = (root, lt, d0, step) => root.querySelectorAll('.w').forEach((w, i) => { const k = entra(lt, d0 + i * step, .4); w.style.opacity = k; w.style.transform = `translateY(${(1 - k) * 40}px)`; });
 
 const ANIM = {
+  c8s(lt) {
+    set('c8ssol', { s: entra(lt, 0, .7) }); set('c8sk', { o: entra(lt, .1, .4) });
+    palavrasEm($('c8st'), lt, .2, .12);
+    const k = eBack(seg(lt, .3, 1.1)); set('c8simg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
+    const as = $('c8sas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
+    for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8sy' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+  },
+  c8r(lt) {
+    set('c8rsol', { s: entra(lt, 0, .7) }); set('c8rk', { o: entra(lt, .1, .4) });
+    palavrasEm($('c8rt'), lt, .2, .12);
+    const k = eBack(seg(lt, .3, 1.1)); set('c8rimg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
+    const as = $('c8ras'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
+    for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8ry' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+  },
+  c8f(lt) {
+    set('c8fsol', { s: entra(lt, 0, .7) }); set('c8fk', { o: entra(lt, .1, .4) });
+    palavrasEm($('c8ft'), lt, .2, .12);
+    const k = eBack(seg(lt, .3, 1.1)); set('c8fimg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
+    const as = $('c8fas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
+    for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8fy' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+  },
   c1b(lt) {
     set('c1bk', { o: entra(lt, 0, .4) });
     palavrasEm($('c1bt'), lt, .1, .12);
@@ -248,35 +301,35 @@ const ANIM = {
     set('c8osol', { s: entra(lt, 0, .7) }); set('c8ok', { o: entra(lt, .1, .4) });
     palavrasEm($('c8ot'), lt, .2, .12);
     const k = eBack(seg(lt, .3, 1.1)); set('c8oimg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
-    const a = eBack(seg(lt, 2.2, 2.7)); set('c8oas', { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) });
+    const as = $('c8oas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
     for (let i = 0; i < 3; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8oy' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+    const f = eBack(seg(lt, 2.2, 2.9)); set('c8ofoto', { s: lerp(.5, 1, f), o: seg(lt, 2.2, 2.4), r: 6 * f });
   },
   c8m(lt) {
     set('c8msol', { s: entra(lt, 0, .7) }); set('c8mk', { o: entra(lt, .1, .4) });
     palavrasEm($('c8mt'), lt, .2, .12);
     const k = eBack(seg(lt, .3, 1.1)); set('c8mimg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
-    const a = eBack(seg(lt, 2.2, 2.7)); set('c8mas', { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) });
+    const as = $('c8mas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
     for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8my' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
   },
   c8t(lt) {
     set('c8tsol', { s: entra(lt, 0, .7) }); set('c8tk', { o: entra(lt, .1, .4) });
     palavrasEm($('c8tt'), lt, .2, .12);
     const k = eBack(seg(lt, .3, 1.1)); set('c8timg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
-    const a = eBack(seg(lt, 2.2, 2.7)); set('c8tas', { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) });
+    const as = $('c8tas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
     for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8ty' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
   },
   c8a(lt) {
     set('c8asol', { s: entra(lt, 0, .7) }); set('c8ak', { o: entra(lt, .1, .4) });
     palavrasEm($('c8at'), lt, .2, .12);
     const k = eBack(seg(lt, .3, 1.1)); set('c8aimg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
-    const a = eBack(seg(lt, 2.2, 2.7)); set('c8aas', { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) });
+    const as = $('c8aas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
     for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8ay' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
   },
   c1(lt) {
     const k = eBack(seg(lt, .1, .9)); set('c1rel', { s: lerp(.4, 1, k), o: seg(lt, .1, .4), r: (1 - k) * -25 + Math.sin(lt * 2) * 2 });
     set('c1sol', { s: entra(lt, 0, .8) });
     palavrasEm($('c1t'), lt, .3, .14);
-    const a = eBack(seg(lt, 2.3, 2.8)); set('c1as', { s: a, r: -6 * a, o: seg(lt, 2.3, 2.4) });
   },
   c2(lt) {
     set('c2ano', { x: lerp(-200, 0, entra(lt, 0, .7)), o: entra(lt, 0, .5) });
@@ -321,10 +374,11 @@ const ANIM = {
     set('c7b1', { s: Math.max(0, Math.sin(lt * 3.2)) * 1.1, r: lt * 60 }); set('c7b2', { s: Math.max(0, Math.sin(lt * 3.2 + 2)) * 1.1, r: -lt * 60 });
     set('c7k', { o: entra(lt, .5, .4) }); set('c7t', { o: entra(lt, .7, .5), y: (1 - entra(lt, .7, .5)) * 50 });
     const a = eBack(seg(lt, 2.6, 3.1)); set('c7as', { s: a, r: 5 * a, o: seg(lt, 2.6, 2.7) });
+    const b = eBack(seg(lt, 3.4, 4.1)); set('c7bolsa', { s: lerp(.5, 1, b), o: seg(lt, 3.4, 3.6), r: -7 * b });
   },
   c8(lt) {
     palavrasEm($('c8t'), lt, 0, .14);
-    [0, 1, 2, 3].forEach(i => { const e = $('c8i' + i), k = eBack(seg(lt, .7 + i * .35, 1.3 + i * .35)); set(e, { s: lerp(.3, 1, k), o: seg(lt, .7 + i * .35, .9 + i * .35), y: (1 - k) * 120, r: +e.dataset.r * k + Math.sin(lt * 2 + i) * 1.5 }); });
+    [0, 1, 2, 3, 4, 5, 6].forEach(i => { const e = $('c8i' + i), k = eBack(seg(lt, .6 + i * .22, 1.2 + i * .22)); set(e, { s: lerp(.3, 1, k), o: seg(lt, .6 + i * .22, .8 + i * .22), y: (1 - k) * 120, r: +e.dataset.r * k + Math.sin(lt * 2 + i) * 1.5 }); });
   },
   c9(lt) {
     set('c9sol', { s: entra(lt, 0, .7) });
@@ -334,8 +388,19 @@ const ANIM = {
   },
 };
 
+/* foguete de fundo: atravessa a tela na diagonal a cada 13 s, com um rastro de fumaça */
+const FOG_P = 13;
+const fogPos = u => ({ x: lerp(-180, 1260, u) + Math.sin(u * Math.PI * 3) * 70, y: lerp(1750, -260, u) });
+function voaFoguete(t) {
+  const u = (t % FOG_P) / FOG_P, p = fogPos(u), q = fogPos(Math.min(1, u + .01));
+  const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+  $('fogBg').style.transform = `translate(${p.x - 150}px, ${p.y - 160}px) rotate(${ang * .45 + Math.sin(t * 3) * 3}deg)`;
+  let puffs = ''; for (let i = 1; i <= 7; i++) { const v = u - i * .018; if (v < 0) continue; const r = fogPos(v); puffs += `<div style="position:absolute;left:${r.x - 16 - i * 2}px;top:${r.y - 16 - i * 2}px;width:${32 + i * 4}px;height:${32 + i * 4}px;border-radius:50%;background:rgba(160,160,160,${.32 - i * .04})"></div>`; }
+  $('rastro').innerHTML = puffs;
+}
 window.DUR = DUR;
 window.render = t => {
+  voaFoguete(t);
   const leg = $('leg'); let legTxt = '', legO = 0;
   for (const c of CENAS) {
     const el = $(c.id), lt = t - c.a, fadeIn = seg(t, c.a, c.a + .25), fadeOut = 1 - seg(t, c.b - .25, c.b);
