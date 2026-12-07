@@ -236,7 +236,7 @@ V.innerHTML = DEFS + `
   <div class="a mono" id="c9at" style="left:0;width:1080px;text-align:center;top:975px">@lu.ricos</div>
   ${[['esmeralda', 774 / 1391], ['colmeia', 620 / 1400], ['riviera', 635 / 997]].map(([n, ar], i) => `<img class="a recorte" id="c9r${i}" src="loja/${n}.png" style="left:${[150, 410, 690][i]}px;top:${1090 + (i === 1 ? 0 : 40)}px;height:${i === 1 ? 420 : 340}px">`).join('')}
 </div>
-<div class="a" id="fogBg" style="left:0;top:0;width:300px;height:321px;z-index:0;transform-origin:50% 50%"><img src="ref/foguete-snoopy.png" style="width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18))"></div>
+<div class="a" id="fogBg" style="left:0;top:0;width:300px;height:321px;z-index:0;transform-origin:35% 35%;opacity:0"><img src="ref/foguete-snoopy.png" style="width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18))"></div>
 <div class="a" id="rastro" style="left:0;top:0;width:1080px;height:1920px;z-index:0;pointer-events:none"></div>
 <div class="a pilula" id="leg" style="opacity:0"></div>
 <div class="a grain"></div>`;
@@ -388,14 +388,32 @@ const ANIM = {
   },
 };
 
-/* foguete de fundo: atravessa a tela na diagonal a cada 13 s, com um rastro de fumaça */
-const FOG_P = 13;
-const fogPos = u => ({ x: lerp(-180, 1260, u) + Math.sin(u * Math.PI * 3) * 70, y: lerp(1750, -260, u) });
+/* foguete do Snoopy ao fundo: só 3 aparições, perto dos cantos, cada uma com um trajeto próprio
+   (pontos de passagem suavizados + uma onda leve). Entra e sai devagar. */
+const VOOS = [
+  // canto de baixo à esquerda: entra pela esquerda, faz uma volta e sai subindo pela esquerda
+  { a: 13.5, b: 19, pts: [[-260, 1720], [120, 1690], [330, 1600], [300, 1470], [130, 1440], [-260, 1380]], onda: 26 },
+  // canto de cima à direita: entra pela direita, desce em ondas e volta pela direita
+  { a: 44, b: 49.5, pts: [[1340, 260], [960, 200], [790, 300], [860, 420], [1040, 380], [1340, 330]], onda: 22 },
+  // faixa de baixo: atravessa a tela da esquerda para a direita em ondas
+  { a: 70, b: 76, pts: [[-280, 1760], [200, 1690], [540, 1770], [880, 1690], [1360, 1740]], onda: 30 },
+];
+const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return .5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); };
+function noVoo(v, u) {
+  const P = v.pts, n = P.length - 1, x = clamp(u) * n, i = Math.min(n - 1, Math.floor(x)), f = x - i;
+  const g = k => P[Math.max(0, Math.min(n, k))];
+  const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+  return { x: cr(p0[0], p1[0], p2[0], p3[0], f), y: cr(p0[1], p1[1], p2[1], p3[1], f) + Math.sin(u * Math.PI * 6) * v.onda };
+}
 function voaFoguete(t) {
-  const u = (t % FOG_P) / FOG_P, p = fogPos(u), q = fogPos(Math.min(1, u + .01));
-  const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
-  $('fogBg').style.transform = `translate(${p.x - 150}px, ${p.y - 160}px) rotate(${ang * .45 + Math.sin(t * 3) * 3}deg)`;
-  let puffs = ''; for (let i = 1; i <= 7; i++) { const v = u - i * .018; if (v < 0) continue; const r = fogPos(v); puffs += `<div style="position:absolute;left:${r.x - 16 - i * 2}px;top:${r.y - 16 - i * 2}px;width:${32 + i * 4}px;height:${32 + i * 4}px;border-radius:50%;background:rgba(160,160,160,${.32 - i * .04})"></div>`; }
+  const el = $('fogBg'), v = VOOS.find(v => t >= v.a && t <= v.b);
+  if (!v) { el.style.opacity = 0; $('rastro').innerHTML = ''; return; }
+  const u = eInOut(seg(t, v.a, v.b)), p = noVoo(v, u), q = noVoo(v, Math.min(1, u + .004));
+  const dx = q.x - p.x, dy = q.y - p.y, esq = dx < 0;
+  const ang = clamp(Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI * .6, -28, 28);
+  el.style.opacity = Math.min(seg(t, v.a, v.a + .5), 1 - seg(t, v.b - .5, v.b)) * .95;
+  el.style.transform = `translate(${p.x - 105}px, ${p.y - 112}px) scale(${esq ? -.7 : .7}, .7) rotate(${ang + Math.sin(t * 3) * 3}deg)`;
+  let puffs = ''; for (let i = 1; i <= 6; i++) { const w = u - i * .02; if (w < 0) continue; const r = noVoo(v, w); puffs += `<div style="position:absolute;left:${r.x - 14 - i * 2}px;top:${r.y - 14 - i * 2}px;width:${28 + i * 4}px;height:${28 + i * 4}px;border-radius:50%;background:rgba(160,160,160,${(.26 - i * .035) * Math.min(1, seg(t, v.a, v.a + .5))})"></div>`; }
   $('rastro').innerHTML = puffs;
 }
 window.DUR = DUR;
