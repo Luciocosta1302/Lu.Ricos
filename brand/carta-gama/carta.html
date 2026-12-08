@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carta LU.RICOS — presente para o Gama</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Caveat:wght@600&family=Martian+Mono:wght@400&display=swap">
+<style>
+/* Carta do fundador da LU.RICOS que acompanha um relógio de presente. Tamanho A5 (148 × 210 mm).
+   Imprimir em tamanho real (100%), de preferência em papel mais grosso (180 g ou mais), creme ou branco. */
+@page { size: A5; margin: 0; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.carta { position: relative; width: 148mm; height: 210mm; overflow: hidden; box-sizing: border-box; padding: 17mm 16mm 14mm;
+  background: #f4eee2; color: #1b1a18; font-family: "EB Garamond", Georgia, serif; }
+/* textura de papel: manchas suaves + grão fino */
+.carta::before { content: ""; position: absolute; inset: 0; opacity: .55; mix-blend-mode: multiply; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .47  0 0 0 0 .36  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"); }
+.carta::after { content: ""; position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.moldura { position: absolute; inset: 7mm; border: .3mm solid #b8924f; pointer-events: none; }
+.moldura::after { content: ""; position: absolute; inset: 1.2mm; border: .15mm solid rgba(184,146,79,.55); }
+.topo { position: relative; z-index: 1; text-align: center; }
+.topo img { width: 46mm; display: block; margin: 0 auto; }
+.topo .sub { font: 400 6.2pt "Martian Mono", monospace; letter-spacing: .22em; text-transform: uppercase; color: #6b6458; margin-top: 2.6mm; }
+.fio { width: 22mm; height: .3mm; background: #b8924f; margin: 5mm auto 0; position: relative; }
+.fio i { position: absolute; left: 50%; top: 50%; width: 1.6mm; height: 1.6mm; background: #cc2744; transform: translate(-50%, -50%); }
+.corpo { position: relative; z-index: 1; margin-top: 9mm; font-size: 13.4pt; line-height: 1.56; }
+.corpo p { margin: 0 0 4mm; }
+.local { font-style: italic; color: #6b6458; font-size: 11pt; margin-bottom: 5mm !important; }
+.saud { font-size: 17.5pt; font-weight: 600; font-style: italic; margin-bottom: 4mm !important; }
+.assin { position: relative; z-index: 1; margin-top: 6mm; }
+.assin .desp { font-style: italic; font-size: 13pt; }
+.assin .nome { font-family: Caveat, cursive; font-weight: 600; font-size: 34pt; line-height: 1; margin-top: 1mm; color: #1b1a18; }
+.assin .cargo { font: 400 6.2pt "Martian Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: #6b6458; margin-top: 1.6mm; }
+.assin .cargo b { color: #1b1a18; font-weight: 400; }
+.pe { position: absolute; z-index: 1; left: 0; right: 0; bottom: 11.5mm; text-align: center; font: 400 5.8pt "Martian Mono", monospace; letter-spacing: .22em; text-transform: uppercase; color: #8a8273; }
+</style>
+</head>
+<body>
+<div class="carta">
+  <div class="moldura"></div>
+  <div class="topo">
+    <img src="../logo-lu-ricos-preta.png" alt="LU.RICOS">
+    <div class="sub">Relógios · Marabá</div>
+    <div class="fio"><i></i></div>
+  </div>
+  <div class="corpo">
+    <p class="local">Marabá, dezembro de 2026.</p>
+    <p class="saud">Parabéns, meu grande amigo Gama!</p>
+    <p>Estou muito feliz pela sua premiação e pela sua homenagem.</p>
+    <p>Este relógio é um presente para você usar nesse grande dia. Afinal, você tem que estar muito bonito para um evento deste patamar, não é mesmo? Kkkk.</p>
+    <p>Espero que goste, e espero também ter acertado no seu estilo.</p>
+    <p>E desde já agradeço por todo o apoio e por tudo o que você fez por mim. Este presente é apenas um agradecimento, que ainda acho que não é suficiente perto de tudo o que você tem me proporcionado.</p>
+  </div>
+  <div class="assin">
+    <div class="desp">Com carinho e gratidão,</div>
+    <div class="nome">Lúcio</div>
+    <div class="cargo">Fundador da <b>LU.RICOS</b></div>
+  </div>
+  <div class="pe">@lu.ricos</div>
+</div>
+</body>
+</html>
