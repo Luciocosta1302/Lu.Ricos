@@ -72,7 +72,7 @@ CENAS = r'''const C = [
  /* 3 · Porém, por quase um século, relógio de pulso foi coisa de mulher. Homem de respeito usava relógio de bolso, na corrente. */
  { els: [
    { x: 160, y: 640, w: 760, h: 240, at: 0, anim: 'stamp', html: txt('stamp', 'PORÉM', 'font-size:190px;display:inline-block;background:#efefed'), out: W(.62), tit: 1, sfx: 'stamp' },
-   { x: 60, y: 360, w: 440, h: 620, at: W(1.96), anim: 'left', html: sepia(H + 'rainha-2.jpg', '50% 25%'), r: -6, z: 3, sfx: 'papel' },
+   { x: 60, y: 360, w: 440, h: 620, at: W(.66), anim: 'left', html: sepia(H + 'rainha-2.jpg', '50% 25%'), r: -6, z: 3, sfx: 'papel' },
    { x: 80, y: 1000, w: 420, h: 90, at: W(3.04), anim: 'pop', html: txt('tag', 'coisa de mulher', 'display:inline-block'), z: 4 },
    { x: 560, y: 520, w: 460, h: 700, at: W(4.24), anim: 'right', html: sepia(H + 'napoleao.jpg', '50% 25%'), r: 5, z: 5, sfx: 'papel' },
    { x: 570, y: 1240, w: 440, h: 90, at: W(4.4), anim: 'pop', html: txt('tag', 'homem de respeito', 'display:inline-block'), z: 6 },
