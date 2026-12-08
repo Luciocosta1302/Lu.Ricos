@@ -386,7 +386,7 @@ function legenda(t) {
 /* ---------- emojis que pulam (linha, palavra, emoji, x, y, tamanho) ---------- */
 const EMO = [
   [0, 8, '👑', 820, 330, 150], [0, 16, '😳', 820, 1150, 140], [4, 5, '💣', 820, 380, 150],
-  [5, 12, '🕵️', 70, 300, 140], [6, 14, '💎', 820, 1100, 130], [8, 21, '🔥', 820, 420, 140],
+  [5, 12, '🕵️', 70, 300, 140], [6, 14, '💎', 820, 1100, 130], [8, 18, '🔥', 820, 420, 140],
 ].map(([l, w, e, x, y, z]) => ({ t: INI[l] + LEAD + WT[l][w] / SPEED, e, x, y, z }));
 $('emos').innerHTML = EMO.map((m, i) => `<div class="emo" id="em${i}" style="left:${m.x}px;top:${m.y}px;font-size:${m.z}px;opacity:0">${m.e}</div>`).join('');
 function emojis(t) {
