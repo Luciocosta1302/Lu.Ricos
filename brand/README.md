@@ -12,7 +12,7 @@
 - **Fontes:** Archivo expandida (títulos, caixa alta), Instrument Sans (texto), Martian Mono (preços e códigos).
 - **Fotos:** sempre as fotos reais das peças. O forro vermelho das caixas já conversa com o destaque.
 
-Arquivos: `logo-lu-ricos-grafite.png` (fundo claro), `logo-lu-ricos-claro.png` (fundo escuro), `avatar-lu-ricos.png` (perfil do Instagram).
+Arquivos: `logo-lu-ricos-grafite.png` (fundo claro), `logo-lu-ricos-claro.png` (fundo escuro), `logo-lu-ricos-branca.png` e `logo-lu-ricos-preta.png` (branco puro e preto puro, 2502 × 405, fundo transparente), `avatar-lu-ricos.png` (perfil do Instagram).
 
 **Foto de perfil (`avatar-lu-ricos-mostrador.png`):** um mostrador com LR no centro, em que o ponto vermelho do logo é o 12. Feito para o recorte redondo do Instagram e para ser reconhecido mesmo pequeno.
 

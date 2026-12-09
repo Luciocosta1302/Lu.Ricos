@@ -89,6 +89,18 @@
   </div>
 </header>
 <nav class="menu" id="menu" aria-label="Menu completo" aria-hidden="true">
+  <div class="menu-top">
+    <form class="menu-search" action="loja.html" method="get" role="search" data-menu-search>
+      <label class="sr-only" for="menu-q">Buscar relógio</label>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="menu-q" type="search" name="q" placeholder="Buscar modelo, marca ou cor" autocomplete="off" enterkeyhint="search">
+      <button type="submit">Buscar <span class="arrow">→</span></button>
+      <div class="menu-results" data-menu-results hidden></div>
+    </form>
+    <div class="menu-gender" aria-label="Relógios por público">
+      ${LR.PUBLICOS.map(([k, l]) => `<a href="loja.html?para=${k}" data-transition-label="${l}s"><span>${l}s</span><small class="num">${pad(LR.filtrar(LR.products, { para: k }).filter(p => p.status !== 'esgotado').length)}</small></a>`).join('')}
+    </div>
+  </div>
   <div class="menu-links">
     ${NAV.map(([h, l, d], i) => `<a href="${h}"><span>${l}</span><small>${d}</small></a>`).join('')}
   </div>
@@ -241,6 +253,25 @@
   function menu() {
     const b = $('.menu-btn'); if (!b) return;
     b.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+    // busca do menu: mostra até 4 relógios enquanto digita; Enter abre a vitrine filtrada
+    const form = $('[data-menu-search]'), out = $('[data-menu-results]');
+    if (form && out) {
+      const input = $('input', form);
+      const render = () => {
+        const q = input.value.trim();
+        if (!q) { out.hidden = true; out.innerHTML = ''; return; }
+        const list = LR.filtrar(LR.products, { q }).sort((a, b) => (a.status === 'esgotado') - (b.status === 'esgotado'));
+        out.hidden = false;
+        out.innerHTML = list.length ? list.slice(0, 4).map(p => `
+<a class="mres" href="${LR.url.product(p)}" data-transition-label="${esc(p.name)}">
+  <img ${pic(p.images[0], '56px')} alt="" loading="lazy">
+  <span><strong>${esc(p.name)}</strong><small>${esc(p.code)} · ${LR.genero(p)} · ${p.status === 'esgotado' ? 'Esgotado' : LR.format.price(p.price)}</small></span>
+</a>`).join('') + `<a class="mres-all" href="loja.html?q=${encodeURIComponent(q)}">${list.length > 4 ? `Ver os ${list.length} resultados` : 'Ver na vitrine'} <span class="arrow">→</span></a>`
+          : `<p class="mres-none">Nenhum relógio com “${esc(q)}”. Tente a marca, a cor ou o tipo de pulseira.</p>`;
+      };
+      let t; input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 120); });
+      form.addEventListener('submit', e => { if (!input.value.trim()) { e.preventDefault(); location.href = 'loja.html'; } });
+    }
     addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); closeCart(); } });
   }
 
@@ -518,7 +549,7 @@
       const label = p.status === 'esgotado' ? 'Esgotado' : p.status === 'encomenda' ? 'Encomendar' : 'Adicionar';
       return `
 <article class="pcard ${p.status === 'esgotado' ? 'is-out' : ''}" data-reveal style="--d:${(i % 4) * .08}s" data-id="${p.id}">
-  <a class="pcard-link" href="${LR.url.product(p)}" aria-label="${esc(p.name)} — ${esc(p.subtitle)}" data-cursor="Ver"></a>
+  <a class="pcard-link" href="${LR.url.product(p)}" aria-label="${esc(p.name)}, relógio ${LR.genero(p).toLowerCase()} — ${esc(p.subtitle)}" data-cursor="Ver"></a>
   <div class="pcard-media">
     <img class="main" ${pic(p.images[0], CARD_SIZES)} alt="${esc(p.name)}" loading="${opts.eager && i < 3 ? 'eager' : 'lazy'}">
     ${p.images[1] ? `<img class="alt" ${pic(p.images[1], CARD_SIZES)} alt="" loading="lazy" aria-hidden="true">` : ''}
@@ -527,7 +558,7 @@
     <div class="pcard-quick">${p.status === 'esgotado' ? `<a class="btn btn-ghost" style="width:100%" href="${wa(`Olá! Quero ser avisado quando ${p.code} ${p.name} voltar.`)}" target="_blank" rel="noopener">Avise-me</a>` : `<button class="btn" type="button" data-add="${p.id}">${label} <span class="arrow">+</span></button>`}</div>
   </div>
   <div class="pcard-info">
-    <div><h3 class="pcard-name">${esc(p.name)}</h3><p class="pcard-sub">${esc(p.code)} · ${esc(p.subtitle)}</p></div>
+    <div><h3 class="pcard-name">${esc(p.name)}</h3><p class="pcard-sub">${esc(p.code)} · <b class="pcard-genero">${LR.genero(p)}</b> · ${esc(p.subtitle)}</p></div>
     <div class="pcard-price num">${LR.format.price(p.price)}</div>
   </div>
 </article>`;
@@ -563,27 +594,59 @@
 
     loja() {
       const grid = $('[data-grid="loja"]'), chips = $('[data-chips]'), sort = $('[data-sort]'), count = $('[data-count]'), empty = $('[data-empty]');
+      const qIn = $('[data-q]'), sel = Object.fromEntries($$('[data-f]').map(s => [s.dataset.f, s]));
       const params = new URLSearchParams(location.search);
-      let cat = params.get('cat') || 'todos', col = params.get('col') || '';
+      // estado dos filtros, lido e gravado no endereço (dá para mandar o link filtrado)
+      const f = { q: params.get('q') || '', para: params.get('para') || '', marca: params.get('marca') || '', preco: params.get('preco') || '', cat: params.get('cat') || 'todos', col: params.get('col') || '' };
       const cats = ['todos', ...new Set(LR.products.map(p => p.category))];
-      chips.innerHTML = cats.map(c => `<button class="chip ${c === cat ? 'is-active' : ''}" type="button" data-cat="${esc(c)}">${c === 'todos' ? 'Tudo' : esc(c)}</button>`).join('');
+      const marcas = [...new Set(LR.products.map(p => p.brand))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      // opções com a contagem de relógios de cada uma
+      const nOpt = (k, v) => LR.filtrar(LR.products, { [k]: v }).length;
+      const addOpts = (s, opts) => { if (s) s.insertAdjacentHTML('beforeend', opts.filter(([v]) => nOpt(s.dataset.f, v)).map(([v, l]) => `<option value="${esc(v)}">${esc(l)} (${nOpt(s.dataset.f, v)})</option>`).join('')); };
+      addOpts(sel.para, LR.PUBLICOS);
+      addOpts(sel.marca, marcas.map(m => [m, m]));
+      addOpts(sel.preco, LR.PRECOS.map(x => [x.k, x.label]));
+      for (const k in sel) { if (![...sel[k].options].some(o => o.value === f[k])) f[k] = ''; sel[k].value = f[k]; }
+      if (qIn) qIn.value = f.q;
+      chips.innerHTML = cats.map(c => `<button class="chip ${c === f.cat ? 'is-active' : ''}" type="button" data-cat="${esc(c)}">${c === 'todos' ? 'Toda pulseira' : esc(c)}</button>`).join('');
+      const colClear = $('[data-col-filter]');
+      const ativo = () => !!(f.q || f.para || f.marca || f.preco || f.cat !== 'todos' || f.col);
       const apply = () => {
-        let list = LR.products.filter(p => (cat === 'todos' || p.category === cat) && (!col || p.collection === col));
+        let list = LR.filtrar(LR.products, f);
         const s = sort.value;
         if (s === 'menor') list = [...list].sort((a, b) => a.price - b.price);
         if (s === 'maior') list = [...list].sort((a, b) => b.price - a.price);
         if (s === 'nome') list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
         count.textContent = `${pad(list.length)} ${list.length === 1 ? 'relógio' : 'relógios'}`;
         empty.hidden = list.length > 0;
+        $$('[data-clear]').forEach(b => { if (!b.closest('[data-empty]')) b.hidden = !ativo(); });
         grid.style.opacity = 0;
         setTimeout(() => { ui.grid(list, grid); grid.style.opacity = 1; }, 180);
-        const u = new URL(location.href); cat === 'todos' ? u.searchParams.delete('cat') : u.searchParams.set('cat', cat); history.replaceState(null, '', u);
+        const u = new URL(location.href);
+        for (const k of ['q', 'para', 'marca', 'preco', 'cat', 'col']) { const v = (f[k] || '').trim(); v && v !== 'todos' ? u.searchParams.set(k, v) : u.searchParams.delete(k); }
+        history.replaceState(null, '', u);
       };
       grid.style.transition = 'opacity .25s';
-      chips.addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; $$('.chip', chips).forEach(c => c.classList.toggle('is-active', c === b)); apply(); });
+      chips.addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; f.cat = b.dataset.cat; $$('.chip', chips).forEach(c => c.classList.toggle('is-active', c === b)); apply(); });
+      for (const k in sel) sel[k].addEventListener('change', () => { f[k] = sel[k].value; apply(); });
+      let qT;
+      if (qIn) {
+        qIn.addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => { f.q = qIn.value; apply(); }, 220); });
+        qIn.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(qT); f.q = qIn.value; apply(); qIn.blur(); } });
+      }
       sort.addEventListener('change', apply);
-      const colClear = $('[data-col-filter]');
-      if (col && colClear) { const c = LR.collection(col); colClear.hidden = false; colClear.innerHTML = `Coleção: ${esc(c?.name || col)} <span aria-hidden="true">×</span>`; colClear.addEventListener('click', () => { col = ''; colClear.hidden = true; const u = new URL(location.href); u.searchParams.delete('col'); history.replaceState(null, '', u); apply(); }); }
+      const showCol = () => { if (!colClear) return; colClear.hidden = !f.col; if (f.col) { const c = LR.collection(f.col); colClear.innerHTML = `Coleção: ${esc(c?.name || f.col)} <span aria-hidden="true">×</span>`; } };
+      if (colClear) colClear.addEventListener('click', () => { f.col = ''; showCol(); apply(); });
+      $$('[data-clear]').forEach(b => b.addEventListener('click', () => {
+        Object.assign(f, { q: '', para: '', marca: '', preco: '', cat: 'todos', col: '' });
+        if (qIn) qIn.value = ''; for (const k in sel) sel[k].value = '';
+        $$('.chip', chips).forEach(c => c.classList.toggle('is-active', c.dataset.cat === 'todos'));
+        showCol(); apply();
+      }));
+      showCol();
+      // veio do menu com busca ou público: rola até os resultados, abaixo da faixa de fotos
+      const filtros = $('[data-filters]');
+      if (filtros && (f.q || f.para || f.marca || f.preco)) setTimeout(() => scrollTo(Math.max(0, filtros.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(html).getPropertyValue('--header-h')) || 70) - 12)), 350);
       $$('[data-view]').forEach(b => b.addEventListener('click', () => { $$('[data-view]').forEach(x => x.classList.toggle('is-active', x === b)); grid.classList.toggle('cols-3', b.dataset.view === '3'); }));
       apply();
     },
@@ -593,7 +656,7 @@
       const p = LR.byId(document.body.dataset.product || qid) || LR.products[0];
       // endereço antigo (produto.html?id=…): vai para a página própria do relógio
       if (qid && !document.body.dataset.product && LR.byId(qid)) { location.replace(LR.url.product(p)); return; }
-      if (!document.body.dataset.product) document.title = `${p.name} — ${p.code} · ${B.name}`;
+      if (!document.body.dataset.product) document.title = `${p.name} · Relógio ${LR.genero(p).toLowerCase()} — ${p.code} · ${B.name}`;
       const col = LR.collection(p.collection);
       let color = p.colors[0], size = p.sizes[0];
       const root = $('[data-pdp]');
@@ -604,9 +667,9 @@
 <div class="pdp-info">
   <div class="crumbs"><a class="label" href="loja.html">Vitrine</a><span class="label">/</span><a class="label" href="colecoes.html#${col.slug}">${esc(col.name)}</a><span class="label">/</span><span class="label label-ink">${esc(p.code)}</span></div>
   <div>
-    <div class="pdp-top"><span class="label">${esc(p.code)} ${p.badge ? `· <span style="color:${p.status === 'esgotado' ? 'inherit' : 'var(--signal)'}">${esc(p.badge)}</span>` : ''}</span><span class="pdp-price num">${LR.format.price(p.price)}</span></div>
+    <div class="pdp-top"><span class="label">${esc(p.code)} · ${LR.genero(p)} ${p.badge ? `· <span style="color:${p.status === 'esgotado' ? 'inherit' : 'var(--signal)'}">${esc(p.badge)}</span>` : ''}</span><span class="pdp-price num">${LR.format.price(p.price)}</span></div>
     <h1 class="display pdp-title split" style="margin-top:.6rem">${esc(p.name)}</h1>
-    <p class="muted" style="margin-top:.6rem">${esc(p.subtitle)}</p>
+    <p class="muted" style="margin-top:.6rem"><span class="pdp-genero">Relógio ${LR.genero(p).toLowerCase()}</span> · ${esc(p.subtitle)}</p>
     ${LR.stockLabel(p, true) ? `<p class="stock-tag"><i></i>${esc(LR.stockLabel(p, true))}</p>` : ''}
   </div>
   <p class="pdp-desc" data-reveal>${esc(p.desc)}</p>

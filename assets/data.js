@@ -325,7 +325,7 @@ LR.products = [
   },
   {
     "id": "sunlifex-cronografo",
-    "stock": 2,
+    "stock": 0,
     "escolha": "visual de cronógrafo, robusto, com data em janela própria.",
     "code": "LR-07",
     "brand": "Sunlifex",
@@ -334,8 +334,8 @@ LR.products = [
     "collection": "aco",
     "category": "Aço",
     "price": 199.99,
-    "status": "disponivel",
-    "badge": "Novidade",
+    "status": "esgotado",
+    "badge": "",
     "images": [
       "assets/img/relogios/sunlifex-01.jpg",
       "assets/img/relogios/sunlifex-02.jpg",
@@ -687,3 +687,44 @@ LR.url = {
   article: a => `artigo-${a.slug}.html`,
 };
 LR.collection = slug => LR.collections.find(c => c.slug === slug);
+
+/* ---------- Busca e filtros da vitrine ----------
+   Usados pela vitrine (loja.html) e pela busca do menu.
+   Público: relógio com "para: 'ela'" é feminino; os outros entram em masculino
+   (a mesma regra do filtro "Para ele / Para ela" do Natal). */
+LR.norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+LR.publico = p => p.para === 'ela' ? 'ela' : 'ele';
+LR.PUBLICOS = [['ele', 'Masculino'], ['ela', 'Feminino']];
+/* "Feminino" ou "Masculino": aparece no card, na página do relógio e no título da página,
+   para a pessoa saber o público sem precisar perguntar */
+LR.genero = p => LR.publico(p) === 'ela' ? 'Feminino' : 'Masculino';
+LR.PRECOS = [
+  { k: 'ate-150', label: 'Até R$ 150', min: 0, max: 150 },
+  { k: '150-250', label: 'R$ 150 a R$ 250', min: 150, max: 250 },
+  { k: '250-400', label: 'R$ 250 a R$ 400', min: 250, max: 400 },
+  { k: 'acima-400', label: 'Acima de R$ 400', min: 400, max: Infinity },
+];
+LR.faixaPreco = p => LR.PRECOS.find(f => p.price > f.min && p.price <= f.max) || LR.PRECOS[0];
+// texto em que a busca procura: nome, marca, código, descrição, cores, ficha técnica e coleção
+LR.textoBusca = p => LR.norm([
+  'relogio', p.name, p.brand, p.code, p.subtitle, p.category, p.desc,
+  (LR.collection(p.collection) || {}).name, ...(p.colors || []), ...Object.values(p.specs || {}),
+  LR.publico(p) === 'ela' ? 'feminino mulher para ela' : 'masculino homem para ele',
+].join(' '));
+// todas as palavras digitadas precisam aparecer no começo de alguma palavra do relógio
+// (sem acento; "dour" acha "dourado", "dourados" também; "casio" não acha "ocasiões")
+LR.combina = (p, q) => {
+  const palavras = LR.norm(q).split(/[^a-z0-9]+/).filter(Boolean);
+  if (!palavras.length) return true;
+  const t = LR.textoBusca(p).split(/[^a-z0-9]+/);
+  const tem = w => t.some(x => x.startsWith(w));
+  return palavras.every(w => tem(w) || (w.length > 3 && w.endsWith('s') && tem(w.slice(0, -1))));
+};
+// filtros: { q, para, marca, preco, cat, col } (vazio ou 'todos' = sem filtro)
+LR.filtrar = (lista, f = {}) => lista.filter(p =>
+  (!f.q || LR.combina(p, f.q)) &&
+  (!f.para || LR.publico(p) === f.para) &&
+  (!f.marca || p.brand === f.marca) &&
+  (!f.preco || LR.faixaPreco(p).k === f.preco) &&
+  (!f.cat || f.cat === 'todos' || p.category === f.cat) &&
+  (!f.col || p.collection === f.col));

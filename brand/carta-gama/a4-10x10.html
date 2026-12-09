@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8">
+<style>
+/* Folha A4 com a carta de 10 × 10 cm no centro e marcas de corte nos cantos. Imprimir em tamanho real (100%). */
+@page { size: A4; margin: 0; }
+html, body { margin: 0; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.f { position: relative; width: 210mm; height: 297mm; background: #fff; }
+.c { position: absolute; left: 55mm; top: 98.5mm; width: 100mm; height: 100mm; }
+.m { position: absolute; background: #777; }
+.rod { position: absolute; left: 0; right: 0; top: 210mm; text-align: center; font: 7pt Helvetica, Arial, sans-serif; color: #999; letter-spacing: .1em; text-transform: uppercase; }
+</style>
+<div class="f"><img class="c" src="carta-gama-10x10.png">
+<script>
+const f = document.querySelector('.f'), L = 55, T = 98.5, S = 100, g = 2, len = 6;
+for (const x of [L, L + S]) for (const y of [T, T + S]) {
+  const sx = x === L ? -1 : 1, sy = y === T ? -1 : 1;
+  f.insertAdjacentHTML('beforeend', `<div class="m" style="left:${sx < 0 ? x - g - len : x + g}mm;top:${y - .1}mm;width:${len}mm;height:.2mm"></div>`);
+  f.insertAdjacentHTML('beforeend', `<div class="m" style="left:${x - .1}mm;top:${sy < 0 ? y - g - len : y + g}mm;width:.2mm;height:${len}mm"></div>`);
+}
+</script>
+<div class="rod">Carta 10 × 10 cm · imprimir em tamanho real (100%) · cortar pelas marcas dos cantos</div></div>
