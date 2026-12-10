@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Painel LU.RICOS">
+<title>Painel LU.RICOS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Martian+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- Painel privado da LU.RICOS: estoque (do catálogo da loja), vendas, lucro e caixa.
+     Os produtos e preços vêm do site (assets/data.js). Custos, vendas e lançamentos ficam
+     num banco privado (Supabase) que só a conta do dono consegue ler. -->
+
+<section id="tela-login" class="tela" hidden>
+  <div class="login">
+    <div class="marca">LU<i></i>RICOS</div>
+    <p class="mono sub">Painel da loja</p>
+    <form id="form-login" autocomplete="on">
+      <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+      <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="erro" id="erro-login" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<section id="tela-senha" class="tela" hidden>
+  <div class="login">
+    <div class="marca">LU<i></i>RICOS</div>
+    <p class="sub">Primeiro acesso: crie a sua senha.</p>
+    <form id="form-senha">
+      <label>Nova senha (mínimo 10 caracteres)<input type="password" name="s1" minlength="10" autocomplete="new-password" required></label>
+      <label>Repita a senha<input type="password" name="s2" minlength="10" autocomplete="new-password" required></label>
+      <button class="btn" type="submit">Salvar senha</button>
+      <p class="erro" id="erro-senha" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<section id="tela-app" class="tela" hidden>
+  <header class="topo">
+    <div class="marca pequena">LU<i></i>RICOS</div>
+    <select id="periodo" aria-label="Período"></select>
+    <button class="icone" id="abrir-ajustes" aria-label="Ajustes">⚙</button>
+  </header>
+
+  <main id="conteudo">
+    <div class="view" id="v-estoque"></div>
+    <div class="view" id="v-vendas" hidden></div>
+    <div class="view" id="v-financas" hidden></div>
+  </main>
+
+  <nav class="abas" aria-label="Seções">
+    <button data-v="estoque" class="ativa"><span><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>Estoque</button>
+    <button data-acao="vender" class="vender"><span>＋</span>Vender</button>
+    <button data-v="vendas"><span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12.5h6"/></svg></span>Vendas</button>
+    <button data-v="financas"><span><svg viewBox="0 0 24 24"><path d="M4 20.5h16"/><path d="M6.5 16.5v-4M11.5 16.5v-8M16.5 16.5v-11"/></svg></span>Finanças</button>
+  </nav>
+</section>
+
+<!-- formulário de venda -->
+<dialog id="d-venda">
+  <form id="f-venda" method="dialog">
+    <header><h2 id="titulo-venda">Registrar venda</h2><button type="button" class="icone fechar" aria-label="Fechar">✕</button></header>
+    <label>Relógio<select name="produto_id" required></select></label>
+    <div class="linha2">
+      <label>Data<input type="date" name="data" required></label>
+      <label>Preço de venda (R$)<input type="number" name="preco_venda" step="0.01" min="0" inputmode="decimal" required></label>
+    </div>
+    <p class="dica" id="dica-preco"></p>
+    <label>Pagamento
+      <div class="chips" id="formas">
+        <button type="button" data-f="pix">Pix</button><button type="button" data-f="dinheiro">Dinheiro</button><button type="button" data-f="debito">Débito</button>
+        <button type="button" data-f="credito">Crédito</button><button type="button" data-f="parcelado">Parcelado</button><button type="button" data-f="troca">Troca</button>
+      </div>
+    </label>
+    <div class="linha2">
+      <label id="campo-parcelas" hidden>Parcelas<input type="number" name="parcelas" min="2" max="24" value="2" inputmode="numeric"></label>
+      <label>Taxa da maquininha (%)<input type="number" name="taxa_pct" step="0.01" min="0" max="100" inputmode="decimal"></label>
+      <label>Outros custos (R$)<input type="number" name="outros_custos" step="0.01" min="0" value="0" inputmode="decimal"></label>
+    </div>
+    <label>Cliente (opcional)<input type="text" name="cliente" maxlength="80"></label>
+    <label>Observação (opcional)<input type="text" name="obs" maxlength="200"></label>
+    <div class="resumo" id="resumo-venda"></div>
+    <div class="botoes">
+      <button type="button" class="btn ghost perigo" id="excluir-venda" hidden>Excluir</button>
+      <button type="submit" class="btn">Salvar venda</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- lançamento de caixa -->
+<dialog id="d-lanc">
+  <form id="f-lanc" method="dialog">
+    <header><h2>Lançamento de caixa</h2><button type="button" class="icone fechar" aria-label="Fechar">✕</button></header>
+    <div class="chips" id="tipos"><button type="button" data-t="saida" class="on">Saída</button><button type="button" data-t="entrada">Entrada</button></div>
+    <label>Categoria<select name="categoria" required></select></label>
+    <div class="linha2">
+      <label>Data<input type="date" name="data" required></label>
+      <label>Valor (R$)<input type="number" name="valor" step="0.01" min="0.01" inputmode="decimal" required></label>
+    </div>
+    <label>Descrição<input type="text" name="descricao" maxlength="120"></label>
+    <div class="botoes">
+      <button type="button" class="btn ghost perigo" id="excluir-lanc" hidden>Excluir</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ajustes -->
+<dialog id="d-ajustes">
+  <form id="f-ajustes" method="dialog">
+    <header><h2>Ajustes</h2><button type="button" class="icone fechar" aria-label="Fechar">✕</button></header>
+    <label>Pró-labore mensal (R$)<input type="number" name="pro_labore" step="0.01" min="0" inputmode="decimal"></label>
+    <p class="dica">O seu "salário" fixo. Tirar sempre o mesmo valor separa o seu dinheiro do da loja.</p>
+    <label>Reserva de caixa desejada (R$)<input type="number" name="meta_reserva" step="0.01" min="0" inputmode="decimal"></label>
+    <p class="dica">Capital de giro: quanto quer ter guardado para repor estoque sem aperto.</p>
+    <fieldset><legend>Taxas da maquininha (%)</legend>
+      <div class="linha3">
+        <label>Débito<input type="number" name="t_debito" step="0.01" min="0" inputmode="decimal"></label>
+        <label>Crédito<input type="number" name="t_credito" step="0.01" min="0" inputmode="decimal"></label>
+        <label>Parcelado<input type="number" name="t_parcelado" step="0.01" min="0" inputmode="decimal"></label>
+      </div>
+    </fieldset>
+    <details><summary>Preço de compra de cada relógio</summary><div id="lista-custos"></div></details>
+    <div class="botoes">
+      <button type="button" class="btn ghost" id="sair">Sair</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script src="supabase.js"></script>
+<script src="https://storeluricos.netlify.app/assets/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
