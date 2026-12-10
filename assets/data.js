@@ -105,7 +105,7 @@ LR.products = [
       "Mostrador": "Azul solar, índices dourados",
       "Luneta": "Canelada, dourada",
       "Funções": "Horas, minutos, segundos, dia da semana e data",
-      "Máquina": "Japonesa",
+      "Movimento": "Quartzo, máquina japonesa",
       "Resistência à água": "50 m",
       "Pulseira": "Aço bicolor, prata e dourado"
     }
@@ -214,6 +214,7 @@ LR.products = [
       "Mostrador": "Branco, textura vertical",
       "Índices": "Bastão, com minuteria numerada",
       "Funções": "Horas, minutos, segundos e data",
+      "Movimento": "Quartzo",
       "Pulseira": "Aço prateado"
     }
   },
@@ -390,6 +391,7 @@ LR.products = [
       "Mostrador": "Branco, índices dourados em traço",
       "Ponteiros": "Azuis",
       "Coroa": "Dourada",
+      "Movimento": "Quartzo",
       "Pulseira": "Elos bicolor, prata e dourado"
     }
   },
@@ -424,6 +426,7 @@ LR.products = [
       "Caixa": "Redonda, dourada, 24 mm",
       "Mostrador": "Branco, índices dourados em traço",
       "Ponteiros": "Dourados",
+      "Movimento": "Quartzo",
       "Pulseira": "Elos dourados"
     }
   },
@@ -459,6 +462,7 @@ LR.products = [
       "Caixa": "Redonda, prateada, 24 mm",
       "Mostrador": "Branco, índices prateados em traço",
       "Ponteiros": "Prateados",
+      "Movimento": "Quartzo",
       "Pulseira": "Elos prateados"
     }
   },
@@ -494,6 +498,7 @@ LR.products = [
       "Caixa": "Redonda, dourada",
       "Mostrador": "Creme, algarismos romanos",
       "Ponteiros": "Azuis",
+      "Movimento": "Quartzo",
       "Pulseira": "Croco marrom, com costura aparente"
     }
   },
@@ -528,6 +533,7 @@ LR.products = [
       "Caixa": "Redonda, preta, 40 mm",
       "Mostrador": "Preto, índices prateados em traço",
       "Ponteiros": "Prateados",
+      "Movimento": "Quartzo",
       "Pulseira": "Malha preta, estilo milanesa"
     }
   },
@@ -564,6 +570,7 @@ LR.products = [
       "Mostrador": "Branco, visor digital",
       "Funções indicadas no mostrador": "Alarme, luz, modo, start e reset",
       "Resistência à água": "Water resist (indicado no mostrador)",
+      "Movimento": "Quartzo",
       "Pulseira": "Metal prateado"
     }
   }
