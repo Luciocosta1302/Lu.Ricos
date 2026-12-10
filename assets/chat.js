@@ -172,7 +172,7 @@
   }
   function place() {
     // Padrão: lado direito, acima do canto (onde fica o selo do Netlify)
-    if (!pos) pos = { x: innerWidth - launcher.offsetWidth - 18, y: innerHeight - launcher.offsetHeight - Math.min(130, innerHeight * .16) };
+    if (!pos) pos = { x: innerWidth - launcher.offsetWidth - 18, y: innerHeight - launcher.offsetHeight - Math.min(84, innerHeight * .1) };
     pos = clamp(pos);
     launcher.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
     html.classList.toggle('lrc-left', pos.x + launcher.offsetWidth / 2 < innerWidth / 2);

@@ -14,6 +14,8 @@
   const isDesktop = () => innerWidth > 860;
   const B = LR.brand;
   const page = document.body.dataset.page || '';
+  // a página já chega desenhada no HTML: o fade de entrada só faz sentido depois da cortina
+  const veioDaCortina = html.classList.contains('from-transition');
   const ss = { get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
   const ls = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
   const wa = text => `https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -158,14 +160,14 @@
         const lines = $$('line', g), counter = { v: 0 };
         anime.timeline({ easing: 'easeOutExpo',
           update: () => { if (num) num.textContent = counter.v; if (bar) bar.style.width = counter.v + '%'; },
-          complete: () => setTimeout(() => { done(); res(); }, 180) })
-          .add({ targets: lines, strokeDashoffset: [anime.setDashoffset, 0], duration: 600, delay: anime.stagger(12) })
-          .add({ targets: $('.pre-h', el), rotate: [0, (now.getHours() % 12 + now.getMinutes() / 60) * 30], easing: 'spring(1, 70, 11, 0)' }, 250)
-          .add({ targets: $('.pre-m', el), rotate: [0, (now.getMinutes() + now.getSeconds() / 60) * 6], easing: 'spring(1, 70, 11, 0)' }, 320)
-          .add({ targets: counter, v: 100, round: 1, duration: 1300, easing: 'easeInOutQuart' }, 0);
+          complete: () => setTimeout(() => { done(); res(); }, 60) })
+          .add({ targets: lines, strokeDashoffset: [anime.setDashoffset, 0], duration: 420, delay: anime.stagger(5) })
+          .add({ targets: $('.pre-h', el), rotate: [0, (now.getHours() % 12 + now.getMinutes() / 60) * 30], easing: 'spring(1, 90, 13, 0)' }, 150)
+          .add({ targets: $('.pre-m', el), rotate: [0, (now.getMinutes() + now.getSeconds() / 60) * 6], easing: 'spring(1, 90, 13, 0)' }, 200)
+          .add({ targets: counter, v: 100, round: 1, duration: 750, easing: 'easeInOutQuart' }, 0);
         return;
       }
-      const t0 = performance.now(), T = 1100;
+      const t0 = performance.now(), T = 700;
       const tick = now => {
         const p = Math.min(1, (now - t0) / T);
         const e = 1 - Math.pow(1 - p, 3);
@@ -184,7 +186,7 @@
     if (!el) return;
     if (html.classList.contains('from-transition')) {
       ss.set('lr_nav', '');
-      requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('is-out'); setTimeout(() => { el.classList.remove('is-out'); html.classList.remove('from-transition'); }, 900); }));
+      requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('is-out'); setTimeout(() => { el.classList.remove('is-out'); html.classList.remove('from-transition'); }, 550); }));
     }
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
@@ -192,14 +194,14 @@
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
       if (url.pathname === location.pathname && url.hash) return; // âncora na mesma página
-      if (reduced) return;
+      if (reduced || !fine) return; // celular: abre a página na hora, sem cortina
       e.preventDefault();
       const label = $('.transition-label', el);
       if (label) label.textContent = (a.dataset.transitionLabel || a.textContent || '').trim().slice(0, 40) || B.name;
       closeMenu(); closeCart();
       ss.set('lr_nav', '1');
       el.classList.add('is-in');
-      setTimeout(() => { location.href = url.href; }, 800);
+      setTimeout(() => { location.href = url.href; }, 420);
     });
     addEventListener('pageshow', e => { if (e.persisted) { el.classList.remove('is-in'); } });
   }
@@ -617,6 +619,7 @@
         if (s === 'menor') list = [...list].sort((a, b) => a.price - b.price);
         if (s === 'maior') list = [...list].sort((a, b) => b.price - a.price);
         if (s === 'nome') list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+        list = [...list].sort((a, b) => (a.status === 'esgotado') - (b.status === 'esgotado')); // esgotados no fim
         count.textContent = `${pad(list.length)} ${list.length === 1 ? 'relógio' : 'relógios'}`;
         empty.hidden = list.length > 0;
         $$('[data-clear]').forEach(b => { if (!b.closest('[data-empty]')) b.hidden = !ativo(); });
@@ -820,7 +823,25 @@
     if (!reduced && imgs.length > 1) setInterval(() => { if (!document.hidden) show((cur + 1) % imgs.length); }, 6000);
   }
 
+  /* ---------- Ajustes do painel (preço, estoque, textos) ----------
+     Usa na hora a última cópia guardada no aparelho e busca a versão nova no banco.
+     Sem cópia recente, espera a resposta por até 0,8 s antes de montar a página. */
+  function carregarAjustes() {
+    const A = LR.AJUSTES; if (!A || !LR.aplicarAjustes) return Promise.resolve();
+    let guardado = null;
+    try { guardado = JSON.parse(localStorage.getItem('lr_ajustes') || 'null'); } catch { /* sem armazenamento */ }
+    if (guardado && Array.isArray(guardado.linhas)) LR.aplicarAjustes(guardado.linhas);
+    const busca = LR.ajustesBusca || (window.fetch ? fetch(A.url, { headers: { apikey: A.chave }, cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(new Error(String(r.status)))) : Promise.reject(new Error('sem fetch')));
+    const salva = busca.then(linhas => { try { localStorage.setItem('lr_ajustes', JSON.stringify({ em: Date.now(), linhas })); } catch { /* cheio ou bloqueado */ } return linhas; });
+    salva.catch(() => {});
+    // cópia de menos de 1 minuto: monta já; senão espera a versão nova por até 0,8 s
+    if (guardado && Date.now() - guardado.em < 60000) return Promise.resolve();
+    return Promise.race([salva.then(l => LR.aplicarAjustes(l)), new Promise(r => setTimeout(r, 800))]).catch(() => {});
+  }
+
   /* ---------- Boot ---------- */
+  carregarAjustes().then(boot);
+  function boot() {
   mountChrome();
   $$('.nav a').forEach(a => a.classList.toggle('is-active', isActive(a.getAttribute('href'))));
   if (pages[page]) pages[page]();
@@ -828,8 +849,9 @@
   if (LR.Natal) LR.Natal.init({ $, $$, esc, wa, pic, pad, CARD_SIZES, card: (p, i, o) => ui.card(p, i, o), reveals, revealAboveFold, refreshScroll, B, page, reduced });
   cartUI(); menu(); header(); misc(); transitions();
   reveals();
-  preloader().then(() => { const m = $('main'); if (m) { m.classList.add('page-enter'); m.addEventListener('animationend', () => m.classList.remove('page-enter'), { once: true }); } revealAboveFold(); smoothScroll(); scrollFx(); cursor(); });
+  preloader().then(() => { const m = $('main'); if (m && veioDaCortina) { m.classList.add('page-enter'); m.addEventListener('animationend', () => m.classList.remove('page-enter'), { once: true }); } revealAboveFold(); smoothScroll(); scrollFx(); cursor(); });
   if (html.classList.contains('no-preloader') || reduced) { /* preloader resolve imediato — nada a fazer */ }
 
   LR.ui = ui; LR.cart = cart; LR.toast = toast;
+  }
 })();

@@ -10,25 +10,45 @@ import path from 'node:path';
 const CACHE_MS = 60_000;
 let cache = null; // { at, catalog }
 
-/** Executa o conteúdo de assets/data.js e devolve { brand, products, collections }. */
-export function parseCatalog(source) {
+/** Executa assets/data.js num contexto isolado e devolve o LR de lá (com as funções). */
+function runCatalog(source) {
   const ctx = {};
   ctx.window = ctx; // data.js usa window.LR e LR como global, igual ao navegador
   vm.createContext(ctx);
   vm.runInContext(source, ctx, { timeout: 1000, filename: 'data.js' });
   const LR = ctx.LR;
   if (!LR || !Array.isArray(LR.products)) throw new Error('assets/data.js não definiu LR.products');
-  // Cópia "pura" (JSON) para não carregar funções nem protótipos do contexto isolado
-  return JSON.parse(JSON.stringify({ brand: LR.brand || {}, products: LR.products, collections: LR.collections || [] }));
+  return LR;
+}
+
+// Cópia "pura" (JSON) para não carregar funções nem protótipos do contexto isolado
+const copiar = LR => JSON.parse(JSON.stringify({ brand: LR.brand || {}, products: LR.products, collections: LR.collections || [] }));
+
+/** Executa o conteúdo de assets/data.js e devolve { brand, products, collections }. */
+export function parseCatalog(source, ajustes = []) {
+  const LR = runCatalog(source);
+  if (ajustes.length && typeof LR.aplicarAjustes === 'function') LR.aplicarAjustes(ajustes);
+  return copiar(LR);
+}
+
+/** Ajustes feitos no painel (preço, estoque, textos). Se o banco não responder, segue sem eles. */
+export async function buscarAjustes(A, fetchFn = globalThis.fetch) {
+  if (!A || !A.url || typeof fetchFn !== 'function') return [];
+  try {
+    const r = await fetchFn(A.url, { headers: { apikey: A.chave }, signal: AbortSignal.timeout(2500) });
+    const linhas = r.ok ? await r.json() : [];
+    return Array.isArray(linhas) ? linhas : [];
+  } catch { return []; }
 }
 
 /**
  * Carrega o catálogo publicado. Ordem:
  * 1) arquivo incluído no bundle da função (netlify.toml → included_files)
  * 2) o próprio site publicado (origin + /assets/data.js)
- * Cache curto (60 s) para refletir mudanças de preço/status sem novo deploy da função.
+ * Depois aplica os ajustes do painel (banco). Cache curto (60 s) para refletir mudanças
+ * de preço/status sem novo deploy da função.
  */
-export async function loadCatalog({ origin, now = Date.now() } = {}) {
+export async function loadCatalog({ origin, now = Date.now(), fetchAjustes = globalThis.fetch } = {}) {
   if (cache && now - cache.at < CACHE_MS) return cache.catalog;
   let source = null;
   for (const p of [path.resolve(process.cwd(), 'assets/data.js'), path.resolve(process.cwd(), '../assets/data.js')]) {
@@ -40,7 +60,10 @@ export async function loadCatalog({ origin, now = Date.now() } = {}) {
     source = await res.text();
   }
   if (!source) throw new Error('Catálogo indisponível');
-  const catalog = parseCatalog(source);
+  const LR = runCatalog(source);
+  const ajustes = await buscarAjustes(LR.AJUSTES, fetchAjustes);
+  if (ajustes.length && typeof LR.aplicarAjustes === 'function') LR.aplicarAjustes(ajustes);
+  const catalog = copiar(LR);
   cache = { at: now, catalog };
   return catalog;
 }

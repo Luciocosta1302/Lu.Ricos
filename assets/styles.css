@@ -159,8 +159,8 @@ html.no-preloader .preloader { display: none; }
 
 /* ---------- Transição de página ---------- */
 .transition { position: fixed; inset: 0; z-index: 900; background: var(--ink); transform: translateY(101%); pointer-events: none; }
-.transition.is-in { transform: translateY(0); transition: transform .8s var(--ease); pointer-events: all; }
-.transition.is-out { transform: translateY(-101%); transition: transform .8s var(--ease); }
+.transition.is-in { transform: translateY(0); transition: transform .45s var(--ease); pointer-events: all; }
+.transition.is-out { transform: translateY(-101%); transition: transform .5s var(--ease); }
 .transition-label { position: absolute; left: var(--gutter); bottom: var(--gutter); color: var(--paper); font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 main.page-enter { animation: page-in 1s var(--ease-out); }
 @keyframes page-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
@@ -255,8 +255,8 @@ main.page-enter { animation: page-in 1s var(--ease-out); }
 .cart-close { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 
 /* ---------- Toast ---------- */
-.toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 150%); z-index: 870; background: var(--ink); color: var(--paper); padding: .8rem 1.2rem; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; transition: transform .6s var(--ease); white-space: nowrap; }
-.toast.is-on { transform: translate(-50%, 0); }
+.toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, calc(100% + 2rem)); visibility: hidden; z-index: 870; background: var(--ink); color: var(--paper); padding: .8rem 1.2rem; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; transition: transform .6s var(--ease), visibility 0s .6s; white-space: nowrap; }
+.toast.is-on { transform: translate(-50%, 0); visibility: visible; transition: transform .6s var(--ease), visibility 0s; }
 
 /* ---------- Reveal / split ---------- */
 [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out); transition-delay: var(--d, 0s); }
