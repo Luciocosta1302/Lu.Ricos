@@ -59,3 +59,10 @@
   for = "/assets/admin/*"
   [headers.values]
     Cache-Control = "no-cache"
+
+# Proteções básicas em todas as páginas (sem repetir cabeçalhos que o admin já define)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
