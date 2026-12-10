@@ -22,6 +22,16 @@ const write = (f, s) => fs.writeFileSync(path.join(root, f), s);
 /* ---------- catálogo ---------- */
 const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
 vm.runInContext(read('assets/data.js'), ctx);
+// Ajustes feitos no painel (preço, estoque, textos): as páginas geradas já saem com eles.
+// Sem resposta do banco em 5 s, gera com os valores do data.js (o site corrige ao abrir).
+if (ctx.LR.AJUSTES && ctx.LR.aplicarAjustes && process.env.SEO_SEM_AJUSTES !== '1') {
+  try {
+    const r = await fetch(ctx.LR.AJUSTES.url, { headers: { apikey: ctx.LR.AJUSTES.chave }, signal: AbortSignal.timeout(5000) });
+    const linhas = r.ok ? await r.json() : [];
+    ctx.LR.aplicarAjustes(linhas);
+    console.log(`SEO: ${Array.isArray(linhas) ? linhas.length : 0} ajuste(s) do painel aplicados.`);
+  } catch (e) { console.log('SEO: sem ajustes do painel (' + e.message + '), usando o data.js.'); }
+}
 const LR = ctx.LR, B = LR.brand, SITE = B.site.replace(/\/$/, '');
 const abs = p => `${SITE}/${p}`;
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));

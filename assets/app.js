@@ -820,7 +820,25 @@
     if (!reduced && imgs.length > 1) setInterval(() => { if (!document.hidden) show((cur + 1) % imgs.length); }, 6000);
   }
 
+  /* ---------- Ajustes do painel (preço, estoque, textos) ----------
+     Usa na hora a última cópia guardada no aparelho e busca a versão nova no banco.
+     Sem cópia guardada, espera a resposta por até 1,5 s antes de montar a página. */
+  function carregarAjustes() {
+    const A = LR.AJUSTES; if (!A || !LR.aplicarAjustes || !window.fetch) return Promise.resolve();
+    let guardado = null;
+    try { guardado = JSON.parse(localStorage.getItem('lr_ajustes') || 'null'); } catch { /* sem armazenamento */ }
+    if (guardado && Array.isArray(guardado.linhas)) LR.aplicarAjustes(guardado.linhas);
+    const busca = fetch(A.url, { headers: { apikey: A.chave }, cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
+      .then(linhas => { try { localStorage.setItem('lr_ajustes', JSON.stringify({ em: Date.now(), linhas })); } catch { /* cheio ou bloqueado */ } return linhas; });
+    // cópia de menos de 1 minuto: monta já; mais velha: tenta a versão nova primeiro
+    if (guardado && Date.now() - guardado.em < 60000) { busca.catch(() => {}); return Promise.resolve(); }
+    return Promise.race([busca.then(l => LR.aplicarAjustes(l)), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
+  }
+
   /* ---------- Boot ---------- */
+  carregarAjustes().then(boot);
+  function boot() {
   mountChrome();
   $$('.nav a').forEach(a => a.classList.toggle('is-active', isActive(a.getAttribute('href'))));
   if (pages[page]) pages[page]();
@@ -832,4 +850,5 @@
   if (html.classList.contains('no-preloader') || reduced) { /* preloader resolve imediato — nada a fazer */ }
 
   LR.ui = ui; LR.cart = cart; LR.toast = toast;
+  }
 })();

@@ -698,6 +698,47 @@ LR.PUBLICOS = [['ele', 'Masculino'], ['ela', 'Feminino']];
 /* "Feminino" ou "Masculino": aparece no card, na página do relógio e no título da página,
    para a pessoa saber o público sem precisar perguntar */
 LR.genero = p => LR.publico(p) === 'ela' ? 'Feminino' : 'Masculino';
+
+/* ---------- Ajustes feitos pelo painel ----------
+   O painel da loja (luricos-painel.vercel.app) grava preço, estoque, status e textos
+   num banco (Supabase). O site busca esses ajustes ao abrir e aplica por cima deste
+   arquivo. Se o banco não responder, vale o que está escrito aqui.
+   A chave abaixo é pública (só deixa LER a tabela catalogo; gravar exige o login do dono). */
+LR.AJUSTES = {
+  url: 'https://stqspnpwhcwkhpgvxgcr.supabase.co/rest/v1/catalogo?select=produto_id,dados',
+  chave: 'sb_publishable_zY5RpEIoqxW4R5dpNcn3Wg_w24sgN2Z',
+  campos: {
+    name: 'texto', subtitle: 'texto', desc: 'texto', escolha: 'texto',
+    price: 'preco', stock: 'qtd',
+    status: ['disponivel', 'esgotado', 'encomenda'], badge: ['', 'Novidade', 'Destaque'], para: ['ela', 'ele'],
+  },
+};
+LR.ajusteValido = (campo, v) => {
+  const t = LR.AJUSTES.campos[campo];
+  if (Array.isArray(t)) return t.includes(v);
+  if (t === 'texto') return typeof v === 'string' && v.length <= 2000;
+  if (t === 'preco') return typeof v === 'number' && v > 0 && v < 100000;
+  if (t === 'qtd') return Number.isInteger(v) && v >= 0 && v < 1000;
+  return false;
+};
+// Aplica as linhas do banco ([{ produto_id, dados }]). Sempre parte dos valores originais deste
+// arquivo, então um ajuste apagado no painel volta ao valor daqui.
+LR.aplicarAjustes = (() => {
+  const base = new Map();
+  return (linhas, produtos = LR.products) => {
+    const campos = Object.keys(LR.AJUSTES.campos);
+    for (const p of produtos) {
+      if (!base.has(p)) base.set(p, Object.fromEntries(campos.map(k => [k, p[k]])));
+      Object.assign(p, base.get(p));
+    }
+    for (const l of Array.isArray(linhas) ? linhas : []) {
+      const p = l && produtos.find(x => x.id === l.produto_id);
+      if (!p || !l.dados || typeof l.dados !== 'object') continue;
+      for (const k of campos) if (k in l.dados && LR.ajusteValido(k, l.dados[k])) p[k] = l.dados[k];
+    }
+    return produtos;
+  };
+})();
 LR.PRECOS = [
   { k: 'ate-150', label: 'Até R$ 150', min: 0, max: 150 },
   { k: '150-250', label: 'R$ 150 a R$ 250', min: 150, max: 250 },

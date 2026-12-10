@@ -28,7 +28,7 @@
     <p class="mono sub">Painel da loja</p>
     <form id="form-login" autocomplete="on">
       <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
-      <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+      <label>Senha<span class="campo-senha"><input type="password" name="senha" autocomplete="current-password" required><button type="button" class="ver-senha" aria-label="Mostrar senha">Ver</button></span></label>
       <button class="btn" type="submit">Entrar</button>
       <p class="erro" id="erro-login" role="alert"></p>
     </form>
@@ -71,27 +71,28 @@
 
 <!-- formulário de venda -->
 <dialog id="d-venda">
-  <form id="f-venda" method="dialog">
+  <form id="f-venda" method="dialog" novalidate>
     <header><h2 id="titulo-venda">Registrar venda</h2><button type="button" class="icone fechar" aria-label="Fechar">✕</button></header>
     <label>Relógio<select name="produto_id" required></select></label>
     <div class="linha2">
       <label>Data<input type="date" name="data" required></label>
-      <label>Preço de venda (R$)<input type="number" name="preco_venda" step="0.01" min="0" inputmode="decimal" required></label>
+      <label>Preço de venda (R$)<input type="text" name="preco_venda" inputmode="decimal" autocomplete="off" class="dinheiro" required></label>
     </div>
     <p class="dica" id="dica-preco"></p>
-    <label>Pagamento
+    <div class="rotulo">Pagamento
       <div class="chips" id="formas">
         <button type="button" data-f="pix">Pix</button><button type="button" data-f="dinheiro">Dinheiro</button><button type="button" data-f="debito">Débito</button>
         <button type="button" data-f="credito">Crédito</button><button type="button" data-f="parcelado">Parcelado</button><button type="button" data-f="troca">Troca</button>
       </div>
-    </label>
+    </div>
     <div class="linha2">
       <label id="campo-parcelas" hidden>Parcelas<input type="number" name="parcelas" min="2" max="24" value="2" inputmode="numeric"></label>
-      <label>Taxa da maquininha (%)<input type="number" name="taxa_pct" step="0.01" min="0" max="100" inputmode="decimal"></label>
-      <label>Outros custos (R$)<input type="number" name="outros_custos" step="0.01" min="0" value="0" inputmode="decimal"></label>
+      <label>Taxa da maquininha (%)<input type="text" name="taxa_pct" inputmode="decimal" autocomplete="off" class="dinheiro"></label>
+      <label>Outros custos (R$)<input type="text" name="outros_custos" inputmode="decimal" autocomplete="off" class="dinheiro"></label>
     </div>
     <label>Cliente (opcional)<input type="text" name="cliente" maxlength="80"></label>
     <label>Observação (opcional)<input type="text" name="obs" maxlength="200"></label>
+    <label class="troca" id="campo-baixa"><input type="checkbox" name="baixar" checked> <span id="txt-baixa">Baixar 1 do estoque do site</span></label>
     <div class="resumo" id="resumo-venda"></div>
     <div class="botoes">
       <button type="button" class="btn ghost perigo" id="excluir-venda" hidden>Excluir</button>
@@ -102,13 +103,13 @@
 
 <!-- lançamento de caixa -->
 <dialog id="d-lanc">
-  <form id="f-lanc" method="dialog">
+  <form id="f-lanc" method="dialog" novalidate>
     <header><h2>Lançamento de caixa</h2><button type="button" class="icone fechar" aria-label="Fechar">✕</button></header>
     <div class="chips" id="tipos"><button type="button" data-t="saida" class="on">Saída</button><button type="button" data-t="entrada">Entrada</button></div>
     <label>Categoria<select name="categoria" required></select></label>
     <div class="linha2">
       <label>Data<input type="date" name="data" required></label>
-      <label>Valor (R$)<input type="number" name="valor" step="0.01" min="0.01" inputmode="decimal" required></label>
+      <label>Valor (R$)<input type="text" name="valor" inputmode="decimal" autocomplete="off" class="dinheiro" required></label>
     </div>
     <label>Descrição<input type="text" name="descricao" maxlength="120"></label>
     <div class="botoes">
@@ -118,19 +119,60 @@
   </form>
 </dialog>
 
+<!-- editar relógio -->
+<dialog id="d-produto">
+  <form id="f-produto" method="dialog" novalidate>
+    <header><div class="cab-prod"><img id="foto-produto" alt=""><div><small id="cod-produto" class="mono"></small><h2>Editar relógio</h2></div></div><button type="button" class="icone fechar" aria-label="Fechar">✕</button></header>
+    <label>Nome<input type="text" name="name" maxlength="80" required></label>
+    <label>Subtítulo (aparece embaixo do nome)<input type="text" name="subtitle" maxlength="120"></label>
+    <div class="linha2">
+      <label>Preço no site (R$)<input type="text" name="price" inputmode="decimal" autocomplete="off" class="dinheiro" required></label>
+      <div class="rotulo">Estoque<span class="passo-num"><button type="button" data-passo="-1" aria-label="Menos um">−</button><input type="number" name="stock" min="0" max="999" step="1" inputmode="numeric" aria-label="Estoque"><button type="button" data-passo="1" aria-label="Mais um">+</button></span></div>
+    </div>
+    <div class="rotulo">Situação no site<div class="chips" data-campo="status"><button type="button" data-v="disponivel">Disponível</button><button type="button" data-v="esgotado">Esgotado</button><button type="button" data-v="encomenda">Sob encomenda</button></div></div>
+    <div class="linha2">
+      <div class="rotulo">Público<div class="chips" data-campo="para"><button type="button" data-v="ela">Feminino</button><button type="button" data-v="ele">Masculino</button></div></div>
+      <div class="rotulo">Selo<div class="chips" data-campo="badge"><button type="button" data-v="">Nenhum</button><button type="button" data-v="Novidade">Novidade</button><button type="button" data-v="Destaque">Destaque</button></div></div>
+    </div>
+    <label>Descrição<textarea name="desc" rows="5" maxlength="2000"></textarea></label>
+    <label>Por que escolher (frase curta)<textarea name="escolha" rows="2" maxlength="300"></textarea></label>
+    <label>Preço de compra (R$) <small class="so-voce">só você vê</small><input type="text" name="custo" inputmode="decimal" autocomplete="off" class="dinheiro"></label>
+    <div class="resumo" id="resumo-produto"></div>
+    <p class="dica" id="hist-produto"></p>
+    <div class="botoes">
+      <a class="btn ghost" id="ver-no-site" target="_blank" rel="noopener">Ver no site ↗</a>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn ghost" id="desfazer-produto" hidden>Desfazer a última alteração</button>
+  </form>
+</dialog>
+
+<!-- confirmação de toda alteração -->
+<dialog id="d-confirma" class="confirma">
+  <form method="dialog">
+    <h2 id="conf-titulo">Tem certeza?</h2>
+    <div id="conf-corpo"></div>
+    <label class="troca" id="conf-opcao" hidden><input type="checkbox"> <span></span></label>
+    <div class="botoes">
+      <button type="button" class="btn ghost" data-r="nao">Cancelar</button>
+      <button type="button" class="btn" data-r="sim" id="conf-sim">Sim, confirmar</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- ajustes -->
 <dialog id="d-ajustes">
-  <form id="f-ajustes" method="dialog">
+  <form id="f-ajustes" method="dialog" novalidate>
     <header><h2>Ajustes</h2><button type="button" class="icone fechar" aria-label="Fechar">✕</button></header>
-    <label>Pró-labore mensal (R$)<input type="number" name="pro_labore" step="0.01" min="0" inputmode="decimal"></label>
+    <label>Pró-labore mensal (R$)<input type="text" name="pro_labore" inputmode="decimal" autocomplete="off" class="dinheiro"></label>
     <p class="dica">O seu "salário" fixo. Tirar sempre o mesmo valor separa o seu dinheiro do da loja.</p>
-    <label>Reserva de caixa desejada (R$)<input type="number" name="meta_reserva" step="0.01" min="0" inputmode="decimal"></label>
+    <label>Reserva de caixa desejada (R$)<input type="text" name="meta_reserva" inputmode="decimal" autocomplete="off" class="dinheiro"></label>
     <p class="dica">Capital de giro: quanto quer ter guardado para repor estoque sem aperto.</p>
     <fieldset><legend>Taxas da maquininha (%)</legend>
       <div class="linha3">
-        <label>Débito<input type="number" name="t_debito" step="0.01" min="0" inputmode="decimal"></label>
-        <label>Crédito<input type="number" name="t_credito" step="0.01" min="0" inputmode="decimal"></label>
-        <label>Parcelado<input type="number" name="t_parcelado" step="0.01" min="0" inputmode="decimal"></label>
+        <label>Débito<input type="text" name="t_debito" inputmode="decimal" autocomplete="off" class="dinheiro"></label>
+        <label>Crédito<input type="text" name="t_credito" inputmode="decimal" autocomplete="off" class="dinheiro"></label>
+        <label>Parcelado<input type="text" name="t_parcelado" inputmode="decimal" autocomplete="off" class="dinheiro"></label>
       </div>
     </fieldset>
     <details><summary>Preço de compra de cada relógio</summary><div id="lista-custos"></div></details>
@@ -141,7 +183,7 @@
   </form>
 </dialog>
 
-<div id="aviso" role="status" aria-live="polite"></div>
+<div id="aviso" role="status" aria-live="polite" popover="manual"></div>
 
 <script src="supabase.js"></script>
 <script src="https://storeluricos.netlify.app/assets/data.js"></script>
