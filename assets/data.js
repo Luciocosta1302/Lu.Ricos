@@ -723,6 +723,13 @@ LR.ajusteValido = (campo, v) => {
 };
 // Aplica as linhas do banco ([{ produto_id, dados }]). Sempre parte dos valores originais deste
 // arquivo, então um ajuste apagado no painel volta ao valor daqui.
+// Começa a buscar os ajustes já aqui (primeiro arquivo da página), em paralelo com o
+// resto do site; o app.js só espera a resposta se ela ainda não chegou.
+LR.ajustesBusca = (typeof window !== 'undefined' && window.fetch && window.document)
+  ? fetch(LR.AJUSTES.url, { headers: { apikey: LR.AJUSTES.chave }, cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
+  : null;
+if (LR.ajustesBusca) LR.ajustesBusca.catch(() => {});
 LR.aplicarAjustes = (() => {
   const base = new Map();
   return (linhas, produtos = LR.products) => {
