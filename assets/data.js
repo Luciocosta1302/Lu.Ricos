@@ -337,10 +337,10 @@ LR.products = [
     "price": 149.99,
     "status": "disponivel",
     "badge": "Novidade",
-    "ilustrativa": true,
     "images": [
-      "assets/img/relogios/retangular-01.jpg",
-      "assets/img/relogios/retangular-02.jpg"
+      "assets/img/relogios/retangular-real-01.jpg",
+      "assets/img/relogios/retangular-real-02.jpg",
+      "assets/img/relogios/retangular-real-03.jpg"
     ],
     "colors": [
       "Branco"
@@ -354,6 +354,7 @@ LR.products = [
       "Caixa": "Retangular, prateada",
       "Mostrador": "Branco, algarismos romanos",
       "Ponteiros": "Azuis",
+      "Coroa": "Com pedra azul",
       "Funções": "Horas, minutos e data",
       "Movimento": "Quartzo",
       "Pulseira": "Couro preto, textura croco"
@@ -372,10 +373,10 @@ LR.products = [
     "price": 159.99,
     "status": "disponivel",
     "badge": "Novidade",
-    "ilustrativa": true,
     "images": [
-      "assets/img/relogios/serrilhado-01.jpg",
-      "assets/img/relogios/serrilhado-02.jpg"
+      "assets/img/relogios/serrilhado-real-01.jpg",
+      "assets/img/relogios/serrilhado-real-02.jpg",
+      "assets/img/relogios/serrilhado-real-03.jpg"
     ],
     "colors": [
       "Branco"
@@ -406,10 +407,10 @@ LR.products = [
     "price": 159.99,
     "status": "disponivel",
     "badge": "Novidade",
-    "ilustrativa": true,
     "images": [
-      "assets/img/relogios/integrado-01.jpg",
-      "assets/img/relogios/integrado-02.jpg"
+      "assets/img/relogios/prata-real-01.jpg",
+      "assets/img/relogios/prata-real-02.jpg",
+      "assets/img/relogios/prata-real-03.jpg"
     ],
     "colors": [
       "Prata"
