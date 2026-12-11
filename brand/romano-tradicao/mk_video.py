@@ -4,7 +4,14 @@ Estrutura inspirada num Reels de referência (IIII x IV), com arte própria na i
 papel, vermelho da marca, mostrador desenhado do zero, o Pablo Raez Romano real (foto e vídeo no pulso).
 Uso: python3 mk_video.py
 """
-import re
+import re, sys, json, subprocess
+
+VERSAO = sys.argv[1] if len(sys.argv) > 1 else 'gabriel'
+VOZ = json.load(open(f'vozes/{VERSAO}.json'))
+BASE = json.load(open('vozes/gabriel.json'))  # as cenas foram marcadas nos tempos da voz do Gabriel
+PASTA = VOZ.get('dir', f'voz-{VERSAO}')
+dur = lambda f: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
+DURS = [round(dur(f'{PASTA}/l{i:02d}.wav'), 3) for i in range(1, 9)]
 
 src = open('../vira-relogio/video.html', encoding='utf-8').read()
 
@@ -19,7 +26,7 @@ def entre(ini, fim, novo):
     src = src[:i] + novo + src[j:]
 
 # durações das falas já a 1,25x (voz/lNN.wav)
-src = re.sub(r"const DUR = \[[^\]]*\];", "const DUR = [2.506, 5.451, 5.957, 8.068, 4.481, 3.587, 4.542, 8.2];", src, count=1)
+src = re.sub(r"const DUR = \[[^\]]*\];", "const DUR = [" + ", ".join(map(str, DURS)) + "];", src, count=1)
 
 EXTRA = r'''
 /* título fixo no topo, com marca-texto amarelo */
@@ -134,7 +141,19 @@ CENAS = r'''const C = [
 ];
 
 '''
-entre('/* título fixo no topo', '/* ---------- monta o DOM', EXTRA + CENAS)
+def reancora(cenas):
+    partes = re.split(r'(/\* \d+ · )', cenas)
+    out, k = [partes[0]], -1
+    for p in partes[1:]:
+        m = re.match(r'/\* (\d+) · ', p)
+        if m: k = int(m.group(1)); out.append(p); continue
+        def troca_w(mm):
+            x = float(mm.group(1)); b = BASE['wt'][k]
+            i = min(range(len(b)), key=lambda j: abs(b[j] - x))
+            return f"W({round(VOZ['wt'][k][i] + (x - b[i]), 3)})"
+        out.append(re.sub(r'W\(([0-9.]+)\)', troca_w, p))
+    return ''.join(out)
+entre('/* título fixo no topo', '/* ---------- monta o DOM', EXTRA + reancora(CENAS))
 
 # quadros do vídeo do pulso (30 fps)
 troca("  lento(el, e, lt) {", "  filme(el, e, lt) { const qd = el.querySelectorAll('.qd'), i = Math.max(0, Math.min(qd.length - 1, Math.floor((lt - e.at) * 30))); qd.forEach((q, j) => q.style.opacity = j === i ? 1 : 0); },\n  lento(el, e, lt) {")
@@ -156,16 +175,7 @@ TX = [
   'Mas nos relógios clássicos, os quatro risquinhos continuam lá. Não é erro. É tradição.',
   'E aqui na Lu Ricos a gente preza isso: relógio que respeita os detalhes. Esse é o Pablo Raez Romano. Agora confere no seu e comenta: tem os quatro risquinhos?',
 ]
-WT = [
-  [0, .213, .28, .64, .96, 1.32, 2.04, 2.16, 2.6],
-  [0, .36, .8, 1.28, 1.52, 2.08, 2.24, 2.84, 3.28, 3.68, 3.8, 4.16, 4.44, 4.84, 5.72, 5.8, 5.88, 6.0],
-  [0, .2, .56, 1.12, 1.28, 1.68, 1.84, 2.24, 2.52, 3.16, 3.48, 3.8, 3.92, 4.6, 4.8, 5.08, 5.28, 5.72, 5.92, 6.16, 6.64, 6.88],
-  [0, .12, .28, .72, .96, 1.08, 1.44, 2.48, 2.64, 2.8, 3.0, 3.56, 3.76, 4.08, 4.68, 4.88, 5.12, 5.36, 5.84, 6.04, 6.16, 6.76, 6.88, 7.12, 7.36, 7.893, 8.0, 8.8, 9.12, 9.52],
-  [0, .16, .32, .68, 1.28, 1.573, 1.96, 2.16, 2.28, 2.48, 2.84, 2.96, 3.2, 3.867, 3.92, 4.613, 4.8],
-  [0, .2, .88, 1.48, 1.64, 1.92, 2.28, 2.4, 3.08, 3.28, 3.4, 3.76, 3.92],
-  [0, .32, .48, .96, 1.76, 1.92, 2.24, 2.88, 3.36, 3.92, 4.08, 4.32, 4.8, 4.88],
-  [0, .16, .4, .52, .64, 1.08, 1.227, 1.52, 1.96, 2.64, 3.12, 3.36, 3.8, 3.92, 5.0, 5.4, 5.52, 5.68, 6.04, 6.4, 7.08, 7.48, 7.84, 8.0, 8.16, 8.32, 9.04, 9.2, 9.36, 9.6],
-]
+WT = VOZ['wt']
 for t, w in zip(TX, WT): assert len(t.split(' ')) == len(w), (t, len(t.split(' ')), len(w))
 js_tx = 'const TX_ALL = [\n' + ''.join(f"  {t!r},\n" for t in TX) + '];\n'
 js_wt = 'const WT_ALL = [\n' + ''.join('  [' + ', '.join(str(x) for x in w) + '],\n' for w in WT) + '];\n'
@@ -177,7 +187,7 @@ troca("const solo = /^(50)$/", "const solo = /^(I|V|X)$/")
 entre('const EMO = [', '].map(([l, w, e, x, y, z])', '''const EMO = [
   [0, 8, '🤔', 820, 1180, 140], [5, 4, '🇬🇧', 80, 1180, 130], [6, 13, '🕰️', 830, 420, 130],
 ''')
-troca("SFX.push({ t: INI[4] + LEAD + 1.28 / SPEED - 1.6, s: 'riser', v: 1 }", "SFX.push({ t: INI[6] + LEAD + 3.92 / SPEED - 1.6, s: 'riser', v: 1 }")
+troca("SFX.push({ t: INI[4] + LEAD + 1.28 / SPEED - 1.6, s: 'riser', v: 1 }", "SFX.push({ t: INI[6] + LEAD + " + str(VOZ['wt'][6][9]) + " / SPEED - 1.6, s: 'riser', v: 1 }")
 troca("const WHIP = new Set([2, 4, 6]);", "const WHIP = new Set([2, 4, 6]);")
 open('video.html', 'w', encoding='utf-8').write(src)
-print('ok video.html')
+print('ok video.html ·', VERSAO, '·', round(sum(DURS), 2), 's de fala')

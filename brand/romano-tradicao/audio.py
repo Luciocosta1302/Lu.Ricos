@@ -2,7 +2,7 @@
 Lê tempos.json (exportado do video.html) e usa os sons de ../animacao-snoopy/sfx.py.
 Gera voz.wav e sfx.wav. Uso: python3 audio.py
 """
-import json, subprocess
+import json, os, subprocess
 import numpy as np
 from scipy.io import wavfile
 
@@ -16,7 +16,7 @@ d = json.load(open('tempos.json')); total = d['total']
 FALAS = list(range(1, 9))
 inp, flt = [], []
 for k, t in enumerate(d['narra']):
-    inp += ['-i', f'voz/l{FALAS[k]:02d}.wav']; ms = int(t * 1000); flt.append(f'[{k}:a]adelay={ms}|{ms}[a{k}]')
+    inp += ['-i', f"{os.environ.get('VOZDIR', 'voz')}/l{FALAS[k]:02d}.wav"]; ms = int(t * 1000); flt.append(f'[{k}:a]adelay={ms}|{ms}[a{k}]')
 flt.append(''.join(f'[a{k}]' for k in range(len(d['narra']))) + f'amix=inputs={len(d["narra"])}:normalize=0,apad,atrim=0:{total},loudnorm=I=-16:TP=-1.5:LRA=11[out]')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-filter_complex', ';'.join(flt), '-map', '[out]', '-ar', '48000', '-ac', '2', 'voz.wav'], check=True)
 
