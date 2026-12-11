@@ -54,7 +54,7 @@ const eBack = x => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x -
 const lerp = (a, b, x) => a + (b - a) * x;
 
 /* falas: duração depois de acelerar 10% e as cenas em sequência (cada fala começa LEAD s após a cena) */
-const DUR = [2.506, 5.451, 5.957, 8.068, 4.481, 3.587, 4.542, 8.2];
+const DUR = [2.625, 5.892, 5.953, 8.001, 4.482, 4.031, 5.057, 8.321];
 const LEAD = .1, GAP = .12, FIM = .9, SPEED = 1.25, OPEN = 1.1;
 const INI = []; { let t = OPEN; DUR.forEach((d, i) => { INI.push(t); t += LEAD + d + (i === DUR.length - 1 ? FIM : GAP); }); window.TOTAL = t; }
 const W = w => LEAD + w / SPEED;   // tempo da palavra (do áudio original) → segundo dentro da cena
@@ -158,69 +158,69 @@ const C = [
  { els: [
    { x: 0, y: 250, w: 1080, h: 140, at: 0, anim: 'pop', html: titulo('Olha o quatro') },
    { x: 140, y: 430, w: 800, h: 800, at: 0, anim: 'up', html: foto(D + 'romano-dial.jpg', false), fn: 'lento', sfx: 'papel' },
-   { x: 600, y: 850, w: 230, h: 160, at: W(.64), anim: 'fade', html: circulo, fn: 'tracar', z: 4, sfx: 'pop' },
-   { x: 760, y: 1010, w: 240, h: 300, at: W(2.6), anim: 'stamp', html: interroga, z: 5, sfx: 'stamp' },
+   { x: 600, y: 850, w: 230, h: 160, at: W(0.72), anim: 'fade', html: circulo, fn: 'tracar', z: 4, sfx: 'pop' },
+   { x: 760, y: 1010, w: 240, h: 300, at: W(2.64), anim: 'stamp', html: interroga, z: 5, sfx: 'stamp' },
  ]},
  /* 1 · Não tá. Quase todo relógio com algarismo romano escreve o quatro com quatro risquinhos. E é de propósito. */
  { els: [
    { x: 0, y: 250, w: 1080, h: 140, at: 0, anim: 'pop', html: titulo('Não tá errado') },
-   { x: 190, y: 470, w: 700, h: 700, at: W(.8), anim: 'spin', html: mostrador(), out: W(4.3), sfx: 'whoosh' },
-   { x: 638, y: 859, w: 200, h: 150, at: W(3.8), anim: 'fade', html: circulo, fn: 'tracar', out: W(4.3), z: 4, sfx: 'pop' },
-   ...[0, 1, 2, 3].map(i => ({ x: 170 + i * 190, y: 520, w: 170, h: 560, at: W(4.44) + i * .16, anim: 'pop', html: risco, sfx: 'pop' })),
-   { x: 90, y: 1130, w: 900, h: 200, at: W(6.0), anim: 'stamp', html: `<div style="text-align:center">${txt('stamp', 'DE PROPÓSITO', 'font-size:92px;display:inline-block;background:#efefed;white-space:nowrap')}</div>`, r: -4, z: 6, tit: 1, sfx: 'stamp' },
+   { x: 190, y: 470, w: 700, h: 700, at: W(0.88), anim: 'spin', html: mostrador(), out: W(4.54), sfx: 'whoosh' },
+   { x: 638, y: 859, w: 200, h: 150, at: W(4.0), anim: 'fade', html: circulo, fn: 'tracar', out: W(4.54), z: 4, sfx: 'pop' },
+   ...[0, 1, 2, 3].map(i => ({ x: 170 + i * 190, y: 520, w: 170, h: 560, at: W(4.68) + i * .16, anim: 'pop', html: risco, sfx: 'pop' })),
+   { x: 90, y: 1130, w: 900, h: 200, at: W(6.48), anim: 'stamp', html: `<div style="text-align:center">${txt('stamp', 'DE PROPÓSITO', 'font-size:92px;display:inline-block;background:#efefed;white-space:nowrap')}</div>`, r: -4, z: 6, tit: 1, sfx: 'stamp' },
  ]},
  /* 2 · Na Roma antiga, o quatro era escrito assim mesmo. Aquele quatro da escola, com I e V, só virou padrão bem depois. */
  { whip: 1, els: [
    { x: 0, y: 250, w: 1080, h: 140, at: 0, anim: 'pop', html: titulo('Roma antiga') },
    { x: 140, y: 480, w: 800, h: 460, at: 0, anim: 'up', html: pedra, r: -2, sfx: 'papel' },
-   { x: 0, y: 1010, w: 1080, h: 60, at: W(3.16), anim: 'fade', html: `<div style="text-align:center">${txt('tag', 'antes', 'display:inline-block;font-size:26px')}</div>` },
-   { x: 340, y: 1090, w: 400, h: 80, at: W(3.48), anim: 'fade', html: setaR, fn: 'tracar', sfx: 'whoosh' },
-   { x: 330, y: 1150, w: 420, h: 260, at: W(4.8), anim: 'pop', html: romano('IV', '#cc2744', 230), z: 4, sfx: 'pop' },
-   { x: 640, y: 1330, w: 360, h: 80, at: W(6.64), anim: 'pop', html: txt('tag', 'bem depois', 'display:inline-block;font-size:28px'), r: -3, z: 5, sfx: 'stamp' },
+   { x: 0, y: 1010, w: 1080, h: 60, at: W(3.08), anim: 'fade', html: `<div style="text-align:center">${txt('tag', 'antes', 'display:inline-block;font-size:26px')}</div>` },
+   { x: 340, y: 1090, w: 400, h: 80, at: W(3.4), anim: 'fade', html: setaR, fn: 'tracar', sfx: 'whoosh' },
+   { x: 330, y: 1150, w: 420, h: 260, at: W(4.64), anim: 'pop', html: romano('IV', '#cc2744', 230), z: 4, sfx: 'pop' },
+   { x: 640, y: 1330, w: 360, h: 80, at: W(6.48), anim: 'pop', html: txt('tag', 'bem depois', 'display:inline-block;font-size:28px'), r: -3, z: 5, sfx: 'stamp' },
  ]},
  /* 3 · E o motivo tá no próprio mostrador. Do um ao quatro, só tem I. Do cinco ao oito, entra o V. Do nove ao doze, o X. Três partes iguais. */
  { els: [
    { x: 0, y: 250, w: 1080, h: 140, at: 0, anim: 'pop', html: titulo('O motivo') },
    { x: 140, y: 470, w: 800, h: 800, at: 0, anim: 'spin', html: mostrador(), sfx: 'whoosh' },
-   { x: 140, y: 470, w: 800, h: 800, at: W(2.48), anim: 'fade', html: fatia(.5, 4.5), z: 3, sfx: 'pop' },
-   { x: 617, y: 715, w: 180, h: 220, at: W(4.08), anim: 'pop', html: romano('I', '#cc2744', 200), z: 4, sfx: 'pop' },
-   { x: 140, y: 470, w: 800, h: 800, at: W(4.68), anim: 'fade', html: fatia(4.5, 8.5), z: 3, sfx: 'pop' },
-   { x: 405, y: 927, w: 180, h: 220, at: W(6.16), anim: 'pop', html: romano('V', '#cc2744', 200), z: 4, sfx: 'pop' },
-   { x: 140, y: 470, w: 800, h: 800, at: W(6.76), anim: 'fade', html: fatia(8.5, 12.5), z: 3, sfx: 'pop' },
-   { x: 328, y: 638, w: 180, h: 220, at: W(8.0), anim: 'pop', html: romano('X', '#cc2744', 200), z: 4, sfx: 'pop' },
-   { x: 140, y: 470, w: 800, h: 800, at: W(8.8), anim: 'fade', html: divisoes, fn: 'tracar', z: 5, sfx: 'whoosh' },
-   { x: 60, y: 1290, w: 960, h: 170, at: W(9.12), anim: 'stamp', html: `<div style="text-align:center">${txt('stamp', '3 PARTES IGUAIS', 'font-size:84px;display:inline-block;background:#efefed;white-space:nowrap')}</div>`, r: -3, z: 6, tit: 1, sfx: 'stamp' },
+   { x: 140, y: 470, w: 800, h: 800, at: W(2.52), anim: 'fade', html: fatia(.5, 4.5), z: 3, sfx: 'pop' },
+   { x: 617, y: 715, w: 180, h: 220, at: W(4.0), anim: 'pop', html: romano('I', '#cc2744', 200), z: 4, sfx: 'pop' },
+   { x: 140, y: 470, w: 800, h: 800, at: W(4.56), anim: 'fade', html: fatia(4.5, 8.5), z: 3, sfx: 'pop' },
+   { x: 405, y: 927, w: 180, h: 220, at: W(6.0), anim: 'pop', html: romano('V', '#cc2744', 200), z: 4, sfx: 'pop' },
+   { x: 140, y: 470, w: 800, h: 800, at: W(6.56), anim: 'fade', html: fatia(8.5, 12.5), z: 3, sfx: 'pop' },
+   { x: 328, y: 638, w: 180, h: 220, at: W(7.84), anim: 'pop', html: romano('X', '#cc2744', 200), z: 4, sfx: 'pop' },
+   { x: 140, y: 470, w: 800, h: 800, at: W(8.62), anim: 'fade', html: divisoes, fn: 'tracar', z: 5, sfx: 'whoosh' },
+   { x: 60, y: 1290, w: 960, h: 170, at: W(8.88), anim: 'stamp', html: `<div style="text-align:center">${txt('stamp', '3 PARTES IGUAIS', 'font-size:84px;display:inline-block;background:#efefed;white-space:nowrap')}</div>`, r: -3, z: 6, tit: 1, sfx: 'stamp' },
  ]},
  /* 4 · E os quatro risquinhos ainda fazem par com o oito, do outro lado. O mostrador fica equilibrado. */
  { whip: 1, els: [
    { x: 0, y: 250, w: 1080, h: 140, at: 0, anim: 'pop', html: titulo('Equilíbrio') },
    { x: 140, y: 470, w: 800, h: 800, at: 0, anim: 'fade', html: mostrador(NUM, false) },
-   { x: 656, y: 926, w: 220, h: 150, at: W(.32), anim: 'fade', html: circulo, fn: 'tracar', z: 4, sfx: 'pop' },
-   { x: 204, y: 926, w: 220, h: 150, at: W(2.48), anim: 'fade', html: circulo, fn: 'tracar', z: 4, sfx: 'pop' },
+   { x: 656, y: 926, w: 220, h: 150, at: W(0.28), anim: 'fade', html: circulo, fn: 'tracar', z: 4, sfx: 'pop' },
+   { x: 204, y: 926, w: 220, h: 150, at: W(2.4), anim: 'fade', html: circulo, fn: 'tracar', z: 4, sfx: 'pop' },
    { x: 140, y: 470, w: 800, h: 800, at: W(3.87), anim: 'fade', html: eixo, fn: 'tracar', z: 3, sfx: 'whoosh' },
    { x: 0, y: 1300, w: 1080, h: 130, at: W(4.8), anim: 'up', html: txt('head', 'IIII ⟷ VIII', "font-size:96px;text-align:center;color:#cc2744;font-family:'Times New Roman', Georgia, serif;font-weight:400"), z: 5, tit: 1, sfx: 'pop' },
  ]},
  /* 5 · Tem exceção, claro: o Big Ben, em Londres, usa o quatro da escola. */
  { els: [
-   { x: 0, y: 250, w: 1080, h: 140, at: 0, anim: 'pop', html: titulo('Tem exceção'), out: W(1.5) },
-   { x: 290, y: 420, w: 500, h: 900, at: W(.2), anim: 'up', html: bigben, sfx: 'papel' },
-   { x: 0, y: 250, w: 1080, h: 140, at: W(1.64), anim: 'pop', html: titulo('Big Ben usa IV'), z: 2 },
-   { x: 572, y: 910, w: 140, h: 110, at: W(3.4), anim: 'fade', html: circulo, fn: 'tracar', z: 4, sfx: 'pop' },
+   { x: 0, y: 250, w: 1080, h: 140, at: 0, anim: 'pop', html: titulo('Tem exceção'), out: W(1.74) },
+   { x: 290, y: 420, w: 500, h: 900, at: W(0.24), anim: 'up', html: bigben, sfx: 'papel' },
+   { x: 0, y: 250, w: 1080, h: 140, at: W(1.84), anim: 'pop', html: titulo('Big Ben usa IV'), z: 2 },
+   { x: 572, y: 910, w: 140, h: 110, at: W(3.8), anim: 'fade', html: circulo, fn: 'tracar', z: 4, sfx: 'pop' },
  ]},
  /* 6 · Mas nos relógios clássicos, os quatro risquinhos continuam lá. Não é erro. É tradição. */
  { whip: 1, els: [
    { x: 0, y: 250, w: 1080, h: 140, at: 0, anim: 'pop', html: titulo('Nos clássicos') },
    { x: 160, y: 430, w: 760, h: 818, at: 0, anim: 'up', html: filme, fn: 'filme', r: -1, sfx: 'papel' },
-   { x: 80, y: 1180, w: 920, h: 190, at: W(3.92), anim: 'stamp', html: `<div style="text-align:center">${txt('stamp', 'NÃO É ERRO', 'font-size:100px;display:inline-block;background:#efefed;white-space:nowrap')}</div>`, r: -4, z: 6, tit: 1, out: W(4.8), sfx: 'stamp' },
-   { x: 80, y: 1180, w: 920, h: 190, at: W(4.8), anim: 'stamp', html: `<div style="text-align:center">${txt('stamp', 'É TRADIÇÃO', 'font-size:100px;display:inline-block;background:#efefed;white-space:nowrap;color:#1b1b1c;border-color:#1b1b1c')}</div>`, r: 3, z: 7, tit: 1, sfx: 'stamp' },
+   { x: 80, y: 1180, w: 920, h: 190, at: W(4.12), anim: 'stamp', html: `<div style="text-align:center">${txt('stamp', 'NÃO É ERRO', 'font-size:100px;display:inline-block;background:#efefed;white-space:nowrap')}</div>`, r: -4, z: 6, tit: 1, out: W(5.2), sfx: 'stamp' },
+   { x: 80, y: 1180, w: 920, h: 190, at: W(5.2), anim: 'stamp', html: `<div style="text-align:center">${txt('stamp', 'É TRADIÇÃO', 'font-size:100px;display:inline-block;background:#efefed;white-space:nowrap;color:#1b1b1c;border-color:#1b1b1c')}</div>`, r: 3, z: 7, tit: 1, sfx: 'stamp' },
  ]},
  /* 7 · E aqui na Lu Ricos a gente preza isso: relógio que respeita os detalhes. Esse é o Pablo Raez Romano. Agora confere no seu e comenta: tem os quatro risquinhos? */
  { els: [
-   { x: 0, y: 260, w: 1080, h: 170, at: 0, anim: 'pop', html: logoLR, out: W(4.9), sfx: 'ding' },
-   { x: 0, y: 470, w: 1080, h: 80, at: W(2.64), anim: 'pop', html: `<div style="text-align:center">${txt('tag', 'relógio que respeita os detalhes', 'display:inline-block;font-size:30px')}</div>`, out: W(4.9), sfx: 'pop' },
-   { x: 190, y: 620, w: 700, h: 700, at: W(.4), anim: 'up', html: foto(D + 'romano-dial.jpg', false), out: W(4.9), r: 2, sfx: 'papel' },
-   { x: 0, y: 250, w: 1080, h: 140, at: W(5.0), anim: 'pop', html: titulo('Pablo Raez Romano', 76) },
-   { x: 150, y: 430, w: 780, h: 1040, at: W(5.0), anim: 'right', html: foto(R + 'romano-01.jpg', false, '50% 50%'), r: -2, sfx: 'whoosh' },
+   { x: 0, y: 260, w: 1080, h: 170, at: 0, anim: 'pop', html: logoLR, out: W(4.94), sfx: 'ding' },
+   { x: 0, y: 470, w: 1080, h: 80, at: W(2.64), anim: 'pop', html: `<div style="text-align:center">${txt('tag', 'relógio que respeita os detalhes', 'display:inline-block;font-size:30px')}</div>`, out: W(4.94), sfx: 'pop' },
+   { x: 190, y: 620, w: 700, h: 700, at: W(0.4), anim: 'up', html: foto(D + 'romano-dial.jpg', false), out: W(4.94), r: 2, sfx: 'papel' },
+   { x: 0, y: 250, w: 1080, h: 140, at: W(5.04), anim: 'pop', html: titulo('Pablo Raez Romano', 76) },
+   { x: 150, y: 430, w: 780, h: 1040, at: W(5.04), anim: 'right', html: foto(R + 'romano-01.jpg', false, '50% 50%'), r: -2, sfx: 'whoosh' },
    { x: 0, y: 1300, w: 1080, h: 110, at: W(8.32), anim: 'pop', html: `<div style="text-align:center">${txt('tag', 'comenta: IIII ou IV?', 'display:inline-block;font-size:54px;padding:18px 34px;background:#cc2744')}</div>`, z: 6, tit: 1, sfx: 'pop' },
  ]},
 ];
@@ -347,14 +347,14 @@ const TX_ALL = [
   'E aqui na Lu Ricos a gente preza isso: relógio que respeita os detalhes. Esse é o Pablo Raez Romano. Agora confere no seu e comenta: tem os quatro risquinhos?',
 ];
 const WT_ALL = [
-  [0, 0.213, 0.28, 0.64, 0.96, 1.32, 2.04, 2.16, 2.6],
-  [0, 0.36, 0.8, 1.28, 1.52, 2.08, 2.24, 2.84, 3.28, 3.68, 3.8, 4.16, 4.44, 4.84, 5.72, 5.8, 5.88, 6.0],
-  [0, 0.2, 0.56, 1.12, 1.28, 1.68, 1.84, 2.24, 2.52, 3.16, 3.48, 3.8, 3.92, 4.6, 4.8, 5.08, 5.28, 5.72, 5.92, 6.16, 6.64, 6.88],
-  [0, 0.12, 0.28, 0.72, 0.96, 1.08, 1.44, 2.48, 2.64, 2.8, 3.0, 3.56, 3.76, 4.08, 4.68, 4.88, 5.12, 5.36, 5.84, 6.04, 6.16, 6.76, 6.88, 7.12, 7.36, 7.893, 8.0, 8.8, 9.12, 9.52],
-  [0, 0.16, 0.32, 0.68, 1.28, 1.573, 1.96, 2.16, 2.28, 2.48, 2.84, 2.96, 3.2, 3.867, 3.92, 4.613, 4.8],
-  [0, 0.2, 0.88, 1.48, 1.64, 1.92, 2.28, 2.4, 3.08, 3.28, 3.4, 3.76, 3.92],
-  [0, 0.32, 0.48, 0.96, 1.76, 1.92, 2.24, 2.88, 3.36, 3.92, 4.08, 4.32, 4.8, 4.88],
-  [0, 0.16, 0.4, 0.52, 0.64, 1.08, 1.227, 1.52, 1.96, 2.64, 3.12, 3.36, 3.8, 3.92, 5.0, 5.4, 5.52, 5.68, 6.04, 6.4, 7.08, 7.48, 7.84, 8.0, 8.16, 8.32, 9.04, 9.2, 9.36, 9.6],
+  [0.08, 0.28, 0.4, 0.72, 1.04, 1.28, 2.2, 2.32, 2.64],
+  [0, 0.36, 0.88, 1.36, 1.72, 2.16, 2.32, 2.8, 3.36, 3.84, 4.0, 4.4, 4.68, 5.04, 6.0, 6.12, 6.24, 6.48],
+  [0.08, 0.2, 0.48, 1.24, 1.44, 1.76, 1.92, 2.24, 2.52, 3.08, 3.4, 3.72, 3.84, 4.44, 4.64, 4.92, 5.12, 5.56, 5.76, 6.04, 6.48, 6.72],
+  [0.067, 0.12, 0.32, 0.72, 1.0, 1.16, 1.52, 2.52, 2.64, 2.8, 3.0, 3.56, 3.76, 4.0, 4.56, 4.72, 4.96, 5.12, 5.68, 5.88, 6.0, 6.56, 6.72, 6.96, 7.2, 7.68, 7.84, 8.62, 8.88, 9.28],
+  [0, 0.16, 0.28, 0.56, 1.2, 1.44, 1.88, 2.12, 2.293, 2.4, 2.8, 2.88, 3.2, 3.867, 3.92, 4.56, 4.8],
+  [0.142, 0.24, 0.96, 1.72, 1.84, 2.08, 2.56, 2.72, 3.36, 3.6, 3.8, 4.16, 4.32],
+  [0, 0.32, 0.48, 0.96, 1.84, 2.0, 2.32, 3.0, 3.52, 4.12, 4.32, 4.6, 5.2, 5.36],
+  [0.069, 0.16, 0.4, 0.52, 0.64, 1.067, 1.12, 1.56, 1.92, 2.64, 3.16, 3.28, 3.88, 4.08, 5.04, 5.44, 5.6, 5.787, 6.08, 6.52, 7.2, 7.56, 7.84, 8.04, 8.2, 8.32, 9.067, 9.2, 9.32, 9.64],
 ];
 const KEEP = [0, 1, 2, 3, 4, 5, 6, 7];
 const TX = KEEP.map(i => TX_ALL[i]), WT = KEEP.map(i => WT_ALL[i]);
@@ -431,7 +431,7 @@ window.SFX = [];
 C.forEach((c, k) => { if (k) SFX.push({ t: INI[k] - .12, s: 'whoosh', v: 1.1 }); SFX.push({ t: INI[k], s: 'hit', v: 1 }); c.els.forEach(e => { if (e.sfx) SFX.push({ t: INI[k] + e.at, s: e.sfx, v: 1 }); }); });
 VOOS.forEach(v => SFX.push({ t: INI[v.cena] + v.a + .3, s: 'voo', v: 1 }));
 EMO.forEach(m => SFX.push({ t: m.t, s: 'pop', v: .45 }));
-SFX.push({ t: INI[6] + LEAD + 3.92 / SPEED - 1.6, s: 'riser', v: 1 }, { t: TOTAL - .3, s: 'whoosh', v: 1.6 });
+SFX.push({ t: INI[6] + LEAD + 4.12 / SPEED - 1.6, s: 'riser', v: 1 }, { t: TOTAL - .3, s: 'whoosh', v: 1.6 });
 SFX.push({ t: 0, s: 'hit', v: 1.2 }, { t: OPEN / 3 - .08, s: 'whoosh', v: 1.6 }, { t: OPEN / 3, s: 'hit', v: 1.2 }, { t: 2 * OPEN / 3, s: 'stamp', v: 1.2 }, { t: OPEN - .1, s: 'whoosh', v: 1.6 });
 window.NARRA = INI.map(t => t + LEAD);
 
