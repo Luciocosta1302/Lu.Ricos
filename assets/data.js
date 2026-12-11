@@ -258,7 +258,7 @@ LR.products = [
   },
   {
     "id": "pablo-raez-romano",
-    "stock": 2,
+    "stock": 3,
     "escolha": "vai do trabalho ao casamento sem trocar de relógio.",
     "code": "LR-05",
     "brand": "Pablo Raez",
@@ -322,6 +322,75 @@ LR.products = [
       "Movimento": "Quartzo",
       "Resistência à água": "Water resistant 50 m",
       "Pulseira": "Aço, integrada à caixa"
+    }
+  },
+  {
+    "id": "pablo-raez-retangular",
+    "stock": 1,
+    "escolha": "o formato retangular com ponteiros azuis tem um ar clássico que pouca gente usa.",
+    "code": "LR-15",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Retangular",
+    "subtitle": "Branco · couro preto",
+    "collection": "couro",
+    "category": "Couro",
+    "price": 149.99,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "ilustrativa": true,
+    "images": [
+      "assets/img/relogios/retangular-01.jpg",
+      "assets/img/relogios/retangular-02.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Caixa retangular prateada com mostrador branco, algarismos romanos e moldura interna trabalhada. Ponteiros azuis e data na posição das 6 horas. Pulseira de couro preto com textura croco.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Caixa": "Retangular, prateada",
+      "Mostrador": "Branco, algarismos romanos",
+      "Ponteiros": "Azuis",
+      "Funções": "Horas, minutos e data",
+      "Movimento": "Quartzo",
+      "Pulseira": "Couro preto, textura croco"
+    }
+  },
+  {
+    "id": "pablo-raez-serrilhado",
+    "stock": 1,
+    "escolha": "a luneta serrilhada pega a luz e deixa o relógio mais elegante.",
+    "code": "LR-16",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Serrilhado",
+    "subtitle": "Branco · pulseira de elos",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 159.99,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "ilustrativa": true,
+    "images": [
+      "assets/img/relogios/serrilhado-01.jpg",
+      "assets/img/relogios/serrilhado-02.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mostrador branco com acabamento solar, índices em bastão aplicados e data às 3 horas. Luneta serrilhada prateada e pulseira de aço com elos.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Mostrador": "Branco, índices em bastão",
+      "Luneta": "Serrilhada, prateada",
+      "Funções": "Horas, minutos, segundos e data",
+      "Movimento": "Quartzo",
+      "Pulseira": "Aço, elos"
     }
   },
   {

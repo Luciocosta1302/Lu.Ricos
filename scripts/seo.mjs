@@ -152,6 +152,7 @@ for (const p of LR.products) {
   <div><div class="pdp-top"><span class="label">${esc(p.code)} · ${LR.genero(p)}${p.badge ? ` · ${esc(p.badge)}` : ''}</span><span class="pdp-price num">${price(p.price)}</span></div>
   <h1 class="display pdp-title">${esc(p.name)}</h1><p class="muted"><span class="pdp-genero">Relógio ${LR.genero(p).toLowerCase()}</span> · ${esc(p.subtitle)}</p></div>
   <p class="pdp-desc">${esc(p.desc)}</p>
+  ${p.ilustrativa ? '<p class="pdp-ilustrativa">Imagens ilustrativas deste modelo. Quer ver fotos reais da peça? Peça pelo WhatsApp.</p>' : ''}
   <ul class="spec-list">${Object.entries(p.specs || {}).map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join('')}</ul>
   <p class="pdp-desc">${STATUS[p.status]}${LR.stockLabel(p, true) ? ` · ${LR.stockLabel(p, true)}` : ''}. ${B.entrega}. ${B.pagamento}. Compra pelo WhatsApp. <a href="${wa(`Olá! Tenho interesse no ${p.code} ${p.name}.`)}">Falar no WhatsApp</a></p>
 </div>`);

@@ -676,6 +676,7 @@
     ${LR.stockLabel(p, true) ? `<p class="stock-tag"><i></i>${esc(LR.stockLabel(p, true))}</p>` : ''}
   </div>
   <p class="pdp-desc" data-reveal>${esc(p.desc)}</p>
+  ${p.ilustrativa ? `<p class="pdp-ilustrativa" data-reveal>Imagens ilustrativas deste modelo. Quer ver fotos reais da peça? Peça pelo WhatsApp.</p>` : ''}
   <div class="opt-group" data-reveal>
     <div class="opt-head"><span class="label">Mostrador</span><span class="label label-ink" data-color-label>${esc(color)}</span></div>
     <div class="opts" data-colors>${p.colors.map((c, i) => `<button class="opt ${i === 0 ? 'is-active' : ''}" type="button" data-color="${esc(c)}">${esc(c)}</button>`).join('')}</div>

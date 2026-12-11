@@ -457,6 +457,7 @@ main.page-enter { animation: page-in 1s var(--ease-out); }
 .pdp-title { font-size: clamp(2.2rem, 4vw, 3.6rem); }
 .pdp-price { font-family: var(--font-mono); font-size: 1rem; }
 .pdp-desc { color: var(--mute); font-size: 14px; max-width: 46ch; }
+.pdp-ilustrativa { margin-top: .8rem; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--mute); max-width: 46ch; padding-left: .7rem; border-left: 2px solid var(--line, #d6d6d0); }
 .opt-group { display: flex; flex-direction: column; gap: .6rem; }
 .opt-group .opt-head { display: flex; justify-content: space-between; }
 .opts { display: flex; gap: .5rem; flex-wrap: wrap; }
