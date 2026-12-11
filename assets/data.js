@@ -394,6 +394,41 @@ LR.products = [
     }
   },
   {
+    "id": "pablo-raez-prata",
+    "stock": 1,
+    "escolha": "o prateado com efeito solar combina com tudo, do trabalho ao fim de semana.",
+    "code": "LR-17",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Prata",
+    "subtitle": "Prata · pulseira integrada",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 159.99,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "ilustrativa": true,
+    "images": [
+      "assets/img/relogios/integrado-01.jpg",
+      "assets/img/relogios/integrado-02.jpg"
+    ],
+    "colors": [
+      "Prata"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mostrador prateado com efeito solar, índices em bastão e dia da semana com data às 3 horas. Caixa de aço com pulseira integrada, no mesmo estilo do Esmeralda.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Mostrador": "Prateado, efeito solar",
+      "Caixa": "Aço, pulseira integrada",
+      "Funções": "Horas, minutos, segundos, dia da semana e data",
+      "Movimento": "Quartzo",
+      "Resistência à água": "Water resistant 50 m (indicado no mostrador)",
+      "Pulseira": "Aço, integrada à caixa"
+    }
+  },
+  {
     "id": "sunlifex-cronografo",
     "stock": 0,
     "escolha": "visual de cronógrafo, robusto, com data em janela própria.",
