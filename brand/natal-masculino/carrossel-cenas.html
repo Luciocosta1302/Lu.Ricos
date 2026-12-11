@@ -1,0 +1,67 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Martian+Mono:wght@400;500&display=block">
+<style>
+/* Carrossel de Natal "foto de cena" (escolha do dono, 11/12/2026: pins de anúncio de relógio com cenário real de Natal).
+   Foto em tela cheia, uma frase em serifa, quase nada de texto. As cenas são geradas por IA a partir da foto real
+   de cada relógio, e por isso levam "imagem ilustrativa"; o último slide mostra as fotos reais.
+   ?s=1..6 · &f=reels (1080 × 1920) · &anim=1 (o render avança o tempo com quadro(ms)) */
+html,body { margin:0; background:#000; }
+#s { position:relative; width:1080px; height:1350px; overflow:hidden; font-family:Archivo,sans-serif; color:#f4ede0; }
+.a { position:absolute; }
+.foto { position:absolute; inset:0; }
+.foto img { width:100%; height:100%; object-fit:cover; display:block; }
+.mono { font:400 20px "Martian Mono",monospace; letter-spacing:.16em; text-transform:uppercase; }
+.frase { font-family:"Bodoni Moda",serif; font-style:italic; font-weight:500; line-height:1.02; letter-spacing:-.005em; text-shadow:0 2px 30px rgba(0,0,0,.45); }
+.marca { font:800 26px Archivo; font-stretch:125%; letter-spacing:.04em; text-shadow:0 2px 16px rgba(0,0,0,.4); } .marca i { display:inline-block; width:8px; height:8px; background:#cc2744; margin:0 4px 3px; }
+.veu-top { position:absolute; left:0; right:0; top:0; height:46%; background:linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0)); }
+.veu-pe { position:absolute; left:0; right:0; bottom:0; height:24%; background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.6)); }
+/* animação */
+.anim .an { animation:var(--n) 1s var(--d,0ms) both cubic-bezier(.16,1,.3,1); }
+@keyframes sobe { from { opacity:0; translate:0 40px; filter:blur(6px); } to { opacity:1; translate:0 0; filter:blur(0); } }
+@keyframes aparece { from { opacity:0; } to { opacity:1; } }
+.anim .zoom img { animation:zoom 4.2s cubic-bezier(.33,0,.67,1) both; } @keyframes zoom { from { scale:1.12; } to { scale:1.0; } }
+.anim .zoomin img { animation:zoomin 4.2s cubic-bezier(.33,0,.67,1) both; } @keyframes zoomin { from { scale:1.0; } to { scale:1.1; } }
+/* slide de fotos reais */
+.grade { position:absolute; display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+.grade div { background:#fff; padding:10px; box-shadow:0 14px 30px rgba(0,0,0,.35); }
+.grade img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; }
+.grade span { display:block; font:400 14px "Martian Mono"; letter-spacing:.08em; text-transform:uppercase; color:#1b1416; padding:10px 2px 2px; }
+</style>
+<div id="s"></div>
+<script>
+const P = new URLSearchParams(location.search), S = +(P.get('s') || 1), REELS = P.get('f') === 'reels', H = REELS ? 1920 : 1350;
+const s = document.getElementById('s'); s.style.height = H + 'px';
+if (P.get('anim')) document.body.classList.add('anim');
+const an = (n, d) => `an" style="--n:${n};--d:${d}ms;`;
+const R = '../../assets/img/relogios/', CENA = 'cenas/';
+// topo: marca centralizada · frase · pé: nome + "imagem ilustrativa"
+const cena = ({ img, pos = '50% 50%', posFeed, frase, tam = 92, top, nome, z = 'zoom', i }) => {
+  const t = top ?? (REELS ? 300 : 150);
+  return `<div class="foto ${z}"><img src="${CENA}${img}" style="object-position:${REELS ? pos : (posFeed ?? pos)}"></div>
+  <div class="veu-top"></div><div class="veu-pe"></div>
+  <div class="a marca ${an('aparece', 0)}left:0;right:0;top:${REELS ? 230 : 64}px;text-align:center">LU<i></i>RICOS</div>
+  <div class="a frase ${an('sobe', 350)}left:60px;right:60px;top:${t}px;text-align:center;font-size:${tam}px">${frase}</div>
+  <div class="a mono ${an('aparece', 900)}left:0;right:0;bottom:${REELS ? 330 : 92}px;text-align:center;font-size:20px">${nome}</div>
+  <div class="a mono ${an('aparece', 1100)}left:0;right:0;bottom:${REELS ? 296 : 58}px;text-align:center;font-size:14px;opacity:.6">Imagem ilustrativa · foto real no último slide · ${i} / 6</div>`;
+};
+const T = {
+  1: () => cena({ img:'romano.jpg', frase:'Até o Papai Noel<br>tem bom gosto.', nome:'Pablo Raez Romano', i:1 }),
+  2: () => cena({ img:'retangular.jpg', posFeed:'50% 25%', frase:'Feito pra ser aberto<br>no dia 25.', nome:'Pablo Raez Retangular', i:2 }),
+  3: () => cena({ img:'esmeralda.jpg', posFeed:'50% 0%', frase:'O enfeite<br>que faltava.', nome:'Pablo Raez Esmeralda', i:3, z:'zoomin' }),
+  4: () => cena({ img:'serrilhado.jpg', posFeed:'50% 15%', frase:'Tempo de<br>presentear.', nome:'Pablo Raez Serrilhado', i:4 }),
+  5: () => cena({ img:'riviera.jpg', frase:'Azul, dourado<br>e embrulhado.', nome:'Technos Riviera', i:5, z:'zoomin' }),
+  // 6: as fotos reais e o pedido
+  6: () => { s.style.background = 'radial-gradient(ellipse at 50% 40%, #5a0c1b 0%, #2a060d 55%, #120306 100%)';
+    const top = REELS ? 430 : 70, fotos = [['romano-01.jpg','Romano'],['retangular-real-01.jpg','Retangular'],['verde-01.jpg','Esmeralda'],['serrilhado-real-01.jpg','Serrilhado'],['riviera-02.jpg','Riviera'],['prata-real-01.jpg','Prata']];
+    return `<div class="a marca ${an('aparece',0)}left:0;right:0;top:${top}px;text-align:center">LU<i></i>RICOS</div>
+    <div class="a frase ${an('sobe',200)}left:0;right:0;top:${top + 70}px;text-align:center;font-size:71px">Gostou de algum?</div>
+    <div class="grade ${an('sobe',450)}left:210px;right:210px;top:${top + 170}px">${fotos.map(([f,n],k)=>`<div style="rotate:${[-2,1.5,-1,1,-1.5,2][k]}deg"><img src="${R}${f}"><span>${n}</span></div>`).join('')}</div>
+    <div class="a mono ${an('aparece',700)}left:0;right:0;top:${top + 880}px;text-align:center;font-size:18px;opacity:.75">Fotos reais de cada peça</div>
+    <div class="a ${an('sobe',900)}left:0;right:0;top:${top + 940}px;text-align:center;font:500 34px Archivo">Comenta <b style="font-weight:900;color:#fff;background:#cc2744;padding:4px 16px">PRESENTE</b> que eu te mando no direct.</div>
+    <div class="a mono ${an('aparece',1200)}left:0;right:0;top:${top + 1020}px;text-align:center;font-size:18px">Entrega em Marabá em até 2 dias úteis · Pix ou cartão</div>`; },
+};
+s.innerHTML = T[S]();
+window.pronto = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))])
+  .then(() => { if (P.get('anim')) document.getAnimations().forEach(a => a.pause()); });
+window.quadro = ms => document.getAnimations().forEach(a => { a.currentTime = ms; });
+</script>

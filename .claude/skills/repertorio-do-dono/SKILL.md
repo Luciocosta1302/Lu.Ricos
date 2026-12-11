@@ -8,6 +8,12 @@ metadata:
 
 # Repertório visual do dono
 
+> **Atualização (11/12/2026, depois do carrossel v3):** o dono rejeitou as peças gráficas ("gostei de nada"). Os motivos foram cara de montagem, fotos fracas, ideia e textos. Para post de produto ele escolheu **foto de cena**: o relógio fotografado num cenário real (manga do Papai Noel, caixa vermelha, pinheiro, redoma, pulso de terno), com **uma frase só** em serifa e a marca pequena. Então:
+> - **Não fazer:** colagem de recortes, pôster gráfico ou um estilo diferente por slide, para anúncio de produto. Esse repertório gráfico serve de inspiração de clima, não de layout.
+> - **Como fazer as cenas:** IA de edição com a **foto real como referência** (Nano Banana 3 na ElevenLabs, 9:16, 2K, thinking high), com prompt que descreve o relógio e manda preservar o mostrador. Confira o mostrador lado a lado com a foto real.
+> - **Rótulo e prova:** marque "Imagem ilustrativa" e feche o carrossel com as fotos reais.
+> - **Modelo:** `brand/natal-masculino/carrossel-cenas.html`.
+
 O dono gosta de design **com narrativa e personalidade**. Um "clean" corporativo e vazio, com moldura branca e texto pequeno, fica aquém do gosto dele. Cada peça precisa de uma **ideia**: uma cena, uma referência, um objeto que conta história.
 
 ## O que tem nas pastas dele
