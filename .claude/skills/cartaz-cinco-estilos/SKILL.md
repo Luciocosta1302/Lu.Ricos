@@ -163,3 +163,16 @@ Modelo: `modelo-natal-cenas.html?w=riviera&f=feed` (ou `f=story`). Exemplos em `
 - Pôster de filme: o título é expressivo, o texto de apoio é limpo e sistemático, e o bloco de créditos fica pequeno e condensado na base ([PRINT](https://www.printmag.com/article/typography-movie-poster-design/), [StudioBinder](https://studiobinder.com/blog/movie-poster-credits-template)).
 - Texto atrás do assunto: "stolen letter" ou "efeito Sports Illustrated", em que o título fica entre o fundo e a pessoa ([CreativePro](https://creativepro.com/how-to-create-a-stolen-letter-effect-in-photoshop/), [CreativePro: sandwiching](https://creativepro.com/sandwiching-text-or-logos-inside-an-image/)).
 - Minimal e Estilo Suíço: grade, alinhamento à esquerda, sans-serif e espaço em branco como elemento ativo ([MasterClass](https://www.masterclass.com/articles/swiss-design), [Biblioteca Nacional Suíça](https://www.nb.admin.ch/snl/en/home/publications-research/dossiers/swiss-poster/international-style.html)).
+
+## Estilo extra: Stories clean (padrão das novidades)
+
+Aprovado pelo dono da loja em 11/12/2026 ("mais respirável, estiloso", "clean"). É o padrão para sequências de stories de produto (chegou, um relógio por story, enquete, chamada para o Reels). Regra: **muito espaço vazio, uma foto ou vídeo emoldurado e pouquíssimo texto.**
+
+- **Fundo:** aço `#e9eae6` com grão leve de papel (feTurbulence, opacidade ~0,09) e uma luz suave no meio. Nada de foto cobrindo a tela inteira nem faixas escuras.
+- **Topo (y ≈ 236):** `LU■RICOS` (Archivo 800 larga, 27 px, quadrado vermelho) à esquerda e a numeração `01 / 06` em mono à direita, com o número em vermelho. Uma linha fina cinza embaixo.
+- **Título:** rótulo pequeno em Martian Mono 27 px, cinza (`PABLO RAEZ`, `CHEGOU HOJE`, `ENQUETE`), e o nome em Bodoni Moda itálico 115 px terminando em ponto ("Retangular.", "Prata.").
+- **Mídia:** foto real 3:4 (630 × 840) ou vídeo 9:16 (560 × 996) numa moldura branca de 14 px com sombra suave, centralizada.
+- **Rodapé:** um traço vermelho curto e uma linha só em mono 24 px com no máximo 2 fatos reais ("Romanos · ponteiros azuis"). Se quebrar linha, corte texto.
+- **Margens:** nada nos 220 px de cima nem nos 300 px de baixo; o espaço abaixo da moldura fica livre para a figurinha de link ou de enquete.
+- **Sem preço e sem urgência.**
+- **Modelo:** `brand/stories-novos-pr/stories-minimal.html?s=1..6` (`&vazio=1` desenha só a moldura; o vídeo entra por cima no ffmpeg em `window.VIDEO`). Exemplo: a sequência dos Pablo Raez Retangular, Serrilhado e Prata.

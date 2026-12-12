@@ -678,6 +678,182 @@ LR.products = [
       "Movimento": "Quartzo",
       "Pulseira": "Metal prateado"
     }
+  },
+  {
+    "id": "pablo-raez-barril",
+    "stock": 1,
+    "escolha": "a caixa em formato de barril com algarismos romanos é diferente de tudo que ele já tem.",
+    "code": "LR-18",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Barril",
+    "subtitle": "Branco · algarismos romanos · pulseira de aço",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 159.99,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/barril-real-02.jpg",
+      "assets/img/relogios/barril-real-01.jpg",
+      "assets/img/relogios/barril-real-03.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Caixa polida em formato de barril (tonneau), mais larga no meio e curvada nas laterais, com mostrador branco e algarismos romanos pretos. Ponteiros prateados, ponteiro de segundos e data na posição das 6 horas. Pulseira de aço com elos.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Caixa": "Formato barril (tonneau), prateada",
+      "Mostrador": "Branco, algarismos romanos",
+      "Funções": "Horas, minutos, segundos e data às 6h",
+      "Movimento": "Quartzo, a bateria",
+      "Pulseira": "Aço, elos"
+    }
+  },
+  {
+    "id": "pablo-raez-raios",
+    "stock": 1,
+    "escolha": "o mostrador em raios reflete a luz de um jeito diferente a cada movimento do pulso.",
+    "code": "LR-19",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Presage",
+    "subtitle": "Prata · mostrador em raios · pulseira de aço",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 159.99,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/raios-real-02.jpg",
+      "assets/img/relogios/raios-real-01.jpg",
+      "assets/img/relogios/raios-real-03.jpg"
+    ],
+    "colors": [
+      "Prata"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Mostrador prateado com textura em raios que saem do centro e refletem a luz, índices aplicados em bastão e data às 3 horas. Caixa redonda polida, ponteiros finos e pulseira de aço com elos.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Mostrador": "Prateado, textura em raios",
+      "Índices": "Aplicados, em bastão",
+      "Funções": "Horas, minutos, segundos e data às 3h",
+      "Modelo": "Presage (escrito no mostrador)",
+      "Movimento": "Quartzo, a bateria",
+      "Pulseira": "Aço, elos"
+    }
+  },
+  {
+    "id": "pablo-raez-cronografo",
+    "stock": 1,
+    "escolha": "o visual esportivo com três submostradores chama atenção sem exagero.",
+    "code": "LR-20",
+    "brand": "Pablo Raez",
+    "name": "Pablo Raez Cronógrafo",
+    "subtitle": "Branco e preto · três submostradores · aço",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 199.99,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/cronografo-real-03.jpg",
+      "assets/img/relogios/cronografo-real-02.jpg",
+      "assets/img/relogios/cronografo-real-01.jpg"
+    ],
+    "colors": [
+      "Branco"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Cronógrafo funcional: os dois botões ao lado da coroa ligam, param e zeram o cronômetro, marcado nos três submostradores pretos. Mostrador branco, escala taquimétrica na borda e data entre as 4 e as 5 horas. Luneta de aço com números gravados e pulseira de aço com elos.",
+    "specs": {
+      "Marca": "Pablo Raez",
+      "Mostrador": "Branco, três submostradores pretos",
+      "Escala": "Taquímetro na borda do mostrador",
+      "Luneta": "Aço, números gravados",
+      "Funções": "Horas, minutos, segundos, cronômetro e data",
+      "Data": "Entre as 4 e as 5 horas",
+      "Movimento": "Quartzo, a bateria",
+      "Pulseira": "Aço, elos"
+    }
+  },
+  {
+    "id": "ciloa-vintage",
+    "stock": 1,
+    "escolha": "o quadradinho rosé com couro caramelo tem o charme dos relógios antigos.",
+    "code": "LR-21",
+    "brand": "Ciloa",
+    "name": "Ciloa Deenkeen Rosé",
+    "subtitle": "Rosé · numerais árabes · couro caramelo",
+    "collection": "couro",
+    "category": "Couro",
+    "price": 139.9,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/rose-real-03.jpg",
+      "assets/img/relogios/rose-real-01.jpg",
+      "assets/img/relogios/rose-real-02.jpg"
+    ],
+    "colors": [
+      "Rosé"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Caixa quadrada pequena em tom rosé, mostrador branco com numerais árabes orientais (os números usados no Oriente Médio) e ponteiros rosé. Pulseira de couro marrom caramelo com costura aparente.",
+    "para": "ela",
+    "specs": {
+      "Marca": "Ciloa",
+      "Modelo": "Deenkeen (escrito no mostrador)",
+      "Caixa": "Quadrada, pequena, rosé",
+      "Mostrador": "Branco, numerais árabes orientais",
+      "Funções": "Horas e minutos",
+      "Movimento": "Quartzo, a bateria",
+      "Pulseira": "Couro marrom caramelo, costura aparente"
+    }
+  },
+  {
+    "id": "21design-retangular",
+    "stock": 1,
+    "escolha": "o retangular prateado é delicado e combina com qualquer roupa.",
+    "code": "LR-22",
+    "brand": "21 Design",
+    "name": "21 Design Retangular",
+    "subtitle": "Prata · cantos chanfrados · pulseira de aço",
+    "collection": "aco",
+    "category": "Aço",
+    "price": 119.9,
+    "status": "disponivel",
+    "badge": "Novidade",
+    "images": [
+      "assets/img/relogios/design21-real-02.jpg",
+      "assets/img/relogios/design21-real-01.jpg",
+      "assets/img/relogios/design21-real-03.jpg"
+    ],
+    "colors": [
+      "Prata"
+    ],
+    "sizes": [
+      "Único"
+    ],
+    "desc": "Caixa retangular pequena com cantos chanfrados, mostrador prateado com acabamento solar e índices em bastão. Ponteiros prateados, ponteiro de segundos e pulseira de aço com elos.",
+    "para": "ela",
+    "specs": {
+      "Marca": "21 Design",
+      "Caixa": "Retangular, cantos chanfrados, prateada",
+      "Mostrador": "Prateado, efeito solar, índices em bastão",
+      "Funções": "Horas, minutos e segundos",
+      "Movimento": "Quartzo, a bateria",
+      "Pulseira": "Aço, elos"
+    }
   }
 ];
 // @catalogo:fim
@@ -722,11 +898,7 @@ LR.natal = {
     { id: 'sunlifex-cronografo', recorte: 'assets/img/natal/vitrine/sunlifex.webp' },
     { id: 'pablo-raez-esmeralda', recorte: 'assets/img/natal/vitrine/esmeralda.webp' },
   ],
-  chegando: [
-    { id: 'pablo-raez-retangular', name: 'Pablo Raez Retangular', subtitle: 'Branco · couro preto · algarismos romanos', para: 'ele', img: IMG + 'natal/retangular.jpg' },
-    { id: 'pablo-raez-integrado', name: 'Pablo Raez Integrado', subtitle: 'Branco · pulseira integrada · dia e data', para: 'ele', img: IMG + 'natal/integrado-branco.jpg' },
-    { id: 'pablo-raez-canelado', name: 'Pablo Raez Canelado', subtitle: 'Branco · luneta canelada · pulseira de aço', para: 'ele', img: IMG + 'natal/canelado.jpg' },
-  ],
+  chegando: [],
 };
 
 // Fotos que passam no topo da home, de ponta a ponta. Cada uma leva ao produto indicado.
