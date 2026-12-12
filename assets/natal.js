@@ -415,8 +415,12 @@
       const sec = $('[data-natal]'); if (!sec || !N.chegando) return;
       sec.hidden = false;
       const ano = $('[data-natal-ano]', sec); if (ano) ano.textContent = N.ano || '';
+      const vem = N.chegando.length > 0;
       const cnt = $('[data-natal-count]', sec); if (cnt) cnt.textContent = pad(N.chegando.length);
+      // sem peças a caminho, o rótulo conta os presentes à venda
+      if (!vem && cnt && cnt.parentElement) cnt.parentElement.innerHTML = `Natal ${N.ano || ''} · <span class="num">${pad(LR.products.filter(p => p.status !== 'esgotado').length)}</span> presentes à venda`;
       const pz = $('[data-natal-prazo]', sec); if (pz && prazo) pz.innerHTML = `<b>Em Marabá, peça até ${prazo} para receber antes do Natal</b> · `;
+      if (!vem) { const nt = $('.natal-note', sec); if (nt) nt.innerHTML = (pz ? pz.outerHTML : '') + 'Fotos reais de cada peça · entrega em Marabá em até 2 dias úteis'; }
       if (!$('.k-bolas', sec)) sec.insertAdjacentHTML('afterbegin', `<div class="k-bolas" aria-hidden="true">${elImg('bolas', 'k-bolas-img', 240, 587)}</div>`);
       const venda = LR.products.filter(p => p.status !== 'esgotado');
       const paraEla = p => p.para === 'ela'; // campo "para" do produto (painel: Público)
@@ -426,13 +430,13 @@
           <div class="pcard-quick"><a class="btn" href="${wa(`Olá! Quero reservar o ${c.name} (${c.subtitle}) para o Natal.`)}" target="_blank" rel="noopener">Reservar <span class="arrow">→</span></a></div></div>
         <div class="pcard-info"><div><h3 class="pcard-name">${esc(c.name)}</h3><p class="pcard-sub">${esc(c.subtitle)}</p></div><div class="pcard-price">Preço em breve</div></div></article>`;
       const F = [
-        { k: 'chegando', t: 'Chegando', list: () => N.chegando.map(c => ({ c })) },
+        ...(vem ? [{ k: 'chegando', t: 'Chegando', list: () => N.chegando.map(c => ({ c })) }] : []),
         { k: 'ele', t: 'Para ele', list: () => [...N.chegando.filter(c => c.para === 'ele').map(c => ({ c })), ...venda.filter(p => !paraEla(p)).map(p => ({ p }))] },
         { k: 'ela', t: 'Para ela', list: () => [...N.chegando.filter(c => c.para === 'ela').map(c => ({ c })), ...venda.filter(paraEla).map(p => ({ p }))] },
         { k: 'ate160', t: 'Até R$ 160', list: () => venda.filter(p => p.price <= 160).map(p => ({ p })) },
       ];
       const chips = $('[data-natal-chips]', sec), grid = $('[data-natal-grid]', sec);
-      let cur = 'chegando';
+      let cur = vem ? 'chegando' : 'ele';
       chips.innerHTML = F.map(f => `<button class="chip ${f.k === cur ? 'is-active' : ''}" type="button" aria-pressed="${f.k === cur}" data-natal-f="${f.k}">${f.t} <span class="num">${pad(f.list().length)}</span></button>`).join('');
       const show = () => {
         const items = F.find(f => f.k === cur).list();
