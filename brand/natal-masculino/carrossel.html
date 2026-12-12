@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&family=Martian+Mono:wght@400;500&display=block">
+<style>
+/* Carrossel de Natal "Presente pra ele em Marabá" (feed 1080 × 1350), no padrão clean da loja.
+   Objetivo: virar cliente — cada slide resolve "qual dar pra quem", o último leva ao direct (palavra PRESENTE).
+   Só fatos reais do site; sem preço e sem urgência falsa. ?s=1..7 */
+:root { --ink:#111214; --aco:#e9eae6; --red:#cc2744; --mute:#77776f; }
+html,body { margin:0; width:1080px; height:1350px; overflow:hidden; }
+#s { position:relative; width:1080px; height:1350px; color:var(--ink); font-family:Archivo,sans-serif; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 50% 42%, #f3f3f0 0%, var(--aco) 62%, #dddeda 100%); }
+.a { position:absolute; }
+.mono { font:400 24px "Martian Mono",monospace; letter-spacing:.16em; text-transform:uppercase; }
+.serif { font-family:"Bodoni Moda",serif; font-style:italic; font-weight:500; letter-spacing:-.01em; line-height:1.02; }
+.marca { font:800 27px Archivo; font-stretch:125%; letter-spacing:.02em; } .marca i { display:inline-block; width:8px; height:8px; background:var(--red); margin:0 4px 3px; }
+.moldura { position:absolute; background:#fff; padding:14px; box-shadow:0 30px 60px rgba(17,18,20,.16), 0 4px 10px rgba(17,18,20,.08); }
+.moldura img { display:block; width:100%; height:100%; object-fit:cover; }
+.linha { position:absolute; height:1px; background:#b9b9b3; }
+.n { color:var(--red); }
+.fato { display:flex; gap:22px; align-items:baseline; padding:26px 0; border-bottom:1px solid #c9c9c3; }
+.fato b { font:400 24px "Martian Mono",monospace; color:var(--red); min-width:56px; }
+.fato span { font:500 36px Archivo; }
+</style>
+<div id="s"></div>
+<script>
+const S = +(new URLSearchParams(location.search).get('s') || 1), R = '../../assets/img/relogios/';
+const topo = i => `<div class="a marca" style="left:96px;top:84px">LU<i></i>RICOS</div><div class="a mono" style="right:96px;top:86px;font-size:22px"><span class="n">0${i}</span> / 07</div><div class="linha" style="left:96px;right:96px;top:138px"></div>`;
+const moldura = (src, x, y, w, h, r = 0) => `<div class="moldura" style="left:${x - 14}px;top:${y - 14}px;width:${w}px;height:${h}px;transform:rotate(${r}deg)"><img src="${src}"></div>`;
+// slide de "pra quem": rótulo + frase em serifa à esquerda, foto à direita, nome do relógio e 2 fatos embaixo
+const pra = (i, quem, frase, foto, nome, fatos) => topo(i) +
+  `<div class="a mono" style="left:96px;top:196px;color:var(--mute)">Pro ${quem.replace(/^o /, '')}</div>
+   <div class="a serif" style="left:92px;top:244px;font-size:71px;width:420px">${frase}</div>` +
+  moldura(R + foto, 540, 196, 444, 592, 1.2) +
+  `<div class="linha" style="left:96px;right:96px;top:880px"></div>
+   <div class="a mono" style="left:96px;top:916px;color:var(--mute)">O relógio</div>
+   <div class="a" style="left:96px;top:960px;font:800 58px Archivo;font-stretch:112%;letter-spacing:-.01em">${nome}</div>
+   <div class="a mono" style="left:96px;top:1052px;font-size:22px;color:#3b3b38">${fatos}</div>
+   <div class="a mono" style="left:96px;bottom:84px;font-size:20px;color:var(--mute)">Foto real · Marabá — PA</div>
+   <div class="a mono" style="right:96px;bottom:84px;font-size:20px"><span class="n">→</span></div>`;
+const T = {
+  1: topo(1) + `<div class="a mono" style="left:96px;top:196px;color:var(--mute)">Presente de Natal · Marabá</div>
+     <div class="a serif" style="left:90px;top:246px;font-size:115px">Não sabe o que<br>dar pra ele?</div>` +
+     moldura(R + 'riviera-02.jpg', 330, 560, 420, 560, -1.5) +
+     `<div class="a mono" style="left:96px;bottom:84px;font-size:22px">Arrasta: um relógio pra cada tipo <span class="n">→</span></div>`,
+  2: pra(2, 'o pai', 'Ele não gosta de moda. Gosta do que dura.', 'romano-01.jpg', 'Pablo Raez Romano', 'Algarismos romanos · couro preto'),
+  3: pra(3, 'o namorado', 'O formato de relógio mais elegante que existe.', 'retangular-real-01.jpg', 'Pablo Raez Retangular', 'Ponteiros azuis · coroa com pedra azul'),
+  4: pra(4, 'o irmão', 'Verde, que muda de tom com a luz.', 'verde-01.jpg', 'Pablo Raez Esmeralda', 'Pulseira integrada · dia e data'),
+  5: pra(5, 'o executivo', 'Combina com camisa, terno e reunião.', 'serrilhado-real-01.jpg', 'Pablo Raez Serrilhado', 'Luneta serrilhada · data às 3h'),
+  6: pra(6, 'o vaidoso', 'Azul e dourado. Não passa despercebido.', 'riviera-02.jpg', 'Technos Riviera', 'Azul solar · dia e data · 50 m'),
+  7: topo(7) + `<div class="a mono" style="left:96px;top:196px;color:var(--mute)">Gostou de algum?</div>
+     <div class="a serif" style="left:90px;top:246px;font-size:115px">Comenta<br><span style="font-style:normal;font-family:Archivo;font-weight:900;font-stretch:112%;color:#fff;background:var(--red);padding:0 22px">PRESENTE</span></div>
+     <div class="a" style="left:96px;top:540px;font:500 40px/1.3 Archivo;width:880px">que eu te mando as fotos e os detalhes de cada um no direct.</div>
+     <div class="a" style="left:96px;right:96px;top:740px">
+       <div class="fato"><b>01</b><span>Entrega em Marabá em até 2 dias úteis</span></div>
+       <div class="fato"><b>02</b><span>Pix ou cartão, com opção de parcelar</span></div>
+       <div class="fato"><b>03</b><span>Fotos reais de cada peça no site</span></div>
+     </div>
+     <div class="a mono" style="left:96px;bottom:84px;font-size:22px">@lu.ricos · link na bio</div>`,
+};
+document.getElementById('s').innerHTML = T[S];
+</script>

@@ -1,0 +1,48 @@
+# LU.RICOS
+
+> Loja de relógios em Marabá-PA. Vende Technos, Pablo Raez, Sunlifex, Saint Germain, Casio, Ciloa e 21 Design, com fotos reais de cada peça e preço na vitrine (R$ 119,90 a R$ 799,99). A compra é fechada pelo WhatsApp.
+
+- Atendimento: atendimento online, Seg–Sáb, 10h–19h
+- WhatsApp: +55 94 98137-1647 (https://wa.me/5594981371647)
+- Instagram: https://instagram.com/lu.ricos
+- Como comprar: escolha o relógio no site, adicione ao carrinho e finalize pelo WhatsApp. Entrega em Marabá em até 2 dias úteis; para outras cidades, frete e prazo pelo WhatsApp. Pagamento no Pix ou no cartão de crédito, com opção de parcelar. 7 dias para desistir da compra.
+
+## Relógios
+
+- [Technos Riviera](https://storeluricos.netlify.app/relogio-technos-riviera.html): Azul e dourado · pulseira bicolor. R$ 799,99. Disponível.
+- [Pablo Raez Colmeia](https://storeluricos.netlify.app/relogio-pablo-raez-colmeia.html): Azul gelo · pulseira de aço. R$ 159,99. Disponível.
+- [Pablo Raez Colmeia](https://storeluricos.netlify.app/relogio-pablo-raez-colmeia-branco.html): Branco · pulseira de aço. R$ 159,99. Esgotado.
+- [Pablo Raez Clássico](https://storeluricos.netlify.app/relogio-pablo-raez-classico.html): Branco · pulseira de aço. R$ 159,99. Esgotado.
+- [Pablo Raez Rosa dos Ventos](https://storeluricos.netlify.app/relogio-pablo-raez-rosa-dos-ventos.html): Branco · couro marrom. R$ 129,99. Disponível.
+- [Pablo Raez Romano](https://storeluricos.netlify.app/relogio-pablo-raez-romano.html): Preto · couro preto. R$ 129,99. Disponível.
+- [Pablo Raez Esmeralda](https://storeluricos.netlify.app/relogio-pablo-raez-esmeralda.html): Verde · pulseira integrada. R$ 159,99. Disponível.
+- [Pablo Raez Retangular](https://storeluricos.netlify.app/relogio-pablo-raez-retangular.html): Branco · couro preto. R$ 149,99. Disponível.
+- [Pablo Raez Serrilhado](https://storeluricos.netlify.app/relogio-pablo-raez-serrilhado.html): Branco · pulseira de elos. R$ 159,99. Disponível.
+- [Pablo Raez Prata](https://storeluricos.netlify.app/relogio-pablo-raez-prata.html): Prata · pulseira integrada. R$ 159,99. Disponível.
+- [Sunlifex Cronógrafo](https://storeluricos.netlify.app/relogio-sunlifex-cronografo.html): Prata · visual cronógrafo. R$ 199,99. Esgotado.
+- [Saint Germain Boxy Bicolor](https://storeluricos.netlify.app/relogio-saint-germain-boxy-bicolor.html): Quadrado · bicolor · ponteiros azuis. R$ 299,90. Disponível.
+- [Saint Germain Mini Belle Gold](https://storeluricos.netlify.app/relogio-saint-germain-mini-belle-gold.html): Dourado · 24 mm · pulseira de elos. R$ 299,90. Disponível.
+- [Saint Germain Mini Belle Silver](https://storeluricos.netlify.app/relogio-saint-germain-mini-belle-silver.html): Prateado · 24 mm · pulseira de elos. R$ 279,90. Disponível.
+- [Saint Germain Vintage Amber](https://storeluricos.netlify.app/relogio-saint-germain-vintage-amber.html): Creme · dourado · pulseira croco marrom. R$ 269,90. Disponível.
+- [Saint Germain Houston](https://storeluricos.netlify.app/relogio-saint-germain-houston.html): Preto · 40 mm · pulseira de malha. R$ 239,90. Disponível.
+- [Casio Digital Prateado](https://storeluricos.netlify.app/relogio-casio-digital-prateado.html): Digital · novo, nunca usado · pulseira prateada. R$ 149,90. Disponível.
+- [Pablo Raez Barril](https://storeluricos.netlify.app/relogio-pablo-raez-barril.html): Branco · algarismos romanos · pulseira de aço. R$ 159,99. Disponível.
+- [Pablo Raez Presage](https://storeluricos.netlify.app/relogio-pablo-raez-raios.html): Prata · mostrador em raios · pulseira de aço. R$ 159,99. Disponível.
+- [Pablo Raez Cronógrafo](https://storeluricos.netlify.app/relogio-pablo-raez-cronografo.html): Branco e preto · três submostradores · aço. R$ 199,99. Disponível.
+- [Ciloa Deenkeen Rosé](https://storeluricos.netlify.app/relogio-ciloa-vintage.html): Rosé · numerais árabes · couro caramelo. R$ 139,90. Disponível.
+- [21 Design Retangular](https://storeluricos.netlify.app/relogio-21design-retangular.html): Prata · cantos chanfrados · pulseira de aço. R$ 119,90. Disponível.
+
+## Páginas
+
+- [Vitrine](https://storeluricos.netlify.app/loja.html): todos os relógios com foto, preço e filtros por pulseira.
+- [Coleções](https://storeluricos.netlify.app/colecoes.html): Technos Riviera, Pulseira de aço, Pulseira de couro, Saint Germain, Digitais.
+- [Sobre](https://storeluricos.netlify.app/sobre.html): quem é a loja e como funciona a compra.
+- [Contato e perguntas frequentes](https://storeluricos.netlify.app/contato.html): atendimento, compra, cuidados e uso na água.
+
+## Optional
+
+- [Relógio feminino: tamanho, formato e como combinar](https://storeluricos.netlify.app/artigo-relogio-feminino.html): O que olhar na hora de escolher e o que está em alta: caixa pequena, formato quadrado e bicolor.
+- [Aço ou couro?](https://storeluricos.netlify.app/artigo-aco-ou-couro.html): As duas pulseiras têm vantagens. O que muda é o seu dia a dia.
+- [Como cuidar do seu relógio](https://storeluricos.netlify.app/artigo-como-cuidar.html): Alguns hábitos simples fazem o relógio durar muitos anos com cara de novo.
+- [Por que quartzo](https://storeluricos.netlify.app/artigo-por-que-quartzo.html): Preciso, prático e quase sem manutenção. Entenda o mecanismo dos relógios da vitrine.
+- [Como escolher um relógio para presentear no Natal](https://storeluricos.netlify.app/artigo-presente-de-natal.html): Cinco perguntas que ajudam a acertar o relógio de quem você ama.
