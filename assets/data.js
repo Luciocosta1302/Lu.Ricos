@@ -709,6 +709,7 @@ LR.products = [
       "Caixa": "Formato barril (tonneau), prateada",
       "Mostrador": "Branco, algarismos romanos",
       "Funções": "Horas, minutos, segundos e data às 6h",
+      "Movimento": "Quartzo, a bateria",
       "Pulseira": "Aço, elos"
     }
   },
@@ -718,7 +719,7 @@ LR.products = [
     "escolha": "o mostrador em raios reflete a luz de um jeito diferente a cada movimento do pulso.",
     "code": "LR-19",
     "brand": "Pablo Raez",
-    "name": "Pablo Raez Raios",
+    "name": "Pablo Raez Presage",
     "subtitle": "Prata · mostrador em raios · pulseira de aço",
     "collection": "aco",
     "category": "Aço",
@@ -742,7 +743,8 @@ LR.products = [
       "Mostrador": "Prateado, textura em raios",
       "Índices": "Aplicados, em bastão",
       "Funções": "Horas, minutos, segundos e data às 3h",
-      "Movimento": "Quartzo (indicado no mostrador)",
+      "Modelo": "Presage (escrito no mostrador)",
+      "Movimento": "Quartzo, a bateria",
       "Pulseira": "Aço, elos"
     }
   },
@@ -770,13 +772,15 @@ LR.products = [
     "sizes": [
       "Único"
     ],
-    "desc": "Mostrador branco com três submostradores pretos, escala taquimétrica na borda e data entre as 4 e as 5 horas. Luneta de aço com números gravados, dois botões ao lado da coroa e pulseira de aço com elos.",
+    "desc": "Cronógrafo funcional: os dois botões ao lado da coroa ligam, param e zeram o cronômetro, marcado nos três submostradores pretos. Mostrador branco, escala taquimétrica na borda e data entre as 4 e as 5 horas. Luneta de aço com números gravados e pulseira de aço com elos.",
     "specs": {
       "Marca": "Pablo Raez",
       "Mostrador": "Branco, três submostradores pretos",
       "Escala": "Taquímetro na borda do mostrador",
       "Luneta": "Aço, números gravados",
+      "Funções": "Horas, minutos, segundos, cronômetro e data",
       "Data": "Entre as 4 e as 5 horas",
+      "Movimento": "Quartzo, a bateria",
       "Pulseira": "Aço, elos"
     }
   },
@@ -785,8 +789,8 @@ LR.products = [
     "stock": 1,
     "escolha": "o quadradinho rosé com couro caramelo tem o charme dos relógios antigos.",
     "code": "LR-21",
-    "brand": "Deenkeen",
-    "name": "Deenkeen Quadrado Rosé",
+    "brand": "Ciloa",
+    "name": "Ciloa Deenkeen Rosé",
     "subtitle": "Rosé · numerais árabes · couro caramelo",
     "collection": "couro",
     "category": "Couro",
@@ -807,10 +811,12 @@ LR.products = [
     "desc": "Caixa quadrada pequena em tom rosé, mostrador branco com numerais árabes orientais (os números usados no Oriente Médio) e ponteiros rosé. Pulseira de couro marrom caramelo com costura aparente.",
     "para": "ela",
     "specs": {
-      "Marca": "Deenkeen",
+      "Marca": "Ciloa",
+      "Modelo": "Deenkeen (escrito no mostrador)",
       "Caixa": "Quadrada, pequena, rosé",
       "Mostrador": "Branco, numerais árabes orientais",
       "Funções": "Horas e minutos",
+      "Movimento": "Quartzo, a bateria",
       "Pulseira": "Couro marrom caramelo, costura aparente"
     }
   },
@@ -845,6 +851,7 @@ LR.products = [
       "Caixa": "Retangular, cantos chanfrados, prateada",
       "Mostrador": "Prateado, efeito solar, índices em bastão",
       "Funções": "Horas, minutos e segundos",
+      "Movimento": "Quartzo, a bateria",
       "Pulseira": "Aço, elos"
     }
   }
