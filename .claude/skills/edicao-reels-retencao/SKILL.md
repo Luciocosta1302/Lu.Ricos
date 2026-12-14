@@ -31,6 +31,29 @@ Padrões comuns:
 - **Prenda nos 3 primeiros segundos:** vá direto ao ponto. "Você tá fazendo isso errado e é por isso que seus vídeos flopam" funciona. "E aí galera, tudo bem? Hoje eu vim trazer…" não funciona.
 - **Ritmo visual:** o vídeo se recusa a ficar parado. A linha do tempo boa tem várias camadas curtas: imagem, zoom, texto, efeito sonoro. A ruim tem um plano só, longo.
 
+## Começo chato × começo que prende em 3 segundos
+
+Tabela enviada pelo dono em 14/12/2026 (Reels de @medsadigital), com o pedido "aprenda". Vale para todo vídeo da loja:
+
+| Chato (a pessoa passa direto) | Prende (a pessoa assiste até o fim) |
+| --- | --- |
+| "Oi, tudo bem?" | Começa na dor, na dúvida ou na curiosidade de quem assiste |
+| Logo animada | Frase na tela desde o 1º quadro |
+| Apresentação ("eu sou…", "hoje vou falar…") | Promessa clara do que a pessoa vai descobrir |
+| Plano parado | Movimento (zoom, corte, objeto entrando) |
+| Fala devagar | Ritmo rápido |
+| Explica o contexto antes | Vai direto ao ponto |
+| Sem curiosidade | Pergunta forte ("Esse relógio nasceu de um tanque?") |
+| Imagem comum | Imagem que chama (algo inesperado na tela) |
+| Sem texto | Título na tela (muita gente vê sem som) |
+
+Na prática, nos vídeos da LU.RICOS:
+- **A voz começa em até 0,3 s.** Nada de abertura silenciosa, desenho se formando devagar ou logo antes da primeira frase.
+- **O título do gancho já está na tela no 1º quadro**, junto com a imagem mais forte do vídeo (o relógio real ou o objeto da curiosidade).
+- **Algo se mexe no 1º segundo**: zoom de entrada, corte ou elemento entrando.
+- **Marca e loja só no fim.** Nome da loja, "Lu Ricos" e Marabá entram depois que a curiosidade foi paga.
+- **Formato calmo** (como o "Por dentro do formato", em desenho técnico): mesmo nele, os 3 primeiros segundos seguem a tabela; a calma vem depois.
+
 ## Como aplicar (checklist de edição)
 
 1. **Gancho (0–1,5 s):** a primeira frase é a promessa ou o choque. A primeira imagem é uma metáfora ou o clímax ("BUM!"). Nunca comece por logo ou apresentação.
