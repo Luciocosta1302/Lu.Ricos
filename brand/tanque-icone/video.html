@@ -1,0 +1,223 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Archivo:wdth,wght@62..125,300..800&family=Martian+Mono:wght@400&display=block">
+<style>
+/* "Por dentro do formato · Nº 01 — o relógio que nasceu de um tanque" (LU.RICOS, voz do dono).
+   Linguagem inspirada num vídeo de referência enviado pelo dono (série "por dentro do ícone"): fundo escuro, desenho técnico
+   em traço fino que se desenha sozinho, títulos em serifa com uma palavra em itálico dourado, contador de ano, cartões numerados,
+   legenda pequena embaixo e o produto real no fim. Desenhos e texto próprios.
+   1080 × 1920, 30 fps. window.render(t) desenha o quadro; os tempos de cada palavra vêm da narração (../tanque-retangular/vozes/lucio.json). */
+:root { --bg:#0d0c0b; --ln:rgba(236,228,212,.82); --fraco:rgba(236,228,212,.28); --ouro:#cfae73; --creme:#ece4d4; --azul:#5b7fd6; }
+html,body { margin:0; background:#000; }
+#v { position:relative; width:1080px; height:1920px; overflow:hidden; background:radial-gradient(ellipse at 50% 42%, #1a1815 0%, var(--bg) 60%, #070706 100%); font-family:Archivo,sans-serif; color:var(--creme); }
+.a { position:absolute; }
+.cena { position:absolute; inset:0; opacity:0; }
+.kick { font:400 22px "Martian Mono",monospace; letter-spacing:.38em; text-transform:uppercase; color:var(--ouro); text-align:center; }
+.tit { font-family:"Bodoni Moda",serif; font-weight:400; font-size:84px; line-height:1.04; letter-spacing:-.01em; text-align:center; color:var(--creme); }
+.tit em { color:var(--ouro); font-style:italic; }
+.rot { font:400 19px "Martian Mono",monospace; letter-spacing:.28em; text-transform:uppercase; color:rgba(236,228,212,.6); }
+.leg { left:90px; right:90px; top:1555px; text-align:center; font:400 36px/1.3 Archivo,sans-serif; color:rgba(236,228,212,.92); z-index:20; }
+svg .l { fill:none; stroke:var(--ln); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+svg .o { fill:none; stroke:var(--ouro); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+svg .f { fill:none; stroke:var(--fraco); stroke-width:1.4; }
+.grao { position:absolute; inset:0; z-index:30; pointer-events:none; opacity:.07; mix-blend-mode:screen; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.odo { display:flex; justify-content:center; gap:4px; font-family:"Bodoni Moda",serif; font-weight:400; color:var(--creme); }
+.dg { overflow:hidden; position:relative; }
+.dg > div { position:absolute; left:0; right:0; text-align:center; }
+.card { position:absolute; border:1.5px solid rgba(236,228,212,.25); border-radius:10px; background:rgba(255,255,255,.02); }
+.foto { position:absolute; border:1.5px solid rgba(207,174,115,.6); padding:10px; background:#111; }
+.foto img { display:block; width:100%; height:100%; object-fit:cover; }
+.marca { font:800 40px Archivo; font-stretch:125%; letter-spacing:.04em; color:var(--creme); text-align:center; }
+.marca i { display:inline-block; width:10px; height:10px; background:#cc2744; margin:0 6px 5px; }
+</style>
+<div id="v"></div>
+<script src="dados.js"></script>
+<script>
+/* ---------- tempo ---------- */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3), eIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+const DUR = window.DUR || [2.054, 5.056, 3.205, 3.975, 3.203, 3.34, 5.633, 3.588];   // falas a 1,25x (voz/lNN.wav)
+const LEAD = .15, GAP = .55, OPEN = 1.6, FIM = 2.6, SPEED = 1.25;
+const INI = []; { let t = OPEN; const GAPX = { 4: 1.4 };   // respiro extra depois da fala 5 (cartões)
+DUR.forEach((d, i) => { INI.push(t); t += LEAD + d + (i === DUR.length - 1 ? FIM : (GAPX[i] ?? GAP)); }); window.TOTAL = t; }
+const WT = window.WT_ALL;
+const W = (k, i) => INI[k] + LEAD + WT[k][i] / SPEED;        // segundo absoluto da palavra i da fala k
+const FIMF = k => INI[k] + LEAD + DUR[k];
+
+/* ---------- desenhos em traço (viewBox do relógio e do tanque visto de cima: 400 × 760, alinhados) ---------- */
+const P = (d, c = 'l') => `<path class="${c} dw" pathLength="1" d="${d}"/>`;
+const R = (x, y, w, h, r = 0, c = 'l') => `<rect class="${c} dw" pathLength="1" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const C = (x, y, r, c = 'l') => `<circle class="${c} dw" pathLength="1" cx="${x}" cy="${y}" r="${r}"/>`;
+const NUMS = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+function relogio(det = true) {
+  let s = '';
+  // pulseira de couro (cima e baixo) com escamas
+  s += P('M140 0 L140 168 M260 0 L260 168') + P('M140 600 L140 760 M260 600 L260 760');
+  for (let i = 0; i < 6; i++) s += P(`M140 ${16 + i * 26} Q200 ${8 + i * 26} 260 ${16 + i * 26}`, 'f') + P(`M140 ${620 + i * 24} Q200 ${612 + i * 24} 260 ${620 + i * 24}`, 'f');
+  // caixa: duas laterais (as "esteiras") + barras de cima e de baixo
+  s += R(88, 160, 40, 440, 16) + R(272, 160, 40, 440, 16) + P('M128 168 L272 168 M128 592 L272 592');
+  // mostrador e moldura interna
+  s += R(128, 200, 144, 360, 3) + R(150, 230, 100, 300, 2, 'f');
+  if (det) {
+    s += `<g class="nums" opacity="0">` + NUMS.map((n, i) => { const a = i / 12 * 2 * Math.PI, dx = Math.sin(a), dy = -Math.cos(a), k = Math.min(54 / Math.abs(dx || 1e-6), 162 / Math.abs(dy || 1e-6)); return `<text x="${200 + dx * k}" y="${380 + dy * k}" text-anchor="middle" dominant-baseline="central" font-family="Bodoni Moda, serif" font-size="${n.length > 3 ? 15 : 19}" fill="rgba(236,228,212,.85)">${n}</text>`; }).join('') + `</g>`;
+    s += `<g class="ponteiros" opacity="0"><line x1="200" y1="380" x2="170" y2="420" stroke="#5b7fd6" stroke-width="5" stroke-linecap="round"/><line x1="200" y1="380" x2="236" y2="428" stroke="#5b7fd6" stroke-width="3.5" stroke-linecap="round"/><circle cx="200" cy="380" r="5" fill="#5b7fd6"/></g>`;
+  }
+  // coroa com a pedra azul
+  s += R(312, 366, 22, 28, 5) + `<circle class="pedra" cx="340" cy="380" r="8" fill="#5b7fd6" opacity="0"/>`;
+  return `<svg viewBox="0 0 400 760" width="100%" height="100%">${s}</svg>`;
+}
+function tanqueCima() {
+  let s = '';
+  // esteiras nas mesmas posições das laterais do relógio, mais compridas
+  for (const x of [88, 272]) { s += R(x, 90, 40, 580, 18, 'l'); for (let i = 0; i < 18; i++) s += P(`M${x + 6} ${116 + i * 30} L${x + 34} ${116 + i * 30}`, 'f'); }
+  s += R(128, 150, 144, 460, 6) + C(200, 380, 52) + P('M200 328 L200 70') + P('M150 190 L250 190 M150 570 L250 570', 'f');
+  return `<svg viewBox="0 0 400 760" width="100%" height="100%">${s}</svg>`;
+}
+function tanqueLado() {
+  let s = P('M30 236 Q24 210 44 196 L150 60 Q160 48 176 48 L520 48 Q546 48 560 70 L620 196 Q634 224 606 244 L560 284 Q548 294 530 294 L80 294 Q56 294 44 276 Z')
+    + P('M70 230 L166 98 L508 98 L582 222 L548 262 L96 262 Z', 'f');
+  for (let i = 0; i < 6; i++) s += C(150 + i * 66, 240, 14);
+  for (let i = 0; i < 16; i++) s += P(`M${92 + i * 30} 280 L${92 + i * 30} 292`, 'f');
+  s += R(250, 150, 140, 70, 8) + P('M390 178 L470 178') + R(150, 122, 30, 20, 4, 'f') + R(430, 122, 30, 20, 4, 'f') + P('M30 236 L4 266 M60 282 L22 306') + C(16, 290, 13);
+  return `<svg viewBox="0 0 640 320" width="100%" height="100%">${s}</svg>`;
+}
+const redondo = `<svg viewBox="0 0 200 260" width="100%" height="100%">${P('M78 0 L78 50 M122 0 L122 50 M78 210 L78 260 M122 210 L122 260')}${C(100, 130, 78)}${C(100, 130, 66, 'f')}${P('M100 130 L100 82 M100 130 L132 146')}${R(178, 122, 12, 16, 3)}</svg>`;
+const retinho = `<svg viewBox="0 0 200 260" width="100%" height="100%">${P('M78 0 L78 50 M122 0 L122 50 M78 210 L78 260 M122 210 L122 260')}${R(48, 46, 22, 168, 8, 'o')}${R(130, 46, 22, 168, 8, 'o')}${R(70, 56, 60, 148, 2, 'o')}${P('M100 130 L88 146 M100 130 L114 150', 'o')}${R(152, 122, 10, 16, 3, 'o')}</svg>`;
+
+/* ---------- odômetro (ano) ---------- */
+const odo = (id, tam) => `<div class="odo" id="${id}">${[0, 1, 2, 3].map(i => `<div class="dg" style="width:${tam * .62}px;height:${tam * 1.15}px;font-size:${tam}px"><div class="col">${Array.from({ length: 10 }, (_, n) => `<div style="height:${tam * 1.15}px;line-height:${tam * 1.15}px">${n}</div>`).join('')}</div></div>`).join('')}</div>`;
+function odoSet(id, valor, tam) { const s = String(Math.round(valor)).padStart(4, '0'); document.querySelectorAll(`#${id} .col`).forEach((c, i) => { c.style.transform = `translateY(${-(+s[i]) * tam * 1.15}px)`; }); }
+function odoRola(id, de, para, k, tam) { // cada dígito gira do valor inicial ao final, com atraso em cascata
+  const a = String(de).padStart(4, '0'), b = String(para).padStart(4, '0');
+  document.querySelectorAll(`#${id} .col`).forEach((c, i) => { const q = eIO(seg(k, i * .12, .55 + i * .12)); const v = lerp(+a[i], +b[i] + (+b[i] < +a[i] ? 0 : 0), q); c.style.transform = `translateY(${-v * tam * 1.15}px)`; c.parentElement.style.filter = q > 0 && q < 1 ? 'blur(1.5px)' : 'none'; });
+}
+
+/* ---------- cenas ---------- */
+const RF = '../../assets/img/relogios/';
+const HTML = `
+<div class="cena" id="c0">
+  <div class="a kick" style="left:0;right:0;top:250px" id="k0">Por dentro do formato · Nº 01</div>
+  <div class="a tit" style="left:60px;right:60px;top:300px" id="t0">O relógio que nasceu<br>de <em>um tanque</em></div>
+  <div class="a" style="left:290px;top:500px;width:500px;height:950px" id="w0">${relogio()}</div>
+</div>
+<div class="cena" id="c1">
+  <div class="a" style="left:0;right:0;top:520px" id="o1w">${odo('o1', 230)}</div>
+  <div class="a kick" style="left:0;right:0;top:250px" id="k1">Primeira Guerra Mundial</div>
+  <div class="a tit" style="left:60px;right:60px;top:300px" id="t1"><em>1917</em></div>
+  <div class="a" style="left:120px;top:880px;width:840px;height:420px" id="tq1">${tanqueLado()}</div>
+  <div class="a" style="left:60px;right:60px;top:1310px;height:2px;background:linear-gradient(90deg,transparent,rgba(236,228,212,.35),transparent)" id="ch1"></div>
+  <div class="a rot" style="left:0;right:0;top:1360px;text-align:center" id="r1">A arma mais nova da guerra</div>
+</div>
+<div class="cena" id="c2">
+  <div class="a kick" style="left:0;right:0;top:250px">Paris · 1917</div>
+  <div class="a tit" style="left:60px;right:60px;top:300px">Um olhar <em>de cima</em></div>
+  <div class="a" style="left:120px;top:700px;width:840px;height:420px" id="tq2">${tanqueLado()}</div>
+  <div class="a" style="left:300px;top:500px;width:480px;height:912px" id="tc2">${tanqueCima()}</div>
+  <div class="a rot" style="left:0;right:0;top:1330px;text-align:center" id="r2">Visto de cima</div>
+</div>
+<div class="cena" id="c3">
+  <div class="a kick" style="left:0;right:0;top:250px">A ideia</div>
+  <div class="a tit" style="left:60px;right:60px;top:300px" id="t3">Do tanque <em>ao pulso</em></div>
+  <div class="a" style="left:300px;top:500px;width:480px;height:912px" id="tc3">${tanqueCima()}</div>
+  <div class="a" style="left:300px;top:500px;width:480px;height:912px" id="w3">${relogio(false)}</div>
+  <svg class="a" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <path id="s3a" class="o" pathLength="1" d="M418 950 L300 950 L250 905"/><path id="s3b" class="o" pathLength="1" d="M560 1130 L700 1130 L790 1190"/></svg>
+  <div class="a rot" style="left:60px;top:850px;width:260px;text-align:left;line-height:1.6" id="l3a">Esteira<br><span style="color:var(--ouro)">→ lateral</span></div>
+  <div class="a rot" style="left:780px;top:1200px;width:260px;text-align:left;line-height:1.6" id="l3b">Casco<br><span style="color:var(--ouro)">→ mostrador</span></div>
+</div>
+<div class="cena" id="c4">
+  <div class="a kick" style="left:0;right:0;top:250px">Enquanto isso</div>
+  <div class="a tit" style="left:60px;right:60px;top:300px" id="t4">Todo mundo <em>redondo</em></div>
+  ${[0, 1, 2].map(i => `<div class="card" id="cd${i}" style="left:${80 + i * 315}px;top:620px;width:290px;height:470px">
+     <div class="rot" style="position:absolute;left:0;right:0;top:22px;text-align:center;font-size:16px">Nº 0${i + 1}</div>
+     <div style="position:absolute;left:45px;top:80px;width:200px;height:260px">${i < 2 ? redondo : retinho}</div>
+     <div class="rot cdr" style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:16px">${i < 2 ? 'Redondo' : 'Retângulo'}</div></div>`).join('')}
+</div>
+<div class="cena" id="c5">
+  <div class="a kick" style="left:0;right:0;top:250px">O formato</div>
+  <div class="a tit" style="left:60px;right:60px;top:300px">Sinônimo de <em>elegância</em></div>
+  <div class="a" style="left:390px;top:500px;width:300px;height:570px" id="w5">${relogio()}</div>
+  <div class="a" style="left:0;right:0;top:1110px" id="o5w">${odo('o5', 150)}</div>
+  <div class="a rot" style="left:0;right:0;top:1300px;text-align:center" id="r5">Mais de cem anos</div>
+</div>
+<div class="cena" id="c6">
+  <div class="foto" style="left:270px;top:300px;width:540px;height:720px" id="f6"><img src="${RF}retangular-real-01.jpg"></div>
+  <svg class="a" style="left:270px;top:300px" width="560" height="740" viewBox="0 0 560 740"><circle id="cz6a" class="o" pathLength="1" cx="280" cy="396" r="70"/><circle id="cz6b" class="o" pathLength="1" cx="440" cy="370" r="34"/></svg>
+  <div class="a tit" style="left:60px;right:60px;top:1060px;font-size:66px" id="n6">Pablo Raez <em>Retangular</em></div>
+  <div class="a rot" style="left:0;right:0;top:1160px;text-align:center" id="s6">Romanos · ponteiros azuis · pedra azul na coroa</div>
+  <div class="a" style="left:470px;top:1215px;width:140px;height:1px;background:rgba(207,174,115,.6)" id="h6"></div>
+  <div class="a marca" style="left:0;right:0;top:1240px" id="m6">LU<i></i>RICOS</div>
+  <div class="a rot" style="left:0;right:0;top:1310px;text-align:center;font-size:17px" id="e6">Foto real · entrega em Marabá · Pix ou cartão</div>
+</div>
+<div class="cena" id="c7">
+  <div class="a" style="left:290px;top:250px;width:500px;height:950px;opacity:.9" id="w7">${relogio()}</div>
+  <div class="a marca" style="left:0;right:0;top:1260px" id="m7">LU<i></i>RICOS</div>
+  <div class="a rot" style="left:0;right:0;top:1330px;text-align:center" id="i7">@lu.ricos · chame no direct</div>
+</div>`;
+const V = document.getElementById('v');
+V.innerHTML = HTML + `<div class="a leg" id="leg"></div><div class="grao"></div>`;
+const $ = id => document.getElementById(id);
+const op = (id, o) => { const e = $(id); if (e) e.style.opacity = o; };
+// desenha os traços .dw de um elemento: progresso k (0–1), com cascata entre os traços
+function desenha(id, k, cascata = .6) {
+  const els = $(id).querySelectorAll('.dw'), n = els.length;
+  els.forEach((e, i) => { const q = eOut(seg(k, i / n * cascata, i / n * cascata + (1 - cascata))); e.style.strokeDasharray = 1; e.style.strokeDashoffset = 1 - q; });
+}
+const traco = (id, k) => { const e = $(id); e.style.strokeDasharray = 1; e.style.strokeDashoffset = 1 - eOut(k); };
+const detalhes = (id, k) => { const s = $(id); s.querySelectorAll('.nums,.ponteiros').forEach(g => g.setAttribute('opacity', k)); s.querySelectorAll('.pedra').forEach(g => g.setAttribute('opacity', k)); };
+const sobe = (id, a, t, dy = 30) => { const e = $(id), k = eOut(seg(t, a, a + .7)); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * dy}px)`; };
+
+/* ---------- legendas: trechos curtos sincronizados com as palavras ---------- */
+const TX = window.TX_ALL, PED = [];
+TX.forEach((txt, k) => { const ws = txt.split(' '); let cur = null;
+  ws.forEach((w, i) => { if (!cur || cur.ws.length >= 10 || /[.,…?]$/.test(cur.ult)) { cur = { a: W(k, i), ws: [], k }; PED.push(cur); } cur.ws.push(w); cur.ult = w; }); });
+PED.forEach((p, i) => { p.b = i < PED.length - 1 && PED[i + 1].k === p.k ? PED[i + 1].a : FIMF(p.k) + .3; });
+function legenda(t) { const p = PED.find(p => t >= p.a - .05 && t < p.b), L = $('leg'); const txt = p ? p.ws.join(' ') : ''; if (L.textContent !== txt) L.textContent = txt; L.style.opacity = p ? Math.min(seg(t, p.a - .05, p.a + .2), 1 - seg(t, p.b - .15, p.b)) : 0; }
+
+/* ---------- quadro ---------- */
+const JAN = INI.map((a, k) => [k === 0 ? 0 : a - .35, k < INI.length - 1 ? INI[k + 1] - .05 : TOTAL]);  // janela de cada cena (com fusão)
+window.render = t => {
+  JAN.forEach(([a, b], k) => { const c = $('c' + k); const o = k === 0 ? 1 - seg(t, b - .4, b + .1) : Math.min(seg(t, a, a + .5), k === 7 ? 1 : 1 - seg(t, b - .4, b + .1)); c.style.opacity = o; c.style.transform = `scale(${1 + .025 * seg(t, a, b)})`; });
+  // 0 · abertura: o relógio se desenha, título entra
+  desenha('w0', seg(t, .1, OPEN + 1.2)); detalhes('w0', seg(t, OPEN + .8, OPEN + 1.6));
+  sobe('k0', .3, t, 14); sobe('t0', .6, t);
+  // 1 · 2026 → 1917, depois o tanque entra rodando
+  odoRola('o1', 2026, 1917, seg(t, INI[1] - .2, W(1, 3)), 230); op('o1w', 1 - seg(t, W(1, 4) - .1, W(1, 4) + .4));
+  sobe('k1', W(1, 4), t, 14); sobe('t1', W(1, 4) + .1, t);
+  { const k = seg(t, W(1, 8) - .3, W(1, 8) + 1.6); desenha('tq1', seg(t, W(1, 8) - .3, W(1, 8) + 1.2)); $('tq1').style.transform = `translateX(${lerp(-260, 0, eOut(k))}px)`; op('tq1', seg(t, W(1, 8) - .3, W(1, 8))); }
+  op('ch1', seg(t, W(1, 8), W(1, 8) + .5)); sobe('r1', W(1, 11), t, 14);
+  // 2 · de lado → visto de cima
+  { const vira = seg(t, W(2, 7) - .2, W(2, 7) + .6); $('tq2').style.opacity = 1 - vira; $('tq2').style.transform = `rotate(${-90 * eIO(vira)}deg) scale(${lerp(1, .6, vira)})`; desenha('tq2', 1);
+    op('tc2', seg(t, W(2, 7), W(2, 7) + .2)); desenha('tc2', seg(t, W(2, 7), W(2, 7) + 1.3)); sobe('r2', W(2, 8), t, 14); }
+  // 3 · esteiras → laterais, casco → mostrador
+  desenha('tc3', 1); $('tc3').style.opacity = 1 - .75 * seg(t, W(3, 5) - .1, W(3, 5) + .6);
+  op('w3', seg(t, W(3, 5) - .1, W(3, 5) + .2)); desenha('w3', seg(t, W(3, 5) - .1, W(3, 5) + 1.4), .5);
+  traco('s3a', seg(t, W(3, 2), W(3, 2) + .6)); sobe('l3a', W(3, 2) + .3, t, 10);
+  traco('s3b', seg(t, W(3, 10), W(3, 10) + .6)); sobe('l3b', W(3, 10) + .3, t, 10);
+  // 4 · cartões: dois redondos, depois o retângulo se destaca
+  [0, 1, 2].forEach(i => { const at = i < 2 ? INI[4] + .2 + i * .35 : W(4, 9) - .1; const e = $('cd' + i); const k = eOut(seg(t, at, at + .6)); e.style.opacity = i < 2 ? k * (1 - .6 * seg(t, W(4, 9), W(4, 9) + .5)) : k; e.style.transform = `translateY(${(1 - k) * 30}px)`; desenha('cd' + i, seg(t, at, at + 1));
+    if (i === 2) { const g = seg(t, W(4, 9), W(4, 9) + .5); e.style.borderColor = `rgba(207,174,115,${.25 + .6 * g})`; e.style.boxShadow = `0 0 ${50 * g}px rgba(207,174,115,${.18 * g})`; e.querySelector('.cdr').style.color = g > .5 ? 'var(--ouro)' : ''; } });
+  op('t4', 1);
+  // 5 · relógio completo + 1917 → 2026
+  desenha('w5', seg(t, INI[5] - .3, INI[5] + 1.2)); detalhes('w5', seg(t, INI[5] + .6, INI[5] + 1.2));
+  odoRola('o5', 1917, 2026, seg(t, W(5, 7), W(5, 11) + .4), 150); sobe('r5', W(5, 10), t, 14);
+  // 6 · o produto real
+  { const k = eOut(seg(t, INI[6] - .3, INI[6] + .7)); $('f6').style.opacity = k; $('f6').style.transform = `scale(${lerp(.96, 1, k)})`; }
+  traco('cz6a', seg(t, W(6, 13), W(6, 13) + .6)); traco('cz6b', seg(t, W(6, 17), W(6, 17) + .6));
+  sobe('n6', INI[6] + .3, t); sobe('s6', W(6, 13), t, 10); op('h6', seg(t, W(6, 6), W(6, 6) + .5)); sobe('m6', W(6, 6), t, 10); sobe('e6', W(6, 10), t, 10);
+  // 7 · fim: o desenho volta (emenda com o começo) e a marca
+  desenha('w7', seg(t, INI[7] - .2, INI[7] + 1.4)); detalhes('w7', seg(t, INI[7] + 1, INI[7] + 1.6));
+  sobe('m7', W(7, 9), t, 10); sobe('i7', W(7, 11), t, 10);
+  V.style.filter = `brightness(${1 - .9 * seg(t, TOTAL - .5, TOTAL)})`;
+  legenda(t);
+  const f = Math.round(t * 30); document.querySelector('.grao').style.backgroundPosition = `${(f * 71) % 300}px ${(f * 137) % 300}px`;
+};
+// efeitos discretos (para o audio.py): sopro nas trocas de cena e tique no contador
+window.SFX = [];
+INI.forEach((a, k) => { if (k) SFX.push({ t: a - .35, s: 'whoosh', v: .5 }); });
+SFX.push({ t: INI[1] - .2, s: 'tick', v: .6 }, { t: W(5, 7), s: 'tick', v: .6 }, { t: W(4, 9), s: 'brilho', v: .5 }, { t: INI[6] - .3, s: 'brilho', v: .5 });
+window.NARRA = INI.map(t => t + LEAD);
+window.DUR_TOTAL = TOTAL;
+window.render(0);
+</script>
