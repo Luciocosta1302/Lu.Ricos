@@ -1,0 +1,5 @@
+# arquivos intermediários do build.sh (recriados a cada render)
+video.mp4
+voz.wav
+sfx.wav
+prova-*.jpg
