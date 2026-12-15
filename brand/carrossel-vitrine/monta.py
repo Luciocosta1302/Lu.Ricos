@@ -55,5 +55,6 @@ for k, (cx, cy) in zip(ORDEM, JAN):
     n = ImageEnhance.Brightness(nicho(k).resize((w2, h2), Image.LANCZOS)).enhance(.92)
     f.paste(n, (cx - w2 // 2, cy - h2 // 2))
 f = Image.blend(f, orig, .12)  # reflexo do vidro
+f.save('fundos/fachada-cheia.jpg', quality=93)
 f.resize((1080, 1350), Image.LANCZOS).save('fundos/bg-1.jpg', quality=93)
 print('ok')
