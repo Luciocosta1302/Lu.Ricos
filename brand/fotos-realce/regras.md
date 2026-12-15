@@ -9,7 +9,7 @@ O princípio é o mesmo para comida e para relógio: **o produto é o herói, e 
 2. **Luz suave e difusa.** Nada de sol duro nem lâmpada direta: isso faz faixa de sombra e estoura o reflexo. Use janela com luz indireta, ou uma lâmpada atrás de um pano ou papel manteiga.
 3. **Metal reflete tudo.** Ponha a luz de lado ou por cima, nunca de frente para o vidro. Use papel branco dos lados (rebatedor) para o metal refletir branco e não o quarto, a mão ou o celular.
 4. **Nitidez no mostrador.** Toque no mostrador para focar e apoie o celular (sem tremer). Não use zoom digital: chegue perto ou use a lente 2x.
-5. **Produto é o ponto mais claro e mais contrastado.** O resto (fundo, caixa) fica calmo e um pouco mais escuro nas bordas.
+5. **Produto é o ponto mais claro e mais contrastado.** O resto (fundo, caixa) fica calmo e limpo, sem escurecer as bordas.
 6. **Uma estrela por foto.** Nada de outro relógio entrando pelo canto. Deixe espaço livre (respiro) em volta.
 7. **Limpe antes.** Tire o plástico, o pó e a digital. Na foto ampliada, pó vira mancha.
 8. **Catálogo igual.** Mesma luz, mesmo fundo e mesmo enquadramento em todas as fotos. A loja parece mais confiável.
@@ -19,7 +19,7 @@ O princípio é o mesmo para comida e para relógio: **o produto é o herói, e 
 - **Balanço de branco** pela almofada e **exposição** (o fundo vira branco limpo).
 - **Abre as sombras**, com mapeamento de tons local.
 - **Contraste local** e **vibrance** leve (ouro, couro e ponteiro azul ganham vida).
-- **Recorta o relógio** (rembg): nitidez só no produto e fundo liso, sem granulado. Por fim, uma **vinheta leve**.
+- **Recorta o relógio** (rembg): nitidez só no produto e fundo liso, sem granulado. **Sem vinheta:** escurecer as bordas parece sujeira na foto (regra do dono, 15/12).
 
 A foto continua real: nenhuma peça é redesenhada.
 **Retoque com IA** (Nano Banana etc.) redesenha o produto: no teste, os elos da pulseira mudaram. Por isso:

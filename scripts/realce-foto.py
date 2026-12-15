@@ -4,7 +4,7 @@
 Regras de foto de produto aplicadas (ver brand/fotos-realce/regras.md):
   1. Fundo neutro: tira o tom amarelado/esverdeado (balanço de branco pelo fundo claro).
   2. Exposição: o branco do fundo vira branco limpo, sem estourar o produto.
-  3. Produto é a área mais viva: contraste local (CLAHE) + leve vinheta.
+  3. Produto é a área mais viva: contraste local (CLAHE). SEM vinheta (parece sujeira).
   4. Nitidez: tira o ruído de pouca luz primeiro, depois afia.
   5. Cor fiel com um pouco de vida: vibrance só nas cores fracas (ouro, couro, ponteiro azul).
 
@@ -129,7 +129,7 @@ def realca(img, forca=1.0):
         out = (prod * a + fundo_liso(out) * (1 - a)).astype(np.uint8)
     else:
         out = nitidez(out)
-    out = vinheta(out, 0.10 * forca)
+    # sem vinheta: o dono acha que parece sujeira na foto (15/12)
     if forca < 1:
         out = cv2.addWeighted(out, forca, img, 1 - forca, 0)
     return out
