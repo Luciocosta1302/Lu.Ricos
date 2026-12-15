@@ -9,7 +9,7 @@
 
 - **Assinatura:** o ponto de LU.RICOS é sempre vermelho.
 - **Regra do destaque:** no máximo um elemento vermelho por peça, além do ponto.
-- **Fontes:** Archivo expandida (títulos, caixa alta), Instrument Sans (texto), Martian Mono (preços e códigos).
+- **Fontes:** Archivo expandida (títulos, caixa alta), Instrument Sans (texto), Martian Mono (preços e códigos). **Nunca Bodoni Moda** nem serifa fina contrastada (pedido do dono, 15/12/2026).
 - **Fotos:** sempre as fotos reais das peças. O forro vermelho das caixas já conversa com o destaque.
 
 Arquivos: `logo-lu-ricos-grafite.png` (fundo claro), `logo-lu-ricos-claro.png` (fundo escuro), `logo-lu-ricos-branca.png` e `logo-lu-ricos-preta.png` (branco puro e preto puro, 2502 × 405, fundo transparente), `avatar-lu-ricos.png` (perfil do Instagram).
@@ -75,7 +75,9 @@ O nome LU.RICOS, com o ponto vermelho, não muda. Estes são três símbolos de 
 
 Os desenhos e as animações estão em `marks.js` e `marks.css`.
 
-## Identidade em serifa (`serifa/`)
+## Identidade em serifa (`serifa/`) — não usar
+
+> Em 15/12/2026 o dono pediu para não usar mais a Bodoni Moda em nada. Esta pasta fica só como histórico; use a Archivo da logo.
 
 Escolhida a partir do catálogo de estilos: o nome em Bodoni Moda com o ponto vermelho quadrado, e o símbolo dos ponteiros às 3 horas formando o L (haste grossa, pé fino, como o L da Bodoni).
 

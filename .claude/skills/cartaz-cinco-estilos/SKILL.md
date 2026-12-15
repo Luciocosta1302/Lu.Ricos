@@ -8,6 +8,12 @@ metadata:
 
 # Cartaz em 5 estilos
 
+> **Regra de fonte (15/12/2026, pedido do dono): nunca usar Bodoni Moda**, nem outra serifa fina de traço contrastado (didone). O dono acha feia e às vezes ilegível. Use **majoritariamente a fonte da logo, a Archivo**:
+> - títulos em Archivo 700 a 900, larga (125%) ou normal, em caixa alta;
+> - a palavra de destaque muda de **cor** (ouro, vermelho da marca), não de fonte;
+> - rótulos em Martian Mono.
+> Elegância vem de espaço, alinhamento, escala, foto boa e luz, não de serifa fina. Para peças mais elaboradas, pode montar no **Canva** (conector disponível).
+
 A mesma foto vira 5 cartazes diferentes mudando só **cor, escala, quantidade de texto e camadas**. Cada estilo tem uma regra de uma frase. Use a regra como ponto de partida e não misture estilos no mesmo cartaz.
 
 ## As 5 regras (do vídeo)
@@ -68,7 +74,7 @@ Diagnóstico rápido: se o cartaz "não está bold", "não está minimal" etc., 
 ## Na LU.RICOS
 
 - **Cores:** grafite `#111214`, aço `#e9eae6`, Vermelho Estojo `#cc2744` como único destaque (o ponto de LU.RICOS é sempre vermelho e quadrado). No cinematográfico, a "cor clara e forte" é o vermelho; no editorial, use creme `#efe8da`.
-- **Fontes:** Archivo (sans; larga em 125% ou condensada em 62%), Martian Mono (rótulos), Instrument Sans (texto), Bodoni Moda itálico e Gloock (serifa do editorial).
+- **Fontes:** Archivo, a fonte da logo, na maior parte (larga em 125% ou condensada em 62%), Martian Mono nos rótulos e Instrument Sans em texto corrido. **Nada de Bodoni Moda** (pedido do dono, 15/12/2026). Onde este guia fala em "serifa" ou "itálico de serifa", use Archivo com cor ou peso diferente.
 - **Fotos:** sempre as fotos reais das peças. Recorte com `rembg` e o modelo `isnet-general-use`; confira se o recorte não vazou pelo mostrador (mostrador escuro às vezes vira "fundo").
 - **Textos:** simples e próprios da peça (ex.: "Verde solar.", "o tempo, VERDE"). Sem preço nos anúncios e sem frases genéricas ("fotos reais da peça", "qualidade garantida"). Preferência do dono da loja.
 - **Formatos:** feed 1080 × 1350; story 1080 × 1920 com o texto fora dos 220 px de cima e dos 300 px de baixo.
@@ -154,7 +160,7 @@ Modelo: `modelo-natal-cenas.html?w=riviera&f=feed` (ou `f=story`). Exemplos em `
 Vídeo enviado pelo dono em 15/12/2026 (@charles.unemployed), com o pedido "aprenda". Transforma uma foto comum num pôster de revista:
 
 1. **Foto bem maior:** ela ocupa a metade de baixo do pôster, de ponta a ponta.
-2. **Título enorme em serifa pesada:** uma palavra só (HUSH, AZUL), ocupando a largura toda. Na LU.RICOS, Bodoni Moda 900.
+2. **Título enorme e pesado:** uma palavra só (HUSH, AZUL), ocupando a largura toda. Na LU.RICOS, Archivo 900 larga (o vídeo usa serifa, mas o dono não quer Bodoni).
 3. **Cor do título tirada da foto:** a cor mais forte que aparece bastante na foto (no Riviera, o azul-marinho do mostrador).
 4. **Título atrás do assunto e a foto original no canto:**
    - o recorte do assunto, alinhado com a foto, vai por cima das letras;
@@ -190,7 +196,7 @@ Aprovado pelo dono da loja em 11/12/2026 ("mais respirável, estiloso", "clean")
 
 - **Fundo:** aço `#e9eae6` com grão leve de papel (feTurbulence, opacidade ~0,09) e uma luz suave no meio. Nada de foto cobrindo a tela inteira nem faixas escuras.
 - **Topo (y ≈ 236):** `LU■RICOS` (Archivo 800 larga, 27 px, quadrado vermelho) à esquerda e a numeração `01 / 06` em mono à direita, com o número em vermelho. Uma linha fina cinza embaixo.
-- **Título:** rótulo pequeno em Martian Mono 27 px, cinza (`PABLO RAEZ`, `CHEGOU HOJE`, `ENQUETE`), e o nome em Bodoni Moda itálico 115 px terminando em ponto ("Retangular.", "Prata.").
+- **Título:** rótulo pequeno em Martian Mono 27 px, cinza (`PABLO RAEZ`, `CHEGOU HOJE`, `ENQUETE`), e o nome em Archivo 800, 96 px terminando em ponto ("Retangular.", "Prata.").
 - **Mídia:** foto real 3:4 (630 × 840) ou vídeo 9:16 (560 × 996) numa moldura branca de 14 px com sombra suave, centralizada.
 - **Rodapé:** um traço vermelho curto e uma linha só em mono 24 px com no máximo 2 fatos reais ("Romanos · ponteiros azuis"). Se quebrar linha, corte texto.
 - **Margens:** nada nos 220 px de cima nem nos 300 px de baixo; o espaço abaixo da moldura fica livre para a figurinha de link ou de enquete.

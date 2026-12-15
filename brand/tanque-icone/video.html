@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Archivo:wdth,wght@62..125,300..800&family=Martian+Mono:wght@400&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400&display=block">
 <style>
 /* "Por dentro do formato · Nº 01 — o relógio que nasceu de um tanque" (LU.RICOS, voz do dono).
    Linguagem inspirada num vídeo de referência enviado pelo dono (série "por dentro do ícone"): fundo escuro, desenho técnico
@@ -12,15 +12,15 @@ html,body { margin:0; background:#000; }
 .a { position:absolute; }
 .cena { position:absolute; inset:0; opacity:0; }
 .kick { font:400 22px "Martian Mono",monospace; letter-spacing:.38em; text-transform:uppercase; color:var(--ouro); text-align:center; }
-.tit { font-family:"Bodoni Moda",serif; font-weight:400; font-size:84px; line-height:1.04; letter-spacing:-.01em; text-align:center; color:var(--creme); }
-.tit em { color:var(--ouro); font-style:italic; }
+.tit { font-family:Archivo,sans-serif; font-weight:700; font-stretch:112%; font-size:74px; line-height:1.05; letter-spacing:-.02em; text-align:center; color:var(--creme); }
+.tit em { color:var(--ouro); font-style:normal; }   /* destaque por cor, nunca Bodoni (pedido do dono, 15/12/2026) */
 .rot { font:400 19px "Martian Mono",monospace; letter-spacing:.28em; text-transform:uppercase; color:rgba(236,228,212,.6); }
 .leg { left:90px; right:90px; top:1555px; text-align:center; font:400 36px/1.3 Archivo,sans-serif; color:rgba(236,228,212,.92); z-index:20; }
 svg .l { fill:none; stroke:var(--ln); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 svg .o { fill:none; stroke:var(--ouro); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
 svg .f { fill:none; stroke:var(--fraco); stroke-width:1.4; }
 .grao { position:absolute; inset:0; z-index:30; pointer-events:none; opacity:.07; mix-blend-mode:screen; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.odo { display:flex; justify-content:center; gap:4px; font-family:"Bodoni Moda",serif; font-weight:400; color:var(--creme); }
+.odo { display:flex; justify-content:center; gap:4px; font-family:Archivo,sans-serif; font-weight:300; font-stretch:112%; color:var(--creme); }
 .dg { overflow:hidden; position:relative; }
 .dg > div { position:absolute; left:0; right:0; text-align:center; }
 .card { position:absolute; border:1.5px solid rgba(236,228,212,.25); border-radius:10px; background:rgba(255,255,255,.02); }
@@ -60,7 +60,7 @@ function relogio(det = true) {
   // mostrador e moldura interna
   s += R(128, 200, 144, 360, 3) + R(150, 230, 100, 300, 2, 'f');
   if (det) {
-    s += `<g class="nums" opacity="0">` + NUMS.map((n, i) => { const a = i / 12 * 2 * Math.PI, dx = Math.sin(a), dy = -Math.cos(a), k = Math.min(54 / Math.abs(dx || 1e-6), 162 / Math.abs(dy || 1e-6)); return `<text x="${200 + dx * k}" y="${380 + dy * k}" text-anchor="middle" dominant-baseline="central" font-family="Bodoni Moda, serif" font-size="${n.length > 3 ? 15 : 19}" fill="rgba(236,228,212,.85)">${n}</text>`; }).join('') + `</g>`;
+    s += `<g class="nums" opacity="0">` + NUMS.map((n, i) => { const a = i / 12 * 2 * Math.PI, dx = Math.sin(a), dy = -Math.cos(a), k = Math.min(54 / Math.abs(dx || 1e-6), 162 / Math.abs(dy || 1e-6)); return `<text x="${200 + dx * k}" y="${380 + dy * k}" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-size="${n.length > 3 ? 15 : 19}" fill="rgba(236,228,212,.85)">${n}</text>`; }).join('') + `</g>`;
     s += `<g class="ponteiros" opacity="0"><line x1="200" y1="380" x2="170" y2="420" stroke="#5b7fd6" stroke-width="5" stroke-linecap="round"/><line x1="200" y1="380" x2="236" y2="428" stroke="#5b7fd6" stroke-width="3.5" stroke-linecap="round"/><circle cx="200" cy="380" r="5" fill="#5b7fd6"/></g>`;
   }
   // coroa com a pedra azul
