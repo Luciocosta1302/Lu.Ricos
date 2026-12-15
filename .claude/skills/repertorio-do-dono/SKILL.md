@@ -8,7 +8,13 @@ metadata:
 
 # Repertório visual do dono
 
-> **Atualização (11/12/2026, depois do carrossel v3):** o dono rejeitou as peças gráficas ("gostei de nada"). Os motivos foram cara de montagem, fotos fracas, ideia e textos. Para post de produto ele escolheu **foto de cena**: o relógio fotografado num cenário real (manga do Papai Noel, caixa vermelha, pinheiro, redoma, pulso de terno), com **uma frase só** em serifa e a marca pequena. Então:
+> **Regra de fonte (15/12/2026, pedido do dono): nunca usar Bodoni Moda**, nem outra serifa fina de traço contrastado (didone). O dono acha feia e às vezes ilegível. Use **majoritariamente a fonte da logo, a Archivo**:
+> - títulos em Archivo 700 a 900, larga (125%) ou normal, em caixa alta;
+> - a palavra de destaque muda de **cor** (ouro, vermelho da marca), não de fonte;
+> - rótulos em Martian Mono.
+> Elegância vem de espaço, alinhamento, escala, foto boa e luz, não de serifa fina. Para peças mais elaboradas, pode montar no **Canva** (conector disponível).
+
+> **Atualização (11/12/2026, depois do carrossel v3):** o dono rejeitou as peças gráficas ("gostei de nada"). Os motivos foram cara de montagem, fotos fracas, ideia e textos. Para post de produto ele escolheu **foto de cena**: o relógio fotografado num cenário real (manga do Papai Noel, caixa vermelha, pinheiro, redoma, pulso de terno), com **uma frase só** e a marca pequena. Então:
 > - **Não fazer:** colagem de recortes, pôster gráfico ou um estilo diferente por slide, para anúncio de produto. Esse repertório gráfico serve de inspiração de clima, não de layout.
 > - **Como fazer as cenas:** IA de edição com a **foto real como referência** (Nano Banana 3 na ElevenLabs, 9:16, 2K, thinking high), com prompt que descreve o relógio e manda preservar o mostrador. Confira o mostrador lado a lado com a foto real.
 > - **Rótulo e prova:** marque "Imagem ilustrativa" e feche o carrossel com as fotos reais.
@@ -35,7 +41,7 @@ O dono gosta de design **com narrativa e personalidade**. Um "clean" corporativo
 3. **Textura de impresso:**
    - grão, meio-tom (pontos de 11 px em multiply, mais fortes nas bordas) e papel creme `#f1ebdd`;
    - nunca um fundo liso.
-4. **Título com atitude:** Archivo condensada 900 enorme, ou Bodoni itálico como slogan. No meio da colagem, a manuscrita Caveat em vermelho.
+4. **Título com atitude:** Archivo 900 enorme (larga ou condensada), com a palavra de destaque em outra cor. Nunca Bodoni. No meio da colagem, a manuscrita Caveat em vermelho.
 5. **Copy de cinema ou de slogan:** "Uma história sobre tempo.", "O presente", "25 · dezembro", "Lu.Ricos apresenta". Na colagem, frases de casal ("pro meu amor").
 6. **O relógio é o ator:** recorte real, grande, com luz de contorno, ou dentro de uma polaroid.
 7. **Continua valendo:**
