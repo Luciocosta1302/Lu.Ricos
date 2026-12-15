@@ -19,21 +19,20 @@ html,body{margin:0;background:#111}
 .tit em{font-style:normal;color:#cc2744}
 </style></head><body><div id="c"></div>
 <script>
-const W=1080,N=6,Y=600;
+const W=1080,N=6,Y=600; // Ciloa Rosé fora por enquanto (regra do dono, 15/12)
 const R=[ // [recorte, nome, fatos (do site), x do centro] — 3 deles ficam na emenda de dois slides
  ['gold','Mini Belle Gold','SAINT GERMAIN · 24 MM',1080],
- ['silver','Mini Belle Silver','SAINT GERMAIN · 24 MM',1720],
- ['boxy','Boxy Bicolor','PRATA E DOURADO',2440],
+ ['silver','Mini Belle Silver','SAINT GERMAIN · 24 MM',1800],
+ ['boxy','Boxy Bicolor','PRATA E DOURADO',2520],
  ['amber','Vintage Amber','SAINT GERMAIN · CROCO',3240],
- ['casio','Casio Digital','NOVO · COM PELÍCULA',3920],
- ['rose','Ciloa Rosé','COURO CARAMELO',4600],
- ['d21','21 Design','RETANGULAR · SOLAR',5400],
+ ['casio','Casio Digital','NOVO · COM PELÍCULA',4040],
+ ['d21','21 Design','RETANGULAR · SOLAR',4800],
 ];
 let h='<div class="a linha"></div>';
 for(const s of [0,N-1])h+=`<img class="a" src="../../logo-lu-ricos-grafite.png" style="left:${s*W+60}px;top:60px;height:26px">
  <div class="a mono" style="left:${s*W+W-60}px;top:58px;transform:translateX(-100%);white-space:nowrap">COLEÇÃO FEMININA</div>`;
 h+=`<div class="a tit" style="left:60px;top:250px;font-size:128px">OLHA OS<br>RELÓGIOS<br><em>QUE TEM.</em></div>
- <div class="a mono" style="left:64px;top:690px">7 PEÇAS · UMA DE CADA<br>TODAS AS FOTOS SÃO REAIS</div>
+ <div class="a mono" style="left:64px;top:690px">6 PEÇAS · UMA DE CADA<br>TODAS AS FOTOS SÃO REAIS</div>
  <div class="a mono" style="left:64px;bottom:58px;font-weight:500">ARRASTA PRO LADO →</div>`;
 R.forEach(([k,nome,fatos,x],i)=>{
  const w=k==='casio'?500:450, tw=290;

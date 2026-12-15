@@ -4,7 +4,7 @@ from PIL import Image
 from rembg import remove, new_session
 R = '../../../assets/img/relogios/'  # rodar de dentro de panorama/
 F = {'gold': 'sg-mini-belle-gold-01', 'silver': 'sg-mini-belle-silver-01', 'boxy': 'sg-boxy-bicolor-01',
-     'amber': 'sg-vintage-amber-01', 'casio': 'casio-digital-prateado-01', 'rose': 'rose-real-03', 'd21': 'design21-real-02'}
+     'amber': 'sg-vintage-amber-01', 'casio': 'casio-digital-prateado-01', 'd21': 'design21-real-02'}
 ses = new_session('isnet-general-use')
 for k, f in F.items():
     im = Image.open(R + f + '.jpg').convert('RGB')

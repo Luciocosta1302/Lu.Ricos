@@ -56,6 +56,11 @@ O dono gosta de design **com narrativa e personalidade**. Um "clean" corporativo
    - só uma ou duas frases curtas em Archivo condensada ("Disponível hoje!", "Bom dia!");
    - foto retocada com `scripts/realce-foto.py`, **sem vinheta** (ele acha que parece sujeira);
    - modelo pronto: `brand/stories-femininos/stories.html`.
+9. **Fora dos designs por enquanto (regra do dono, 15/12):** o **Ciloa Deenkeen Rosé (LR-21)**. A foto atual não ficou boa, e ele vai tirar outra. Até lá, não use esse relógio em post, story, carrossel nem Reels.
+10. **Carrossel "vitrine" (pedido do dono, 15/12):** referências de vitrine de luxo, como os nichos iluminados da Gucci, o painel da Rolex, a caixa com croqui da TAG e o balcão de vidro da Longines.
+    - **Cenário:** feito por IA, com a cara da LU.RICOS (travertino creme, laca vermelha `#cc2744`, grafite e bronze).
+    - **Relógio:** sempre o **recorte da foto real**, colado no cenário. Não deixe a IA redesenhar a peça. Marque "Cenário ilustrativo · relógios em foto real".
+    - **Gancho:** cada slide puxa o próximo, como no roteiro de Reels.
 
 ## Modelos prontos
 

@@ -1,4 +1,6 @@
-# Legenda — carrossel relógios femininos
+# Legenda — carrossel relógios femininos (simples)
+
+> Ciloa Rosé fora dos designs até ter foto nova (regra do dono, 15/12).
 
 ```
 Relógios femininos disponíveis hoje ✨
@@ -10,8 +12,7 @@ Arrasta pro lado e escolhe o seu:
 4 · Boxy Bicolor (Saint Germain) — R$ 299,90
 5 · Vintage Amber (Saint Germain) — R$ 269,90
 6 · Casio Digital Prateado — R$ 149,90
-7 · Ciloa Rosé — R$ 139,90
-8 · 21 Design Retangular — R$ 119,90
+7 · 21 Design Retangular — R$ 119,90
 
 Todas as fotos são reais, das peças que estão aqui na loja. Tem uma unidade de cada.
 
