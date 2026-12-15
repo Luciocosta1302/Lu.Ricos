@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,900&family=Martian+Mono:wght@400&family=Archivo:wdth,wght@125,800&display=block">
+<style>
+/* Pôster em 5 passos (receita do vídeo "HUSH", enviado pelo dono em 15/12/2026), com a foto real do Technos Riviera:
+   1 foto bem maior · 2 título enorme em serifa pesada · 3 cor do título tirada da foto · 4 título atrás do assunto + foto original no canto
+   · 5 meio-tom: a foto se desfaz no papel. 1080 × 1350. */
+html,body{margin:0}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;background:#efe8da}
+#p::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .33 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.a{position:absolute}
+.mono{font:400 17px "Martian Mono",monospace;letter-spacing:.06em;color:#2a2722;line-height:1.5}
+.tit{font-family:"Bodoni Moda",serif;font-weight:900;font-size:350px;line-height:.8;letter-spacing:-.02em;color:#283654;text-align:center;white-space:nowrap}
+.canto{background:#fff;padding:8px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.canto img{display:block;width:100%;height:100%;object-fit:cover}
+.marca{font:800 24px Archivo;font-stretch:125%;letter-spacing:.03em;color:#2a2722}.marca i{display:inline-block;width:7px;height:7px;background:#cc2744;margin:0 3px 3px}
+</style>
+<div id="p">
+  <img class="a" src="foto-meio-tom.png" style="left:0;top:339px;width:1080px">
+  <div class="a mono" style="left:60px;top:58px">EDIÇÃO DE NATAL · 2026<br>RELÓGIOS EM MARABÁ</div>
+  <div class="a mono" style="left:420px;top:58px">AZUL SOLAR<br>LUNETA DOURADA</div>
+  <div class="a canto" style="right:60px;top:52px;width:110px;height:146px"><img src="../../assets/img/relogios/riviera-02.jpg"></div>
+  <div class="a tit" style="left:0;right:0;top:300px">AZUL</div>
+  <img class="a" src="recorte.png" style="left:0;top:339px;width:1080px">
+  <div class="a marca" style="left:60px;bottom:52px;color:#f4efe4;text-shadow:0 1px 6px rgba(0,0,0,.6)">LU<i></i>RICOS</div>
+  <div class="a mono" style="right:60px;bottom:52px;color:#f4efe4;text-shadow:0 1px 6px rgba(0,0,0,.6)">TECHNOS RIVIERA · FOTO REAL</div>
+</div>

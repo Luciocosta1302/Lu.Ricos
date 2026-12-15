@@ -149,6 +149,26 @@ Escala áurea: 185 · 115 · 71 · 44 · 21.
 
 Modelo: `modelo-natal-cenas.html?w=riviera&f=feed` (ou `f=story`). Exemplos em `brand/anuncios-natal-cenas/`. Só use frases de estoque ("Só tem um") quando forem verdade em `assets/data.js`.
 
+## Estilo extra: Pôster em 5 passos (receita "HUSH")
+
+Vídeo enviado pelo dono em 15/12/2026 (@charles.unemployed), com o pedido "aprenda". Transforma uma foto comum num pôster de revista:
+
+1. **Foto bem maior:** ela ocupa a metade de baixo do pôster, de ponta a ponta.
+2. **Título enorme em serifa pesada:** uma palavra só (HUSH, AZUL), ocupando a largura toda. Na LU.RICOS, Bodoni Moda 900.
+3. **Cor do título tirada da foto:** a cor mais forte que aparece bastante na foto (no Riviera, o azul-marinho do mostrador).
+4. **Título atrás do assunto e a foto original no canto:**
+   - o recorte do assunto, alinhado com a foto, vai por cima das letras;
+   - uma miniatura da foto original fica num canto, com moldura branca.
+5. **Meio-tom:** o topo da foto vira pontos que diminuem até sumir no papel. O título fica nessa área, no papel; só a parte de cima do assunto passa na frente dele.
+
+Apoio: textos curtos em mono nos cantos de cima (edição, cidade, dois fatos da peça), papel creme com grão e a marca embaixo.
+
+O que não fazer: deixar o título cair na parte escura da foto (ele some). A foto tem que começar abaixo do título, e só o assunto sobe até as letras.
+
+Modelo: `brand/poster-5-passos/` (`prepara.py` faz o meio-tom, o recorte alinhado e a cor; `poster.html` monta). Exemplo: `poster-riviera.jpg`.
+
+O vídeo também ensina um formato: tutorial de 20 s com o passo a passo numerado na tela ("1/5"…"5/5"), o resultado no fim e "comenta GRAPHICS que eu te mando". Veja a skill `edicao-reels-retencao`.
+
 ## Conferência antes de entregar
 
 1. O cartaz segue a regra do seu estilo e só ela?
