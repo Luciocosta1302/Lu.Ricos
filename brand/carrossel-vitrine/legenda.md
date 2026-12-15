@@ -22,7 +22,7 @@ O Ciloa Rosé está fora até ter foto nova.
 ```
 E se a LU.RICOS tivesse uma vitrine? ✨
 
-Montei a minha, só com os relógios femininos que estão aqui na loja agora:
+A vitrine é só ilustração, mas os relógios são de verdade: todos estão aqui na loja e disponíveis pra comprar hoje, pelo link da bio.
 
 01 · Mini Belle Gold (Saint Germain) — R$ 299,90
 02 · Mini Belle Silver (Saint Germain) — R$ 279,90
@@ -31,7 +31,7 @@ Montei a minha, só com os relógios femininos que estão aqui na loja agora:
 05 · Casio Digital Prateado — R$ 149,90
 06 · 21 Design Retangular — R$ 119,90
 
-As imagens são ilustrativas, feitas a partir das fotos reais das peças. Tem uma unidade de cada.
+As fotos reais de cada um estão no site. Tem uma unidade de cada.
 
 📍 Entrega em Marabá em até 2 dias úteis
 💳 Pix ou cartão, com opção de parcelar
