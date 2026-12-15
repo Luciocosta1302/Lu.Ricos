@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Vitrine LU.RICOS — femininos</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Archivo:wdth,wght@62..125,500..900&display=block">
 <style>
-/* Carrossel "a vitrine da LU.RICOS": cenário feito por IA (travertino, laca vermelha, bronze) + RECORTE DA FOTO REAL de cada relógio.
+/* Carrossel "a vitrine da LU.RICOS" v2: nichos feitos por IA (Nano Banana 3) usando a FOTO REAL de cada relógio como referência (monta.py).
    Ordem de gancho: fachada → parede → um nicho por slide, cada um puxando o próximo → escolha. Archivo, sem Bodoni, sem vinheta. */
 html,body{margin:0;background:#111}
 .s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Archivo,sans-serif}
@@ -20,26 +20,26 @@ html,body{margin:0;background:#111}
 .placa .n{font:900 26px "Martian Mono",monospace;color:#cc2744;letter-spacing:.04em}
 .placa .nome{font:800 52px/1 Archivo;letter-spacing:-.02em;color:#1f1d1a;margin-top:6px}
 .placa .mono{font-size:16px;color:#5a554c;margin-top:12px}
-.prox{right:60px;bottom:78px;font:500 19px "Martian Mono",monospace;letter-spacing:.04em;line-height:1.4;background:#cc2744;color:#fff;padding:12px 16px;box-shadow:0 10px 22px rgba(0,0,0,.25)}
+.prox{right:60px;bottom:78px;font:500 19px "Martian Mono",monospace;letter-spacing:.04em;line-height:1.4;background:#1f1d1a;color:#f6f1e7;padding:12px 16px;box-shadow:0 10px 22px rgba(0,0,0,.25)}
 .etq{font:900 22px "Martian Mono",monospace;color:#cc2744;background:#f6f1e7;padding:4px 10px;transform:translateX(-50%);box-shadow:0 4px 10px rgba(0,0,0,.18)}
 </style></head><body><div id="out"></div>
 <script>
 const logoC='../logo-lu-ricos-branca.png', logoE='../logo-lu-ricos-grafite.png';
-const cab=(tom,i)=>`<div class="a cab ${tom}"><img src="${tom==='claro'?logoC:logoE}"><div class="mono">VITRINE FEMININA · ${i}/9</div></div>`;
+const cab=(tom,i)=>`<div class="a cab ${tom}"><img src="${tom==='claro'?logoC:logoE}"><div class="mono" style="text-align:right">VITRINE FEMININA · ${i}/9<br><span style="font-size:13px;opacity:.8">IMAGEM ILUSTRATIVA</span></div></div>`;
 const N=[ // [nº, nome, fatos (do site), frase de cima, tom da frase, gancho pro próximo]
  ['01','Mini Belle Gold','SAINT GERMAIN · CAIXA DE 24 MM<br>ELOS DOURADOS','Começa pelo <em>dourado</em>.','claro','o próximo é a<br>versão prata →'],
  ['02','Mini Belle Silver','SAINT GERMAIN · CAIXA DE 24 MM<br>ELOS PRATEADOS','Agora, a versão <em>prata</em>.','claro','e se fosse os<br>dois juntos? →'],
- ['03','Boxy Bicolor','SAINT GERMAIN · QUADRADO<br>PRATA E DOURADO · PONTEIROS AZUIS','Os dois <em>juntos</em>.','escuro','agora, um<br>vintage →'],
+ ['03','Boxy Bicolor','SAINT GERMAIN · QUADRADO<br>PRATA E DOURADO · PONTEIROS AZUIS','Os dois <em>juntos</em>.','claro','agora, um<br>vintage →'],
  ['04','Vintage Amber','SAINT GERMAIN · ALGARISMOS ROMANOS<br>PULSEIRA CROCO MARROM','Cara de relógio <em>antigo</em>.','claro','o próximo veio<br>dos anos 80 →'],
  ['05','Casio Digital','PRATEADO · VISUAL ANOS 80<br>NOVO, AINDA COM PELÍCULA','Direto dos <em>anos 80</em>.','claro','falta só<br>o último →'],
- ['06','21 Design Retangular','CANTOS CHANFRADOS<br>MOSTRADOR COM EFEITO SOLAR','Linhas <em>retas</em>.','escuro','agora é<br>com você →'],
+ ['06','21 Design Retangular','CANTOS CHANFRADOS<br>MOSTRADOR COM EFEITO SOLAR','Linhas <em>retas</em>.','claro','agora é<br>com você →'],
 ];
 const S=[];
 // 1 · gancho
 S.push(`<img class="bg" src="fundos/bg-1.jpg">
  <img class="a" src="${logoE}" style="left:540px;top:205px;width:330px;transform:translateX(-50%);opacity:.92;mix-blend-mode:multiply;filter:blur(.3px)">
  <div class="a" style="left:0;right:0;bottom:0;height:560px;background:linear-gradient(transparent,rgba(12,9,8,.82) 55%)"></div>
- <div class="a mono claro" style="right:60px;top:54px;font-size:15px;opacity:.85">CENÁRIO ILUSTRATIVO</div>
+ <div class="a mono claro" style="right:60px;top:54px;font-size:15px;opacity:.85">IMAGEM ILUSTRATIVA</div>
  <div class="a claro" style="left:60px;right:60px;bottom:150px"><div class="mono" style="font-size:20px;margin-bottom:18px">PARA. OLHA ISSO.</div>
   <div class="tit" style="font-size:82px">E se a LU.RICOS<br>tivesse uma <em style="color:#ff3355">vitrine</em>?</div></div>
  <div class="a mono claro" style="left:60px;bottom:70px;font-weight:500;font-size:20px">ARRASTA PRA CHEGAR PERTO →</div>`);
@@ -50,7 +50,7 @@ S.push(`<img class="bg" src="fundos/bg-9.jpg">
  <div class="a prox">chega mais<br>perto →</div>`);
 // 3–8 · nichos
 N.forEach(([n,nome,fatos,frase,tom,prox],k)=>S.push(`<img class="bg" src="fundos/bg-${k+3}.jpg">${cab(tom,k+3)}
- <div class="a ${tom}" style="left:60px;right:60px;top:150px"><div class="tit ${[1,4].includes(k)?'sobre-vermelho':''}">${frase}</div></div>
+ <div class="a ${tom}" style="left:60px;right:60px;top:150px"><div class="tit sobre-vermelho">${frase}</div></div>
  <div class="a placa"><div class="n">Nº ${n}</div><div class="nome">${nome}</div><div class="mono">${fatos}</div></div>
  <div class="a prox">${prox}</div>`));
 // 9 · escolha
@@ -59,7 +59,7 @@ S.push(`<img class="bg" src="fundos/bg-9.jpg">${cab('escuro',9)}
  ${NI.map(([x,y],i)=>`<div class="a etq" style="left:${(x+202)*k}px;top:${y*k-38}px">0${i+1}</div>`).join('')}
  <div class="a escuro" style="left:0;right:0;bottom:0;height:280px;background:linear-gradient(transparent,rgba(239,232,218,.97) 30%)"></div>
  <div class="a escuro" style="left:60px;right:60px;bottom:66px"><div class="tit" style="font-size:60px">Qual desses ficaria<br>na <em>sua</em> vitrine?</div>
-  <div class="mono" style="margin-top:14px">COMENTA O NÚMERO · PREÇOS NA LEGENDA<br><span style="opacity:.7">CENÁRIO ILUSTRATIVO · RELÓGIOS EM FOTO REAL</span></div></div>`);
+  <div class="mono" style="margin-top:14px">COMENTA O NÚMERO · PREÇOS NA LEGENDA<br><span style="opacity:.7">IMAGENS ILUSTRATIVAS FEITAS A PARTIR DAS FOTOS REAIS</span></div></div>`);
 const n=+(new URLSearchParams(location.search).get('n')||0);
 document.getElementById('out').innerHTML=(n?[S[n-1]]:S).map(x=>`<div class="s">${x}</div>`).join('');
 document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode()))).then(()=>document.body.dataset.ok=1);

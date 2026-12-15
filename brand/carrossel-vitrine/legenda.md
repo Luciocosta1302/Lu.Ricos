@@ -1,7 +1,10 @@
 # Carrossel "A vitrine da LU.RICOS" — legenda e roteiro
 
-Cenário feito por IA (Nano Banana 3), no jeito das vitrines de referência do dono (nichos da Gucci, painel da Rolex, balcão da Longines).
-Os relógios são **recortes das fotos reais** retocadas, colados nas almofadas (`compoe.py`). Nenhuma peça foi redesenhada pela IA.
+Versão 2 (o dono achou a v1 estranha: relógio pequeno numa almofada larga, sem abraçar).
+- **Nichos:** feitos pela IA (Nano Banana 3), cada um com a **foto real do relógio como referência**, todos no mesmo nicho vermelho e com a almofada alta das caixas da loja (`ia/`). A pulseira abraça a almofada.
+- **Conferência:** cada mostrador foi comparado lado a lado com a foto real, e ficou a versão mais fiel (`ia/*-a|b.jpg`).
+- **Montagem:** `monta.py` faz o close de cada nicho, a parede e a fachada a partir das mesmas imagens, para manter o padrão.
+- **Rótulo:** "Imagem ilustrativa" em todos os slides.
 O Ciloa Rosé está fora até ter foto nova.
 
 ## Roteiro de gancho (cada slide puxa o próximo)
@@ -28,7 +31,7 @@ Montei a minha, só com os relógios femininos que estão aqui na loja agora:
 05 · Casio Digital Prateado — R$ 149,90
 06 · 21 Design Retangular — R$ 119,90
 
-O cenário é ilustrativo, mas os relógios são as fotos reais das peças. Tem uma unidade de cada.
+As imagens são ilustrativas, feitas a partir das fotos reais das peças. Tem uma unidade de cada.
 
 📍 Entrega em Marabá em até 2 dias úteis
 💳 Pix ou cartão, com opção de parcelar
