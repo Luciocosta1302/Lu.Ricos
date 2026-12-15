@@ -19,16 +19,17 @@ body{background:#111}
 <div id="out"></div>
 <script>
 const R='../../assets/img/relogios/';
-// [foto, posição do recorte, frase 1, frase 2]
+// [foto, posição do recorte, frase 1, frase 2] — fotos de lado (3/4), preferência do dono: compõe melhor e deixa espaço pro texto
 const S=[
- ['sg-boxy-bicolor-01','50% 50%','Bom dia!','Relógios femininos disponíveis hoje'],
- ['sg-mini-belle-gold-01','50% 50%','Disponível hoje!','Mini Belle Gold'],
- ['sg-mini-belle-silver-01','50% 50%','Disponível hoje!','Mini Belle Silver'],
- ['sg-vintage-amber-01','50% 50%','Disponível hoje!','Vintage Amber'],
+ ['sg-mini-belle-silver-03','50% 50%','Bom dia!','Relógios femininos disponíveis hoje'],
+ ['sg-boxy-bicolor-02','50% 50%','Disponível hoje!','Boxy Bicolor'],
+ ['sg-mini-belle-gold-02','50% 50%','Disponível hoje!','Mini Belle Gold'],
+ ['sg-mini-belle-silver-02','45% 50%','Disponível hoje!','Mini Belle Silver'],
+ ['sg-vintage-amber-02','55% 50%','Disponível hoje!','Vintage Amber'],
  ['casio-digital-prateado-02','50% 50%','Disponível hoje!','Casio Digital Feminino'],
- ['rose-real-03','50% 50%','Disponível hoje!','Ciloa Rosé'],
- ['design21-real-02','50% 50%','Disponível hoje!','21 Design Retangular'],
- ['sg-boxy-bicolor-02','40% 50%','Qual é o seu?','Relógios femininos'],
+ ['rose-real-01','55% 50%','Disponível hoje!','Ciloa Rosé'],
+ ['design21-real-01','55% 50%','Disponível hoje!','21 Design Retangular'],
+ ['sg-vintage-amber-03','55% 50%','Qual é o seu?','Relógios femininos'],
 ];
 const n=+(new URLSearchParams(location.search).get('n')||0);
 const lista=n?[S[n-1]]:S;

@@ -50,6 +50,12 @@ O dono gosta de design **com narrativa e personalidade**. Um "clean" corporativo
    - sem urgência falsa;
    - nada de logotipo nem personagem de filme de verdade (só a linguagem do pôster);
    - fatos só os do site.
+8. **Stories do dia a dia (regra do dono, 15/12):**
+   - foto real em tela cheia, de **lado (3/4)**, não de frente: compõe melhor e deixa espaço para o texto;
+   - logo LU.RICOS grande em cima (cerca de 620 px de largura em 1080);
+   - só uma ou duas frases curtas em Archivo condensada ("Disponível hoje!", "Bom dia!");
+   - foto retocada com `scripts/realce-foto.py`, **sem vinheta** (ele acha que parece sujeira);
+   - modelo pronto: `brand/stories-femininos/stories.html`.
 
 ## Modelos prontos
 
