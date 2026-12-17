@@ -108,3 +108,15 @@ Na LU.RICOS, o formato serve pra ensinar algo que gera confiança na loja: "como
 - `render3.cjs` grava o vídeo (`node render3.cjs`, ou `node render3.cjs prova 1.5 10` só para quadros de teste).
 - `audio3.py` junta a narração (`voz3/`) com os efeitos sintetizados. `fx_houston3.py` aplica o glitch na voz.
 - Os tempos de cada palavra vêm da ElevenLabs (`words` em `creative_get_flow_run_status`).
+
+## Vídeo explicativo pede outro ritmo (lição do dono, 17/12/2026)
+A v1 do "qual relógio usar em cada ocasião" foi recusada. Ela tinha 6 ocasiões em 34 s, a voz acelerada a 1,12× e um whoosh em todo corte. O dono disse: "só tá jogando informações sem desenvolvê-las" e "você só presta atenção no whoosh".
+
+A referência que ele mandou (criador explicando relógio para cada ocasião) tem 77 s para 3 ocasiões, cerca de 25 s cada, e só 4 cortes. Ela usa o título da seção fixo, a legenda uma palavra por vez e o relógio aparecendo quando é citado. Nenhum efeito sonoro.
+
+- **Escolha o ritmo pelo tipo de vídeo.** Conteúdo para aprender (moda, guia, "como escolher") fala na velocidade normal e explica o contexto antes de mostrar o produto.
+  - Cada item fica de 10 a 25 s na tela.
+  - Corte rápido e voz acelerada ficam para curiosidade e humor.
+- **Efeito sonoro com parcimônia.** Nunca um whoosh em cada corte. Em vídeo explicativo, o som é só a voz e uma música calma que abaixa sob a fala.
+- **O gancho dos 3 primeiros segundos continua valendo:** frase na tela e voz desde o 1º quadro. Depois dele, o ritmo pode desacelerar.
+- **Modelo:** `brand/reels-ocasiao/video2.html`.
