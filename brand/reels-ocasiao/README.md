@@ -17,3 +17,10 @@
 | Rolê | Pulseira integrada | Pablo Raez Esmeralda |
 | Fim de semana | Cronógrafo | Pablo Raez Cronógrafo |
 | Ser lembrado | Formato barril | Pablo Raez Barril |
+
+## Versão 2 (pedido do dono, 17/12): ritmo explicativo
+O dono achou a v1 acelerada demais, com "whoosh" em todo corte e informação jogada sem explicar. A v2 segue o vídeo de referência que ele mandou, de um criador que explica relógio para cada ocasião:
+- **Voz:** velocidade normal (`voz/narracao-v2.mp3`), roteiro explicando cada ocasião, ~86 s.
+- **Tela:** título da seção fixo em cima, legenda uma palavra por vez, e a foto real do relógio entrando num cartão quando ele é citado.
+- **Som:** **nenhum efeito sonoro**, só a voz e uma música calma (`musica-v2.mp3`) que abaixa sob a fala.
+- **Montagem:** `node render2.cjs` grava o vídeo a partir do `video2.html`, depois a mixagem gera `reels-ocasiao-v2.mp4`.
