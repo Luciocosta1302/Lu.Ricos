@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Ano novo, relógio novo — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Martian+Mono:wght@500&display=block">
+<style>
+/* Carrossel de Ano Novo (referência: Flora Pura, 17/12/2026): capa em grade de calendário, slides de selo e fecho "2027 pede…".
+   Cores da marca (vermelho, creme, grafite), fonte da logo (Archivo), sem serifa fina. Relógios: recortes das fotos reais. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Archivo,sans-serif}
+:root{--v:#cc2744;--c:#efe8da;--g:#2a2722;--b:#f6f1e7}
+.grade{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;background:var(--b)}
+.t{position:relative;overflow:hidden}
+.t.v{background:var(--v)}.t.c{background:var(--c)}.t.g{background:var(--g)}
+.t img.r,.in img.r{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.num{position:absolute;font:900 64px/1 Archivo;font-stretch:90%}
+.circ{position:absolute;width:86px;height:86px;border-radius:50%;border:4px solid currentColor;display:flex;align-items:center;justify-content:center;font:900 44px/1 Archivo}
+.tit{font-weight:900;font-stretch:76%;line-height:.92;letter-spacing:-.01em}
+.adesivo{position:absolute;background:var(--b);color:var(--v);border-radius:18px;padding:16px 22px;font:800 30px/1.08 Archivo;font-stretch:88%;box-shadow:0 8px 18px rgba(0,0,0,.25);text-align:center}
+.logo{display:block}
+/* selo com borda picotada */
+.selo{position:absolute;left:70px;right:70px;top:90px;bottom:90px}
+.selo .borda{position:absolute;inset:0;background:var(--b);
+  -webkit-mask:radial-gradient(circle 15px,#0000 97%,#000) -20px -20px/40px 40px round;mask:radial-gradient(circle 15px,#0000 97%,#000) -20px -20px/40px 40px round}
+.selo .in{position:absolute;inset:30px;overflow:hidden}
+</style></head><body><div id="out"></div>
+<script>
+const R='../recortes-png/', F='../carrossel-femininos/panorama/rec/', M='../reels-ocasiao/rec/', L='../logo-lu-ricos-';
+const rel=(src,h,y=50,x=50,rot=0)=>`<img class="r" src="${src}" style="height:${h}px;left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${rot}deg)">`;
+const S=[];
+// 1 · capa em grade de calendário
+S.push(`<div class="grade">
+ <div class="t g">${rel(R+'serrilhado.png',520,52)}</div>
+ <div class="t c"><img class="logo" src="${L}grafite.png" style="position:absolute;left:50%;top:50%;width:250px;transform:translate(-50%,-50%)"></div>
+ <div class="t v">${rel(F+'gold.png',560,50)}</div>
+ <div class="t v"><div class="num" style="left:34px;top:28px;color:var(--b)">31</div>${rel(F+'amber.png',520,62,58)}</div>
+ <div class="t c"><div class="circ" style="right:26px;top:24px;color:var(--v)">01</div>
+   <div class="tit" style="position:absolute;left:30px;right:20px;top:118px;font-size:76px;font-stretch:68%;color:var(--g)">Ano novo, <span style="color:var(--v)">relógio</span> novo!</div></div>
+ <div class="t g">${rel(R+'riviera.png',420,52)}</div>
+ <div class="t c"><div class="num" style="left:34px;top:28px;color:var(--g)">07</div>${rel(F+'boxy.png',560,58,56)}</div>
+ <div class="t v"><div class="num" style="left:34px;top:28px;color:var(--b)">08</div>${rel(M+'5.png',470,58,56)}</div>
+ <div class="t g">${rel(R+'esmeralda.png',520,52)}</div>
+</div>
+<div class="adesivo" style="left:600px;top:810px;transform:rotate(-7deg)">Qual vai marcar<br>o seu 2027?</div>`);
+// 2 · selo grafite (ele)
+S.push(`<div style="position:absolute;inset:0;background:var(--g)"></div>
+<div class="selo"><div class="borda"></div><div class="in" style="background:var(--g)">
+ <img src="${L}branca.png" style="position:absolute;left:50%;top:60px;width:260px;transform:translateX(-50%)">
+ <div class="tit" style="position:absolute;left:40px;right:40px;top:150px;text-align:center;font-size:96px;color:var(--b)">Pra entrar no ano <span style="color:#ff3355">marcando presença</span></div>
+ ${rel(M+'5.png',700,70,23,-6)}${rel(R+'esmeralda.png',760,72,77,6)}${rel(R+'riviera.png',650,68,50,0)}
+</div></div>`);
+// 3 · selo vermelho (ela)
+S.push(`<div style="position:absolute;inset:0;background:var(--v)"></div>
+<div class="selo"><div class="borda"></div><div class="in" style="background:var(--v)">
+ <img src="logo-branca-ponto-grafite.png" style="position:absolute;left:50%;top:60px;width:260px;transform:translateX(-50%)">
+ <div class="tit" style="position:absolute;left:40px;right:40px;top:150px;text-align:center;font-size:96px;color:var(--b)">Pra começar uma <span style="color:var(--g)">nova fase</span></div>
+ ${rel(F+'amber.png',780,70,17,-7)}${rel(F+'casio.png',470,76,83,7)}${rel(F+'gold.png',830,68,39,-2)}${rel(F+'boxy.png',830,70,62,3)}
+</div></div>`);
+// 4 · fecho
+S.push(`<div class="grade" style="background:rgba(246,241,231,.55)">
+ <div class="t v"></div><div class="t v"><img src="logo-branca-ponto-grafite.png" style="position:absolute;left:50%;top:50%;width:230px;transform:translate(-50%,-50%)"></div><div class="t v"></div>
+ <div class="t v"><div class="num" style="left:34px;top:28px;color:var(--b)">31</div></div>
+ <div class="t c"><div class="circ" style="right:26px;top:24px;color:var(--v)">01</div>
+   <div class="tit" style="position:absolute;left:30px;right:20px;top:118px;font-size:76px;font-stretch:68%;color:var(--v)">2027 pede um relógio novo</div></div>
+ <div class="t v"></div>
+ <div class="t v"><div class="num" style="left:34px;top:28px;color:var(--b)">07</div></div>
+ <div class="t v"><div class="num" style="left:34px;top:28px;color:var(--b)">08</div></div>
+ <div class="t v"></div>
+</div>
+<div class="adesivo" style="left:620px;top:820px;transform:rotate(-7deg)">Escolha o seu<br>na LU.RICOS</div>
+<div style="position:absolute;left:0;right:0;bottom:60px;text-align:center;font:500 22px 'Martian Mono',monospace;letter-spacing:.12em;color:var(--b)">MARABÁ · LINK NA BIO</div>`);
+const n=+(new URLSearchParams(location.search).get('n')||0);
+document.getElementById('out').innerHTML=(n?[S[n-1]]:S).map(x=>`<div class="s">${x}</div>`).join('');
+Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.fonts.ready).then(()=>document.body.dataset.ok=1);
+</script></body></html>
