@@ -120,3 +120,7 @@ A referência que ele mandou (criador explicando relógio para cada ocasião) te
 - **Efeito sonoro com parcimônia.** Nunca um whoosh em cada corte. Em vídeo explicativo, o som é só a voz e uma música calma que abaixa sob a fala.
 - **O gancho dos 3 primeiros segundos continua valendo:** frase na tela e voz desde o 1º quadro. Depois dele, o ritmo pode desacelerar.
 - **Modelo:** `brand/reels-ocasiao/video2.html`.
+- **Ajuste do dono na v2 (17/12): "a fala está muito lenta, dê animação… sempre lembre disso!"** O equilíbrio certo:
+  - **Voz:** animada e com energia (`eleven_v4` com `[excited]` no gancho e no fecho, `[warmly]` na explicação). Pode acelerar de leve (até 1,05–1,08×), nunca arrastada e nunca a 1,12× atropelando.
+  - **Começo dinâmico (0–5 s):** cortes rápidos (0,6–1 s) entre as cenas e as fotos reais, com zoom de entrada e o título entrando palavra por palavra. Depois disso, o ritmo de explicação.
+  - **Continua sem efeito sonoro em todo corte.**
