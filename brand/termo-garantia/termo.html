@@ -1,0 +1,104 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Termo de garantia — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@500&display=block">
+<style>
+/* Termo de garantia contratual de 12 meses (CDC, art. 50). A4, impressão em branco.
+   Os campos com data-campo viram campos preenchíveis no PDF (scripts em gera-pdf.cjs / campos.py). */
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--v:#cc2744;--g:#1d1b18;--c:#6b655b;--l:#d9d2c3}
+html,body{width:210mm;background:#fff}
+body{font-family:Archivo,sans-serif;color:var(--g);font-size:10.2pt;line-height:1.33}
+.pg{position:relative;width:210mm;height:297mm;padding:13mm 15mm 11mm;overflow:hidden}
+.faixa{position:absolute;left:0;right:0;top:0;height:5mm;background:repeating-linear-gradient(-45deg,var(--v) 0 9px,#fff 9px 13px,var(--g) 13px 22px,#fff 22px 26px)}
+.faixa.b{top:auto;bottom:0}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.2pt solid var(--g);padding-bottom:4mm;margin-top:3mm}
+header img{width:46mm;display:block;margin-bottom:3mm}
+h1{font-weight:900;font-size:30pt;line-height:.9;letter-spacing:-.01em}
+h1 span{color:var(--v)}
+.mono{font-family:'Martian Mono',monospace;font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.num{text-align:right}
+.num .campo{width:30mm;margin-top:1.5mm}
+.selo12{display:inline-flex;align-items:baseline;gap:1.5mm;background:var(--v);color:#fff;padding:1.6mm 3mm;font-weight:900;font-size:12pt;margin-bottom:2.5mm}
+.selo12 b{font-size:20pt}
+.dados{display:grid;grid-template-columns:1.35fr 1fr;gap:3.2mm 6mm;margin:4mm 0 3mm;padding:3.4mm 4.5mm;border:1pt solid var(--l);background:#faf8f3}
+.dados label{display:block}
+.campo{display:block;height:7mm;border-bottom:1pt solid var(--g)}
+h2{font-weight:900;font-size:12.2pt;margin:3mm 0 1.2mm;display:flex;align-items:center;gap:2.5mm}
+h2 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border-radius:50%;background:var(--g);color:#fff;font-size:8.5pt}
+h2.sim i{background:var(--v)}
+ul{list-style:none}
+li{position:relative;padding-left:4.5mm;margin:.7mm 0}
+li:before{content:"";position:absolute;left:.6mm;top:2.1mm;width:1.8mm;height:1.8mm;background:var(--v)}
+.nao li:before{background:none;border:1pt solid var(--g);width:1.4mm;height:1.4mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+p{margin:.8mm 0}
+.lei{font-size:8.6pt;color:var(--c);margin-top:3mm;border-left:2pt solid var(--v);padding-left:3mm}
+.local{margin-top:5mm;display:flex;align-items:flex-end;gap:2.5mm}
+.ass{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:6mm}
+.ass .campo{height:9mm}
+.ass .mono{margin-top:1.5mm;text-align:center}
+footer{position:absolute;left:15mm;right:15mm;bottom:9mm;display:flex;justify-content:space-between;gap:6mm;align-items:center;border-top:1pt solid var(--l);padding-top:2.5mm}
+footer b{font-weight:800;font-size:9.5pt}
+footer div{white-space:nowrap}
+footer .mono{font-size:6.6pt;letter-spacing:.1em}
+</style></head><body><div class="pg">
+<div class="faixa"></div>
+<header>
+ <div><img src="../logo-lu-ricos-grafite.png" alt="LU.RICOS"><h1>Termo de<br><span>garantia</span></h1></div>
+ <div class="num"><div class="selo12"><b>12</b> meses</div><div class="mono">Termo nº</div><span class="campo" data-campo="numero"></span></div>
+</header>
+
+<div class="dados">
+ <label><span class="mono">Cliente</span><span class="campo" data-campo="cliente"></span></label>
+ <label><span class="mono">Telefone</span><span class="campo" data-campo="telefone"></span></label>
+ <label><span class="mono">Relógio (marca e modelo)</span><span class="campo" data-campo="relogio"></span></label>
+ <label><span class="mono">Código / nº de série</span><span class="campo" data-campo="codigo"></span></label>
+ <label><span class="mono">Data da compra</span><span class="campo" data-campo="data_compra"></span></label>
+ <label><span class="mono">Garantia válida até</span><span class="campo" data-campo="valida_ate"></span></label>
+</div>
+
+<h2><i>1</i>Prazo</h2>
+<p>A LU.RICOS garante o relógio descrito acima por <b>12 meses a partir da data da compra</b>, contra defeitos de fabricação. Esta garantia é complementar à garantia legal do Código de Defesa do Consumidor.</p>
+
+<div class="cols">
+ <div><h2 class="sim"><i>✓</i>O que está coberto</h2>
+ <ul>
+  <li>Defeito de fabricação na máquina (mecanismo).</li>
+  <li>Ponteiros, coroa, botões e calendário que deixem de funcionar sem causa externa.</li>
+  <li>Relógio que pare, atrase ou adiante fora do normal sem ter sofrido queda, batida ou umidade.</li>
+ </ul></div>
+ <div class="nao"><h2><i>✕</i>O que não está coberto</h2>
+ <ul>
+  <li>Queda, batida, amassado, vidro trincado ou quebrado.</li>
+  <li>Entrada de água ou umidade além da resistência informada para o modelo.</li>
+  <li>Desgaste natural: riscos, pulseira, fecho, couro e banho de cor.</li>
+  <li>Fim da carga da bateria (desgaste natural).</li>
+  <li>Relógio aberto, consertado ou ajustado por terceiros.</li>
+  <li>Mau uso, produtos químicos, calor excessivo, ímãs, perda ou roubo.</li>
+ </ul></div>
+</div>
+
+<h2><i>2</i>Como usar a garantia</h2>
+<ul>
+ <li>Chame a LU.RICOS no WhatsApp <b>(94) 98137-1647</b> e conte o que aconteceu.</li>
+ <li>Entregue o relógio junto com este termo ou o comprovante de compra.</li>
+ <li>O relógio será avaliado e, se o defeito estiver coberto, consertado <b>sem custo em até 30 dias</b>.</li>
+ <li>Se não for possível consertar nesse prazo, você escolhe: <b>troca por um produto igual</b>, <b>devolução do valor pago</b> ou <b>abatimento proporcional do preço</b>.</li>
+</ul>
+
+<p class="lei">Garantia contratual conferida por termo escrito, complementar à legal (Código de Defesa do Consumidor, arts. 18, 26 e 50). Guarde este termo junto com o comprovante de compra.</p>
+
+<div class="local"><span class="mono">Local e data</span> <b>Marabá – PA,</b> <span class="campo" data-campo="local_data" style="display:inline-block;width:52mm;height:6mm;vertical-align:bottom"></span></div>
+<div class="ass">
+ <div><span class="campo" data-campo="ass_loja"></span><div class="mono">LU.RICOS · vendedor</div></div>
+ <div><span class="campo" data-campo="ass_cliente"></span><div class="mono">Cliente</div></div>
+</div>
+
+<footer>
+ <div><b>LU.RICOS</b> <span class="mono">· Marabá – PA</span></div>
+ <div class="mono">WhatsApp (94) 98137-1647 · @lu.ricos · storeluricos.netlify.app</div>
+</footer>
+<div class="faixa b"></div>
+</div>
+<script>document.fonts.ready.then(()=>document.body.dataset.ok=1)</script>
+</body></html>
