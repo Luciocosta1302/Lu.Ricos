@@ -9,15 +9,16 @@ from pypdf.generic import (ArrayObject, BooleanObject, DictionaryObject, FloatOb
 
 D = Path(__file__).parent
 w = PdfWriter(clone_from=PdfReader(D / 'termo-base.pdf'))
-page = w.pages[0]
-H = float(page.mediabox.height)
+H = float(w.pages[0].mediabox.height)
 campos = [c for c in json.loads((D / 'campos.json').read_text()) if not c['nome'].startswith('ass_')]
 
 fonte = DictionaryObject({NameObject('/Type'): NameObject('/Font'), NameObject('/Subtype'): NameObject('/Type1'),
                           NameObject('/BaseFont'): NameObject('/Helvetica'), NameObject('/Encoding'): NameObject('/WinAnsiEncoding')})
 fonte_ref = w._add_object(fonte)
-fields, annots = ArrayObject(), page.get('/Annots') or ArrayObject()
+fields = ArrayObject()
 for c in campos:
+    page = w.pages[c.get('pagina', 0)]
+    annots = page.get('/Annots') or ArrayObject()
     x0, y1 = c['x'], H - c['y']            # topo do campo
     y0 = H - (c['y'] + c['h'])              # base (linha)
     rect = ArrayObject([FloatObject(x0), FloatObject(y0 + 1), FloatObject(x0 + c['w']), FloatObject(y1 + 2)])
@@ -30,7 +31,7 @@ for c in campos:
     })
     ref = w._add_object(f)
     fields.append(ref); annots.append(ref)
-page[NameObject('/Annots')] = annots
+    page[NameObject('/Annots')] = annots
 w._root_object[NameObject('/AcroForm')] = DictionaryObject({
     NameObject('/Fields'): fields, NameObject('/NeedAppearances'): BooleanObject(True),
     NameObject('/DA'): TextStringObject('/Helv 11 Tf 0 g'),

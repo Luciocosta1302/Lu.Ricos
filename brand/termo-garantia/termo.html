@@ -1,94 +1,130 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Termo de garantia — LU.RICOS</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@500&display=block">
 <style>
-/* Termo de garantia contratual de 12 meses (CDC, art. 50). A4, impressão em branco.
-   Os campos com data-campo viram campos preenchíveis no PDF (scripts em gera-pdf.cjs / campos.py). */
+/* Termo de garantia contratual de 12 meses — segue o art. 50, parágrafo único, do CDC:
+   padronizado; diz em que consiste a garantia, a forma, o prazo, o lugar e os ônus do consumidor;
+   é entregue preenchido no ato da venda e acompanhado de instruções de uso em linguagem simples, com ilustrações (pág. 2).
+   Os elementos com data-campo viram campos preenchíveis no PDF (gera-pdf.cjs + campos.py).
+   NÃO salvar no repositório uma versão preenchida (CPF/endereço/dados de cliente): o repositório é público. */
 @page{size:A4;margin:0}
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--v:#cc2744;--g:#1d1b18;--c:#6b655b;--l:#d9d2c3}
+:root{--v:#cc2744;--g:#1d1b18;--c:#6b655b;--l:#d9d2c3;--f:#faf8f3}
 html,body{width:210mm;background:#fff}
-body{font-family:Archivo,sans-serif;color:var(--g);font-size:10.2pt;line-height:1.33}
-.pg{position:relative;width:210mm;height:297mm;padding:13mm 15mm 11mm;overflow:hidden}
-.faixa{position:absolute;left:0;right:0;top:0;height:5mm;background:repeating-linear-gradient(-45deg,var(--v) 0 9px,#fff 9px 13px,var(--g) 13px 22px,#fff 22px 26px)}
+body{font-family:Archivo,sans-serif;color:var(--g);font-size:9.3pt;line-height:1.28}
+.pg{position:relative;width:210mm;height:297mm;padding:11mm 14mm 10mm;overflow:hidden;page-break-after:always}
+.faixa{position:absolute;left:0;right:0;top:0;height:4.5mm;background:repeating-linear-gradient(-45deg,var(--v) 0 9px,#fff 9px 13px,var(--g) 13px 22px,#fff 22px 26px)}
 .faixa.b{top:auto;bottom:0}
-header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.2pt solid var(--g);padding-bottom:4mm;margin-top:3mm}
-header img{width:46mm;display:block;margin-bottom:3mm}
-h1{font-weight:900;font-size:30pt;line-height:.9;letter-spacing:-.01em}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.2pt solid var(--g);padding-bottom:2.6mm;margin-top:2mm}
+header img{width:40mm;display:block;margin-bottom:2.5mm}
+h1{font-weight:900;font-size:27pt;line-height:.9;letter-spacing:-.01em}
 h1 span{color:var(--v)}
-.mono{font-family:'Martian Mono',monospace;font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.mono{font-family:'Martian Mono',monospace;font-size:6.6pt;letter-spacing:.13em;text-transform:uppercase;color:var(--c)}
 .num{text-align:right}
-.num .campo{width:30mm;margin-top:1.5mm}
-.selo12{display:inline-flex;align-items:baseline;gap:1.5mm;background:var(--v);color:#fff;padding:1.6mm 3mm;font-weight:900;font-size:12pt;margin-bottom:2.5mm}
-.selo12 b{font-size:20pt}
-.dados{display:grid;grid-template-columns:1.35fr 1fr;gap:3.2mm 6mm;margin:4mm 0 3mm;padding:3.4mm 4.5mm;border:1pt solid var(--l);background:#faf8f3}
+.num .campo{width:30mm;margin-top:1mm;margin-left:auto}
+.selo12{display:inline-flex;align-items:baseline;gap:1.5mm;background:var(--v);color:#fff;padding:1.4mm 3mm;font-weight:900;font-size:11pt;margin-bottom:2mm}
+.selo12 b{font-size:18pt}
+.campo{display:block;height:5.6mm;border-bottom:1pt solid var(--g)}
+.forn{display:grid;grid-template-columns:1fr 1.25fr 2.2fr;gap:4mm;margin-top:2.6mm;align-items:end}
+.forn .fixo{font-weight:800;font-size:9.5pt;height:5.6mm;display:flex;align-items:flex-end;border-bottom:1pt solid var(--l)}
+.dados{display:grid;grid-template-columns:1.35fr 1fr;gap:1.6mm 6mm;margin:3mm 0 1.6mm;padding:2.4mm 4mm;border:1pt solid var(--l);background:var(--f)}
 .dados label{display:block}
-.campo{display:block;height:7mm;border-bottom:1pt solid var(--g)}
-h2{font-weight:900;font-size:12.2pt;margin:3mm 0 1.2mm;display:flex;align-items:center;gap:2.5mm}
-h2 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border-radius:50%;background:var(--g);color:#fff;font-size:8.5pt}
+h2{font-weight:900;font-size:11pt;margin:2mm 0 .7mm;display:flex;align-items:center;gap:2.3mm}
+h2 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:5.6mm;height:5.6mm;border-radius:50%;background:var(--g);color:#fff;font-size:8pt;flex:none}
 h2.sim i{background:var(--v)}
 ul{list-style:none}
-li{position:relative;padding-left:4.5mm;margin:.7mm 0}
-li:before{content:"";position:absolute;left:.6mm;top:2.1mm;width:1.8mm;height:1.8mm;background:var(--v)}
-.nao li:before{background:none;border:1pt solid var(--g);width:1.4mm;height:1.4mm}
+li{position:relative;padding-left:4.3mm;margin:.3mm 0}
+li:before{content:"";position:absolute;left:.6mm;top:1.9mm;width:1.7mm;height:1.7mm;background:var(--v)}
+.nao li:before{background:none;border:1pt solid var(--g);width:1.3mm;height:1.3mm}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
-p{margin:.8mm 0}
-.lei{font-size:8.6pt;color:var(--c);margin-top:3mm;border-left:2pt solid var(--v);padding-left:3mm}
-.local{margin-top:5mm;display:flex;align-items:flex-end;gap:2.5mm}
-.ass{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:6mm}
-.ass .campo{height:9mm}
-.ass .mono{margin-top:1.5mm;text-align:center}
-footer{position:absolute;left:15mm;right:15mm;bottom:9mm;display:flex;justify-content:space-between;gap:6mm;align-items:center;border-top:1pt solid var(--l);padding-top:2.5mm}
-footer b{font-weight:800;font-size:9.5pt}
+p{margin:.6mm 0}
+.obs{font-size:8.6pt;margin-top:1.2mm;font-style:italic}
+.lei{font-size:7.6pt;color:var(--c);margin-top:1.8mm;border-left:2pt solid var(--v);padding-left:3mm}
+.local{margin-top:3mm;display:flex;align-items:flex-end;gap:2.5mm}
+.ass{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:4mm}
+.ass .campo{height:7.5mm}
+.ass .mono{margin-top:1.3mm;text-align:center}
+footer{position:absolute;left:14mm;right:14mm;bottom:7.5mm;display:flex;justify-content:space-between;align-items:center;gap:6mm;border-top:1pt solid var(--l);padding-top:2.2mm}
+footer b{font-weight:800;font-size:9pt}
 footer div{white-space:nowrap}
-footer .mono{font-size:6.6pt;letter-spacing:.1em}
-</style></head><body><div class="pg">
+footer .mono{font-size:6.3pt;letter-spacing:.1em}
+/* página 2 — manual de uso */
+.p2 h1{font-size:24pt}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm 7mm;margin-top:4mm}
+.card{border:1pt solid var(--l);background:var(--f);padding:3.5mm 4mm}
+.card h3{font-weight:900;font-size:11.5pt;margin-bottom:1.6mm;display:flex;align-items:center;gap:2mm}
+.card h3 span{color:var(--v)}
+.card svg{display:block;margin:1mm auto 2mm}
+.agua{width:100%;border-collapse:collapse;font-size:8.8pt;margin-top:1mm}
+.agua td{padding:1.4mm 1.5mm;border-bottom:1pt solid var(--l);vertical-align:top}
+.agua td:first-child{font-weight:800;white-space:nowrap}
+.ok{color:#2f7a3b;font-weight:800}.no{color:var(--v);font-weight:800}
+.full{grid-column:1/-1}
+</style></head><body>
+
+<!-- PÁGINA 1 — TERMO -->
+<div class="pg">
 <div class="faixa"></div>
 <header>
  <div><img src="../logo-lu-ricos-grafite.png" alt="LU.RICOS"><h1>Termo de<br><span>garantia</span></h1></div>
  <div class="num"><div class="selo12"><b>12</b> meses</div><div class="mono">Termo nº</div><span class="campo" data-campo="numero"></span></div>
 </header>
 
+<div class="forn">
+ <label><span class="mono">Fornecedor</span><span class="fixo">LU.RICOS</span></label>
+ <label><span class="mono">CNPJ / CPF</span><span class="campo" data-campo="forn_doc"></span></label>
+ <label><span class="mono">Endereço para atendimento</span><span class="campo" data-campo="forn_endereco"></span></label>
+</div>
+
 <div class="dados">
  <label><span class="mono">Cliente</span><span class="campo" data-campo="cliente"></span></label>
  <label><span class="mono">Telefone</span><span class="campo" data-campo="telefone"></span></label>
  <label><span class="mono">Relógio (marca e modelo)</span><span class="campo" data-campo="relogio"></span></label>
  <label><span class="mono">Código / nº de série</span><span class="campo" data-campo="codigo"></span></label>
- <label><span class="mono">Data da compra</span><span class="campo" data-campo="data_compra"></span></label>
- <label><span class="mono">Garantia válida até</span><span class="campo" data-campo="valida_ate"></span></label>
+ <label><span class="mono">Resistência à água deste modelo</span><span class="campo" data-campo="resistencia"></span></label>
+ <label><span class="mono">Nota fiscal ou comprovante nº</span><span class="campo" data-campo="comprovante"></span></label>
+ <label><span class="mono">Data da compra (entrega)</span><span class="campo" data-campo="data_compra"></span></label>
+ <label><span class="mono">Esta garantia vale até</span><span class="campo" data-campo="valida_ate"></span></label>
 </div>
 
-<h2><i>1</i>Prazo</h2>
-<p>A LU.RICOS garante o relógio descrito acima por <b>12 meses a partir da data da compra</b>, contra defeitos de fabricação. Esta garantia é complementar à garantia legal do Código de Defesa do Consumidor.</p>
+<h2><i>1</i>Em que consiste e qual o prazo</h2>
+<p>A LU.RICOS garante o relógio descrito acima contra <b>defeitos de fabricação</b> por <b>12 meses contados da data da compra</b>. Esta garantia é <b>somada</b> à garantia legal: quando ela terminar, você ainda tem os <b>90 dias</b> da garantia prevista no Código de Defesa do Consumidor.</p>
 
 <div class="cols">
  <div><h2 class="sim"><i>✓</i>O que está coberto</h2>
  <ul>
   <li>Defeito de fabricação na máquina (mecanismo).</li>
-  <li>Ponteiros, coroa, botões e calendário que deixem de funcionar sem causa externa.</li>
+  <li>Ponteiros, coroa, botões, calendário e cronógrafo que deixem de funcionar sem causa externa.</li>
   <li>Relógio que pare, atrase ou adiante fora do normal sem ter sofrido queda, batida ou umidade.</li>
  </ul></div>
- <div class="nao"><h2><i>✕</i>O que não está coberto</h2>
+ <div class="nao"><h2><i>✕</i>O que esta garantia não cobre</h2>
  <ul>
   <li>Queda, batida, amassado, vidro trincado ou quebrado.</li>
-  <li>Entrada de água ou umidade além da resistência informada para o modelo.</li>
+  <li>Água ou umidade além da resistência informada acima.</li>
   <li>Desgaste natural: riscos, pulseira, fecho, couro e banho de cor.</li>
   <li>Fim da carga da bateria (desgaste natural).</li>
   <li>Relógio aberto, consertado ou ajustado por terceiros.</li>
-  <li>Mau uso, produtos químicos, calor excessivo, ímãs, perda ou roubo.</li>
+  <li>Mau uso, produtos químicos, calor excessivo ou ímãs; perda ou roubo.</li>
  </ul></div>
 </div>
+<p class="obs">Essas exclusões valem para esta garantia da loja e não retiram nenhum direito que a lei garante ao consumidor.</p>
 
-<h2><i>2</i>Como usar a garantia</h2>
+<h2><i>2</i>Como e onde usar</h2>
 <ul>
- <li>Chame a LU.RICOS no WhatsApp <b>(94) 98137-1647</b> e conte o que aconteceu.</li>
- <li>Entregue o relógio junto com este termo ou o comprovante de compra.</li>
- <li>O relógio será avaliado e, se o defeito estiver coberto, consertado <b>sem custo em até 30 dias</b>.</li>
- <li>Se não for possível consertar nesse prazo, você escolhe: <b>troca por um produto igual</b>, <b>devolução do valor pago</b> ou <b>abatimento proporcional do preço</b>.</li>
+ <li><b>Forma:</b> chame a LU.RICOS no WhatsApp <b>(94) 98137-1647</b>, conte o que aconteceu e combine a entrega do relógio.</li>
+ <li><b>Lugar:</b> no endereço para atendimento informado acima, em Marabá – PA, ou em outro ponto combinado pelo WhatsApp.</li>
+ <li><b>Prazo de solução:</b> se o defeito estiver coberto, o relógio é consertado em até <b>30 dias</b>. Se não for consertado nesse prazo, você escolhe: <b>troca por um produto igual</b>, <b>devolução do valor pago, corrigido</b>, ou <b>abatimento proporcional do preço</b>.</li>
 </ul>
 
-<p class="lei">Garantia contratual conferida por termo escrito, complementar à legal (Código de Defesa do Consumidor, arts. 18, 26 e 50). Guarde este termo junto com o comprovante de compra.</p>
+<h2><i>3</i>Custos e o que cabe ao cliente</h2>
+<ul>
+ <li>Dentro da garantia, <b>você não paga nada</b>: avaliação, peças, mão de obra e o transporte combinado ficam por conta da LU.RICOS.</li>
+ <li>Cabe a você apenas apresentar este termo (ou o comprovante de compra) e entregar o relógio para avaliação.</li>
+ <li>Se a avaliação mostrar que o problema não está coberto, nada é feito sem o seu “sim” ao orçamento.</li>
+</ul>
 
-<div class="local"><span class="mono">Local e data</span> <b>Marabá – PA,</b> <span class="campo" data-campo="local_data" style="display:inline-block;width:52mm;height:6mm;vertical-align:bottom"></span></div>
+<p class="lei">Garantia contratual por termo escrito, complementar à legal (Código de Defesa do Consumidor, arts. 18, 26 e 50). As instruções de uso e cuidados estão no verso. Guarde este termo junto com o comprovante de compra.</p>
+
+<div class="local"><span class="mono">Local e data</span> <b>Marabá – PA,</b> <span class="campo" data-campo="local_data" style="display:inline-block;width:52mm;height:5.6mm;vertical-align:bottom"></span></div>
 <div class="ass">
  <div><span class="campo" data-campo="ass_loja"></span><div class="mono">LU.RICOS · vendedor</div></div>
  <div><span class="campo" data-campo="ass_cliente"></span><div class="mono">Cliente</div></div>
@@ -97,6 +133,95 @@ footer .mono{font-size:6.6pt;letter-spacing:.1em}
 <footer>
  <div><b>LU.RICOS</b> <span class="mono">· Marabá – PA</span></div>
  <div class="mono">WhatsApp (94) 98137-1647 · @lu.ricos · storeluricos.netlify.app</div>
+</footer>
+<div class="faixa b"></div>
+</div>
+
+<!-- PÁGINA 2 — USO E CUIDADOS (manual em linguagem simples, com ilustrações) -->
+<div class="pg p2">
+<div class="faixa"></div>
+<header>
+ <div><img src="../logo-lu-ricos-grafite.png" alt="LU.RICOS"><h1>Como usar e cuidar<br><span>do seu relógio</span></h1></div>
+ <div class="num mono">Parte integrante<br>do termo de garantia</div>
+</header>
+
+<div class="grid2">
+ <div class="card">
+  <h3><span>1</span> Acertar a hora e a data</h3>
+  <svg width="250" height="104" viewBox="0 0 250 104">
+   <circle cx="58" cy="52" r="40" fill="#fff" stroke="#1d1b18" stroke-width="3"/>
+   <line x1="58" y1="52" x2="58" y2="24" stroke="#1d1b18" stroke-width="3" stroke-linecap="round"/>
+   <line x1="58" y1="52" x2="78" y2="60" stroke="#1d1b18" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="58" cy="52" r="3" fill="#cc2744"/>
+   <rect x="98" y="46" width="12" height="12" rx="2" fill="#1d1b18"/>
+   <g font-family="Martian Mono" font-size="9" fill="#1d1b18">
+    <line x1="116" y1="52" x2="240" y2="52" stroke="#d9d2c3" stroke-width="2"/>
+    <circle cx="122" cy="52" r="5" fill="#1d1b18"/><text x="114" y="76">0</text><text x="104" y="90" font-size="7.5">normal</text>
+    <circle cx="170" cy="52" r="5" fill="#fff" stroke="#1d1b18" stroke-width="2"/><text x="166" y="76">1</text><text x="157" y="90" font-size="7.5">data</text>
+    <circle cx="218" cy="52" r="5" fill="#cc2744"/><text x="214" y="76">2</text><text x="205" y="90" font-size="7.5">hora</text>
+    <text x="150" y="30" font-size="8">puxe a coroa →</text>
+   </g>
+  </svg>
+  <ul>
+   <li>Puxe a coroa até o 1º estalo para mudar a data, e até o 2º para a hora.</li>
+   <li>Não mude a data entre 21h e 3h: o mecanismo da data está em movimento.</li>
+   <li><b>Sempre empurre a coroa de volta</b> (ou rosqueie, se for de rosca). Coroa aberta deixa entrar umidade.</li>
+  </ul>
+ </div>
+
+ <div class="card">
+  <h3><span>2</span> Cronógrafo (se o seu tiver)</h3>
+  <svg width="250" height="104" viewBox="0 0 250 104">
+   <circle cx="100" cy="52" r="40" fill="#fff" stroke="#1d1b18" stroke-width="3"/>
+   <circle cx="84" cy="52" r="9" fill="none" stroke="#1d1b18" stroke-width="2"/>
+   <circle cx="116" cy="52" r="9" fill="none" stroke="#1d1b18" stroke-width="2"/>
+   <circle cx="100" cy="70" r="9" fill="none" stroke="#1d1b18" stroke-width="2"/>
+   <rect x="140" y="47" width="10" height="10" rx="2" fill="#1d1b18"/>
+   <rect x="133" y="22" width="10" height="9" rx="2" fill="#cc2744" transform="rotate(35 138 26)"/>
+   <rect x="133" y="73" width="10" height="9" rx="2" fill="#1d1b18" transform="rotate(-35 138 78)"/>
+   <g font-family="Martian Mono" font-size="8.5" fill="#1d1b18"><text x="152" y="24">A · liga / para</text><text x="152" y="86">B · zera</text></g>
+  </svg>
+  <ul>
+   <li>Botão de cima (A): liga e para o cronômetro. Botão de baixo (B): zera, com o cronômetro parado.</li>
+   <li>Os mostradores pequenos podem marcar minutos do cronômetro, segundos contínuos ou 24 horas, conforme o modelo.</li>
+   <li><b>Nunca aperte os botões com o relógio molhado ou dentro d’água.</b></li>
+  </ul>
+ </div>
+
+ <div class="card full">
+  <h3><span>3</span> Água: veja a resistência do seu modelo (anotada na frente)</h3>
+  <table class="agua">
+   <tr><td>Sem indicação / “resistente a respingos”</td><td>Chuva leve e lavar as mãos com cuidado. <span class="no">Nada de banho, piscina ou mar.</span></td></tr>
+   <tr><td>3 ATM · 30 m · WR30</td><td>Respingos e chuva. <span class="no">Não é para banho nem natação</span> (apesar do “30 m”, é um teste de pressão parada).</td></tr>
+   <tr><td>5 ATM · 50 m · WR50</td><td>Lavar as mãos, chuva, banho rápido em água fria. <span class="no">Evite mergulhar e nadar.</span></td></tr>
+   <tr><td>10 ATM · 100 m · WR100</td><td><span class="ok">Natação e piscina</span>, sem mergulho com cilindro.</td></tr>
+  </table>
+  <p class="obs">Em qualquer modelo: evite água quente, sauna e vapor (o calor resseca as vedações), e não deixe a pulseira de couro molhar. Se aparecer vapor ou gotinhas dentro do vidro, pare de usar e chame a LU.RICOS.</p>
+ </div>
+
+ <div class="card">
+  <h3><span>4</span> Bateria</h3>
+  <ul>
+   <li>A bateria dura em média de 1 a 3 anos. Se o ponteiro dos segundos começar a pular de 4 em 4 segundos (em alguns modelos), está acabando.</li>
+   <li>Relógio parado por bateria fraca: troque logo. Bateria velha dentro do relógio pode vazar e estragar a máquina.</li>
+   <li>Troque em relojoeiro de confiança, que confira as vedações ao fechar.</li>
+  </ul>
+ </div>
+
+ <div class="card">
+  <h3><span>5</span> Limpeza e dia a dia</h3>
+  <ul>
+   <li>Limpe com pano macio e seco. Na pulseira de aço, pode usar uma escova macia.</li>
+   <li>Passe perfume e cremes antes de colocar o relógio, e espere secar.</li>
+   <li>Longe de ímãs, caixas de som e celulares encostados, e de batidas em esportes.</li>
+   <li>Guarde na caixa quando não estiver usando.</li>
+  </ul>
+ </div>
+</div>
+
+<footer>
+ <div><b>LU.RICOS</b> <span class="mono">· Marabá – PA</span></div>
+ <div class="mono">Dúvidas? WhatsApp (94) 98137-1647 · @lu.ricos</div>
 </footer>
 <div class="faixa b"></div>
 </div>
