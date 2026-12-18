@@ -755,7 +755,7 @@ LR.products = [
     "code": "LR-20",
     "brand": "Pablo Raez",
     "name": "Pablo Raez Cronógrafo",
-    "subtitle": "Branco e preto · três submostradores · aço",
+    "subtitle": "Branco e preto · três submostradores · pulseira de aço",
     "collection": "aco",
     "category": "Aço",
     "price": 199.99,
@@ -772,16 +772,18 @@ LR.products = [
     "sizes": [
       "Único"
     ],
-    "desc": "Cronógrafo funcional: os dois botões ao lado da coroa ligam, param e zeram o cronômetro, marcado nos três submostradores pretos. Mostrador branco, escala taquimétrica na borda e data entre as 4 e as 5 horas. Luneta de aço com números gravados e pulseira de aço com elos.",
+    "desc": "Cronógrafo funcional: os dois botões ao lado da coroa ligam, param e zeram o cronômetro. Mostrador branco com três submostradores pretos, escala taquimétrica na borda e data entre as 4 e as 5 horas. Luneta com números gravados, pulseira de aço inoxidável com elos e resistência à água de 50 m (5 ATM).",
     "specs": {
       "Marca": "Pablo Raez",
       "Mostrador": "Branco, três submostradores pretos",
       "Escala": "Taquímetro na borda do mostrador",
-      "Luneta": "Aço, números gravados",
+      "Luneta": "Números gravados",
+      "Caixa": "Liga de zinco, prateada",
       "Funções": "Horas, minutos, segundos, cronômetro e data",
       "Data": "Entre as 4 e as 5 horas",
       "Movimento": "Quartzo, a bateria",
-      "Pulseira": "Aço, elos"
+      "Pulseira": "Aço inoxidável, elos",
+      "Resistência à água": "50 m (5 ATM): respingos, chuva e lavar as mãos"
     }
   },
   {

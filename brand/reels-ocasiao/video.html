@@ -1,0 +1,104 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Qual relógio usar em cada ocasião — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Martian+Mono:wght@400;500;700&display=block">
+<style>
+/* Reels educativo "Descomplicando a relojoaria: qual relógio usar em cada ocasião" (17/12/2026).
+   Cena de estilo (IA, a partir da foto real) → o relógio da loja em foto real, com o termo e a regra na tela.
+   Logo LU.RICOS em cima o vídeo todo. Archivo (fonte da logo), sem Bodoni, sem vinheta. 1080×1920. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0a09;font-family:Archivo,sans-serif;color:#f6f1e7}
+.l{position:absolute;inset:0;overflow:hidden;opacity:0}
+.l img{position:absolute;left:50%;top:50%;transform-origin:center}
+.sh{text-shadow:0 2px 4px #000c,0 6px 30px #000b}
+.mono{font-family:"Martian Mono",monospace;letter-spacing:.12em}
+#topo{position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(#000a,#0000)}
+#base{position:absolute;left:0;right:0;bottom:0;height:820px;background:linear-gradient(#0000,#000d 58%)}
+#logo{position:absolute;left:50%;top:130px;width:440px;transform:translateX(-50%);filter:drop-shadow(0 3px 10px #0009)}
+#oc{position:absolute;left:0;right:0;top:232px;text-align:center;font-size:24px;font-weight:500}
+#oc span{display:inline-block;padding:10px 18px;background:#cc2744;color:#fff}
+#hook{position:absolute;left:60px;right:60px;top:1180px;text-align:center}
+#hook .k{font-size:26px;font-weight:500;margin-bottom:26px}
+#hook .t{font-weight:900;font-stretch:88%;font-size:120px;line-height:.95;letter-spacing:-.02em}
+#hook .t em{font-style:normal;color:#ff3355}
+#cena{position:absolute;left:60px;right:60px;top:1300px;text-align:center;font-weight:900;font-stretch:88%;font-size:132px;line-height:.95}
+#ilu{position:absolute;right:40px;bottom:330px;font-size:16px;opacity:.75}
+#termo{position:absolute;left:60px;right:60px;top:1250px;text-align:center}
+#termo .t{font-weight:900;font-stretch:92%;font-size:128px;line-height:.92;letter-spacing:-.02em}
+#termo .r{margin-top:26px;font-size:28px;font-weight:500}
+#termo .p{margin-top:30px;font-weight:650;font-stretch:90%;font-size:44px}
+#termo .p b{color:#ff3355;font-weight:800}
+#real{position:absolute;right:40px;top:300px;font-size:16px;opacity:.75}
+#fim{position:absolute;inset:0;opacity:0;background:#0b0a09}
+#fim .g{position:absolute;left:60px;right:60px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#fim .c{position:relative;aspect-ratio:3/4;overflow:hidden;background:#222}
+#fim .c img{width:100%;height:100%;object-fit:cover}
+#fim .c span{position:absolute;left:0;right:0;bottom:0;padding:10px 8px 9px;background:#000b;font-size:16px;text-align:center}
+#fim .t{position:absolute;left:60px;right:60px;top:1250px;text-align:center;font-weight:900;font-stretch:88%;font-size:120px;line-height:.95}
+#fim .t em{font-style:normal;color:#ff3355}
+#fim .s{position:absolute;left:60px;right:60px;top:1530px;text-align:center;font-size:26px;font-weight:500;line-height:1.7}
+</style></head><body>
+<div id="v">
+ <div id="camadas"></div>
+ <div id="topo"></div><div id="base"></div>
+ <div id="hook" class="sh"><div class="k mono">DESCOMPLICANDO A RELOJOARIA</div><div class="t">QUAL RELÓGIO USAR EM CADA <em>OCASIÃO?</em></div></div>
+ <div id="cena" class="sh"></div>
+ <div id="ilu" class="mono sh">IMAGEM ILUSTRATIVA</div>
+ <div id="termo" class="sh"><div class="t"></div><div class="r mono"></div><div class="p"></div></div>
+ <div id="real" class="mono sh">FOTO REAL</div>
+ <div id="fim"><div class="g"></div><div class="t">E VOCÊ, É DE <em>QUAL?</em></div>
+  <div class="s mono">COMENTA A OCASIÃO 👇<br>TODOS NA LU.RICOS · MARABÁ</div></div>
+ <img id="logo" src="../logo-lu-ricos-branca.png">
+ <div id="oc" class="mono"><span></span></div>
+</div>
+<script>
+const SP=1.12, LEAD=0.15, T=s=>LEAD+s/SP;      // a narração toca a 1,12×
+// [ocasião, termo, regra, nome, preço, início da fala, início do termo, fim, foco da foto real (x,y,zoom)]
+const O=[
+ ['CASAMENTO','DRESS WATCH','FINO · COURO · MOSTRADOR LIMPO','Pablo Raez Romano','129,99',3.22,4.33,8.62,[.5,.47,1.35]],
+ ['TRABALHO','LUNETA CANELADA','O CLÁSSICO CORINGA','Pablo Raez Serrilhado','159,99',8.62,9.51,14.10,[.5,.5,1.0]],
+ ['JANTAR','MOSTRADOR SOLAR','MUDA DE TOM COM A LUZ','Pablo Raez Presage','159,99',14.10,15.01,17.92,[.5,.52,1.0]],
+ ['ROLÊ','PULSEIRA INTEGRADA','ESPORTIVO, MAS CHIQUE','Pablo Raez Esmeralda','159,99',17.92,18.64,21.62,[.47,.5,1.0]],
+ ['FIM DE SEMANA','CRONÓGRAFO','MEDE TEMPO DE VERDADE','Pablo Raez Cronógrafo','199,99',21.62,22.74,26.84,[.5,.5,1.0]],
+ ['SER LEMBRADO','FORMATO BARRIL','FOGE DO REDONDO','Pablo Raez Barril','159,99',26.84,28.12,30.40,[.5,.5,1.0]],
+];
+const FIM=T(30.40), TOTAL=T(36.18)+1.4;
+window.DUR_TOTAL=TOTAL;
+// camadas de imagem: cenas (IA) e fotos reais
+const cam=document.getElementById('camadas');
+const L={};
+function add(id,src){const d=document.createElement('div');d.className='l';d.innerHTML=`<img src="${src}">`;cam.appendChild(d);L[id]=d;return d;}
+for(let i=1;i<=6;i++){add('c'+i,`cenas/${i}.jpg`);add('f'+i,`fotos/${i}.jpg`);}
+const g=document.querySelector('#fim .g');
+O.forEach((o,i)=>g.insertAdjacentHTML('beforeend',`<div class="c"><img src="fotos/${i+1}.jpg" style="transform:scale(${Math.min(o[8][2],1.5)});transform-origin:${o[8][0]*100}% ${o[8][1]*100}%"><span class="mono">${o[0]}</span></div>`));
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+// imagem cobrindo a tela, com zoom lento (Ken Burns) e "tranco" na entrada
+function mostra(id,t0,t1,t,foco){const d=L[id],im=d.firstChild;const W=im.naturalWidth||1,H=im.naturalHeight||1;
+ const base=Math.max(1080/W,1920/H)*(foco?foco[2]:1);const u=(t-t0)/(t1-t0);
+ const punch=1+0.06*Math.max(0,1-(t-t0)/0.35)**2, kb=1+0.06*u;
+ const s=base*punch*kb, fx=foco?foco[0]:.5, fy=foco?foco[1]:.5;
+ im.style.width=W+'px';im.style.height=H+'px';
+ im.style.transform=`translate(${-W*fx}px,${-H*fy}px) scale(${s})`;im.style.transformOrigin=`${W*fx}px ${H*fy}px`;
+ d.style.opacity=1;}
+const $=s=>document.querySelector(s);
+window.SFX=[0,1.0,2.0].map(x=>x).concat(O.flatMap(o=>[T(o[5]),T(o[6])])).concat([FIM]);
+window.render=function(t){
+ Object.values(L).forEach(d=>d.style.opacity=0);
+ $('#hook').style.opacity=0;$('#cena').style.opacity=0;$('#termo').style.opacity=0;$('#ilu').style.opacity=0;$('#real').style.opacity=0;$('#oc').style.opacity=0;$('#fim').style.opacity=0;
+ const h0=T(3.22);
+ if(t<h0){ // gancho: 3 cenas rápidas + título desde o 1º quadro
+  const k=t<1.0?1:t<2.0?4:6, a=t<1.0?0:t<2.0?1:2; mostra('c'+k,a,a+1.2,t);
+  $('#hook').style.opacity=1;$('#ilu').style.opacity=1; return;}
+ if(t>=FIM){ const p=ease((t-FIM)/0.35); $('#fim').style.opacity=p;
+  const s=$('#fim .t').style; s.transform=`translateY(${(1-p)*40}px)`; return;}
+ const i=O.findIndex(o=>t>=T(o[5])&&t<T(o[7])); if(i<0) return; const o=O[i];
+ $('#oc').style.opacity=1; $('#oc span').textContent=`${String(i+1).padStart(2,'0')}/06 · ${o[0]}`;
+ if(t<T(o[6])){ mostra('c'+(i+1),T(o[5]),T(o[6]),t); $('#ilu').style.opacity=1;
+   const c=$('#cena'); c.textContent=o[0]+'?'; const p=ease((t-T(o[5]))/0.25); c.style.opacity=p; c.style.transform=`scale(${1.08-0.08*p})`; }
+ else { mostra('f'+(i+1),T(o[6]),T(o[7]),t,o[8]); $('#real').style.opacity=1;
+   const m=$('#termo'); m.style.opacity=1; m.querySelector('.t').textContent=o[1]; m.querySelector('.r').textContent=o[2];
+   m.querySelector('.p').innerHTML=`${o[3]} · <b>R$ ${o[4]}</b>`;
+   const p=ease((t-T(o[6]))/0.3); m.querySelector('.t').style.transform=`translateY(${(1-p)*50}px)`; m.querySelector('.t').style.opacity=p;
+   const p2=ease((t-T(o[6])-0.25)/0.3); m.querySelector('.r').style.opacity=p2; m.querySelector('.p').style.opacity=ease((t-T(o[6])-0.5)/0.3); }
+};
+Promise.all([...document.images].map(i=>i.decode())).then(()=>document.fonts.ready).then(()=>{window.render(0);document.body.dataset.ok=1;});
+</script></body></html>
