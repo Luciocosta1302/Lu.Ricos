@@ -1,0 +1,68 @@
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # O assistente lê o MESMO catálogo do site
+  included_files = ["assets/data.js"]
+
+# Endereços antigos dos relógios e artigos levam às páginas próprias (melhor para o Google)
+[[redirects]]
+  from = "/produto.html"
+  to = "/relogio-:id.html"
+  status = 301
+  force = true
+  query = {id = ":id"}
+
+[[redirects]]
+  from = "/artigo.html"
+  to = "/artigo-:slug.html"
+  status = 301
+  force = true
+  query = {slug = ":slug"}
+
+# Cache: fotos e fontes podem ficar guardadas no aparelho; CSS/JS revalidam rápido (os nomes não mudam a cada versão)
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/assets/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=604800"
+
+# Painel administrativo: não pode ser aberto dentro de outro site, não vai para cache
+# e só carrega código da própria loja (e as fontes do Google)
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/assets/admin/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Proteções básicas em todas as páginas (sem repetir cabeçalhos que o admin já define)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"

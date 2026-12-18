@@ -1,0 +1,80 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+/* Posts de feed dos relógios femininos — LU.RICOS, dez/2026. 1080 × 1350.
+   Foco na foto real da peça (levemente clareada), texto pequeno e muito respiro (estilo minimal/editorial).
+   Modos: ?m=capa | ?m=slide&w=<id> | ?m=fim  (carrossel)   ·   ?m=solo&w=<id>  (post individual) */
+:root { --ink: #111214; --paper: #efe8da; --paper2: #e4dccb; --red: #cc2744; --gold: #b8924f; }
+html, body { margin: 0; }
+#c { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); font-family: Archivo, sans-serif; color: var(--ink); }
+.a { position: absolute; }
+.grao { inset: 0; z-index: 50; pointer-events: none; opacity: .14; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.logo { font-weight: 800; font-size: 40px; font-stretch: 125%; letter-spacing: -.01em; line-height: 1; }
+.logo i { display: inline-block; width: 9px; height: 9px; background: var(--red); margin: 0 3px; }
+.mono { font: 500 21px "Martian Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.serif { font-family: "Bodoni Moda", serif; font-style: italic; font-weight: 500; letter-spacing: -.01em; line-height: 1; }
+.foto { overflow: hidden; background: #ddd; }
+.foto img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.07) contrast(1.06) saturate(1.04); }
+.sombra { box-shadow: 0 30px 60px rgba(60,40,10,.22), 0 4px 10px rgba(0,0,0,.12); }
+.chip { display: inline-block; padding: 12px 22px 11px; border: 2px solid var(--ink); border-radius: 999px; }
+.chip.ouro { border-color: var(--gold); color: var(--gold); }
+.fact { display: flex; gap: 22px; align-items: baseline; font: 400 34px/1.25 Archivo, sans-serif; padding: 26px 0; border-top: 1.5px solid rgba(17,18,20,.25); }
+.fact b { font: 500 21px "Martian Mono", monospace; letter-spacing: .14em; color: var(--red); width: 70px; flex: none; }
+</style>
+<div id="c"></div>
+<script>
+const R = '../../assets/img/relogios/';
+const W = {
+  'boxy':   { nome: 'Boxy Bicolor', linha: 'Quadrado e bicolor.', frase: 'Combina com joias prata e douradas.', f1: 'sg-boxy-bicolor-01', f2: 'sg-boxy-bicolor-02', pos1: '50% 40%', pos2: '50% 45%', marca: 'Saint Germain' },
+  'gold':   { nome: 'Mini Belle Gold', linha: 'Dourado, 24 mm.', frase: 'Pequeno e delicado no pulso.', f1: 'sg-mini-belle-gold-01', f2: 'sg-mini-belle-gold-02', pos1: '50% 40%', pos2: '50% 45%', marca: 'Saint Germain' },
+  'silver': { nome: 'Mini Belle Silver', linha: 'Prateado, 24 mm.', frase: 'Vai do trabalho à festa.', f1: 'sg-mini-belle-silver-01', f2: 'sg-mini-belle-silver-02', pos1: '50% 40%', pos2: '50% 45%', marca: 'Saint Germain' },
+  'amber':  { nome: 'Vintage Amber', linha: 'Romano e croco.', frase: 'Algarismos romanos e pulseira croco marrom.', f1: 'sg-vintage-amber-01', f2: 'sg-vintage-amber-02', pos1: '50% 42%', pos2: '50% 50%', marca: 'Saint Germain' },
+  'casio':  { nome: 'Digital Prateado', linha: 'Digital, anos 80.', frase: 'Novo, nunca usado.', f1: 'casio-digital-prateado-01', f2: 'casio-digital-prateado-02', pos1: '50% 42%', pos2: '50% 45%', marca: 'Casio' },
+};
+const ORDEM = ['boxy', 'gold', 'silver', 'amber', 'casio'];
+const q = new URLSearchParams(location.search), m = q.get('m') || 'capa', id = q.get('w') || 'boxy', w = W[id];
+const foto = (f, pos, css) => `<div class="a foto ${css.includes('sombra') ? 'sombra' : ''}" style="${css.replace('sombra;', '')}"><img src="${R}${f}.jpg" style="object-position:${pos}"></div>`;
+const logo = (x, y, cor = 'var(--ink)') => `<div class="a logo" style="left:${x}px;top:${y}px;color:${cor}">LU<i></i>RICOS</div>`;
+let h = '';
+
+if (m === 'capa') {
+  // mosaico com as 5 fotos reais; título pequeno, muito respiro
+  h += logo(80, 84) + `<div class="a mono" style="right:80px;top:94px">Feminino · 2026</div>`;
+  h += foto(W.gold.f1, '50% 45%', 'sombra;left:80px;top:180px;width:560px;height:760px');
+  h += foto(W.boxy.f2, '50% 45%', 'sombra;left:670px;top:180px;width:330px;height:365px');
+  h += foto(W.amber.f1, '50% 42%', 'sombra;left:670px;top:575px;width:330px;height:365px');
+  h += foto(W.silver.f2, '50% 45%', 'sombra;left:80px;top:970px;width:270px;height:260px');
+  h += foto(W.casio.f1, '50% 45%', 'sombra;left:380px;top:970px;width:260px;height:260px');
+  h += `<div class="a serif" style="left:672px;top:985px;font-size:115px">Pra ela.</div>`;
+  h += `<div class="a" style="left:676px;top:1120px;width:340px;font:400 27px/1.3 Archivo">Cinco femininos,<br>uma peça de cada.</div>`;
+  h += `<div class="a mono" style="left:676px;top:1205px;color:var(--red)">Arraste →</div>`;
+} else if (m === 'slide') {
+  const n = ORDEM.indexOf(id) + 1;
+  h += logo(80, 84) + `<div class="a mono" style="right:80px;top:94px">${String(n).padStart(2, '0')} / 05</div>`;
+  h += foto(w.f1, w.pos1, 'sombra;left:80px;top:170px;width:920px;height:900px');
+  h += `<div class="a mono" style="left:80px;top:1112px;color:#6a6458">${w.marca}</div>`;
+  h += `<div class="a serif" style="left:76px;top:1150px;font-size:71px">${w.nome}</div>`;
+  h += `<div class="a" style="left:80px;top:1240px;font:400 27px/1.3 Archivo">${w.linha} ${w.frase}</div>`;
+  h += `<div class="a mono chip ouro" style="right:80px;top:1112px;font-size:18px">Peça única</div>`;
+} else if (m === 'fim') {
+  h += logo(80, 84) + `<div class="a mono" style="right:80px;top:94px">Como comprar</div>`;
+  h += `<div class="a" style="left:80px;top:200px;display:flex;gap:16px">${ORDEM.map(k => `<div class="foto sombra" style="width:172px;height:230px"><img src="${R}${W[k].f1}.jpg" style="object-position:${W[k].pos1}"></div>`).join('')}</div>`;
+  h += `<div class="a serif" style="left:76px;top:520px;font-size:115px;line-height:.95">Uma de<br>cada.</div>`;
+  h += `<div class="a" style="left:80px;top:790px;width:920px">
+    <div class="fact"><b>01</b><span>Entrega em Marabá em até 2 dias úteis.</span></div>
+    <div class="fact"><b>02</b><span>Pix ou cartão de crédito, com opção de parcelar.</span></div>
+    <div class="fact" style="border-bottom:1.5px solid rgba(17,18,20,.25)"><b>03</b><span>Chame no WhatsApp pelo link da bio.</span></div></div>`;
+} else if (m === 'solo') {
+  // post individual: foto real em tela cheia, segunda foto como detalhe, texto mínimo numa faixa de papel
+  h += foto(w.f2, w.pos2, 'left:0;top:0;width:1080px;height:1080px');
+  h += `<div class="a" style="left:0;top:0;width:1080px;height:260px;background:linear-gradient(180deg, rgba(0,0,0,.42), transparent)"></div>`;
+  h += logo(70, 70, '#fff') + `<div class="a mono" style="right:70px;top:80px;color:#fff">Feminino</div>`;
+  h += foto(w.f1, w.pos1, 'sombra;right:70px;top:820px;width:250px;height:330px;border:10px solid var(--paper)');
+  h += `<div class="a mono" style="left:70px;top:1112px;color:#6a6458">${w.marca}</div>`;
+  h += `<div class="a serif" style="left:66px;top:1150px;font-size:71px">${w.nome}</div>`;
+  h += `<div class="a" style="left:70px;top:1240px;font:400 27px/1.3 Archivo">${w.linha} <span style="color:#6a6458">${w.frase}</span></div>`;
+  h += `<div class="a mono chip ouro" style="left:70px;top:1030px;font-size:18px;background:rgba(239,232,218,.92)">Peça única</div>`;
+}
+h += '<div class="a grao"></div>';
+document.getElementById('c').innerHTML = h;
+</script>
