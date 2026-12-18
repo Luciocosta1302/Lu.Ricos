@@ -22,7 +22,8 @@ h1 span{color:var(--v)}
 .num{text-align:right}
 .num .campo{width:30mm;margin-top:1mm;margin-left:auto}
 .selo12{display:inline-flex;align-items:baseline;gap:1.5mm;background:var(--v);color:#fff;padding:1.4mm 3mm;font-weight:900;font-size:11pt;margin-bottom:2mm}
-.selo12 b{font-size:18pt}
+.selo12{align-items:flex-end;font-size:10pt}
+.selo12 .prazo{display:inline-block;width:13mm;height:7mm;background:#fff;border:0;margin:0 .5mm}
 .campo{display:block;height:5.6mm;border-bottom:1pt solid var(--g)}
 .forn{display:grid;grid-template-columns:1fr 1.25fr 2.2fr;gap:4mm;margin-top:2.6mm;align-items:end}
 .forn .fixo{font-weight:800;font-size:9.5pt;height:5.6mm;display:flex;align-items:flex-end;border-bottom:1pt solid var(--l)}
@@ -66,7 +67,7 @@ footer .mono{font-size:6.3pt;letter-spacing:.1em}
 <div class="faixa"></div>
 <header>
  <div><img src="../logo-lu-ricos-grafite.png" alt="LU.RICOS"><h1>Termo de<br><span>garantia</span></h1></div>
- <div class="num"><div class="selo12"><b>12</b> meses</div><div class="mono">Termo nº</div><span class="campo" data-campo="numero"></span></div>
+ <div class="num"><div class="selo12"><span>Prazo total</span><span class="campo prazo" data-campo="prazo_meses"></span><span>meses</span></div><div class="mono">Termo nº</div><span class="campo" data-campo="numero"></span></div>
 </header>
 
 <div class="forn">
@@ -87,23 +88,22 @@ footer .mono{font-size:6.3pt;letter-spacing:.1em}
 </div>
 
 <h2><i>1</i>Em que consiste e qual o prazo</h2>
-<p>A LU.RICOS garante o relógio descrito acima contra <b>defeitos de fabricação</b> por <b>12 meses contados da data da compra</b>. Esta garantia é <b>somada</b> à garantia legal: quando ela terminar, você ainda tem os <b>90 dias</b> da garantia prevista no Código de Defesa do Consumidor.</p>
+<p>A LU.RICOS garante o funcionamento do relógio descrito acima contra <b>defeitos de fabricação</b>, sem nenhum custo para o cliente, pelo <b>prazo total indicado no alto desta página</b>, contado da data da compra. Desse prazo, <b>3 meses são de garantia legal</b> (Código de Defesa do Consumidor, art. 26) e <b>o restante é garantia contratual</b> oferecida pela loja (art. 50: “a garantia contratual é complementar à legal e será conferida mediante termo escrito”).</p>
 
 <div class="cols">
  <div><h2 class="sim"><i>✓</i>O que está coberto</h2>
  <ul>
-  <li>Defeito de fabricação na máquina (mecanismo).</li>
-  <li>Ponteiros, coroa, botões, calendário e cronógrafo que deixem de funcionar sem causa externa.</li>
+  <li>Defeito de fabricação na máquina (mecanismo), incluindo ponteiros, calendário e cronógrafo.</li>
   <li>Relógio que pare, atrase ou adiante fora do normal sem ter sofrido queda, batida ou umidade.</li>
  </ul></div>
  <div class="nao"><h2><i>✕</i>O que esta garantia não cobre</h2>
  <ul>
-  <li>Queda, batida, amassado, vidro trincado ou quebrado.</li>
+  <li>Vidro, caixa, pulseira, fecho ou fivela, coroa, botões de ajuste, luneta (aro externo) e bateria.</li>
+  <li>Danos por queda, batida ou uso inadequado.</li>
   <li>Água ou umidade além da resistência informada acima.</li>
-  <li>Desgaste natural: riscos, pulseira, fecho, couro e banho de cor.</li>
-  <li>Fim da carga da bateria (desgaste natural).</li>
-  <li>Relógio aberto, consertado ou ajustado por terceiros.</li>
-  <li>Mau uso, produtos químicos, calor excessivo ou ímãs; perda ou roubo.</li>
+  <li>Desgaste natural, riscos, banho de cor e ação de suor ou produtos químicos.</li>
+  <li>Relógio aberto ou consertado por pessoas não autorizadas pela LU.RICOS.</li>
+  <li>Perda ou roubo.</li>
  </ul></div>
 </div>
 <p class="obs">Essas exclusões valem para esta garantia da loja e não retiram nenhum direito que a lei garante ao consumidor.</p>
