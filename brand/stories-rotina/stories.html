@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Stories de rotina — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=block">
+<style>
+/* Estilo dos stories do dono: foto real em tela cheia, logo em cima, 1–2 frases curtas. Sem Bodoni. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Archivo,sans-serif;color:#fff}
+.s img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* véu leve só no topo, pra logo e frase lerem em qualquer foto */
+.s .veu{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(#0007 0%,#0003 45%,#0000 100%)}
+.s .topo{position:absolute;left:0;right:0;top:215px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.s .logo{width:620px;filter:drop-shadow(0 3px 10px #0007)}
+.s .f1{margin-top:34px;font-weight:800;font-stretch:72%;font-size:84px;line-height:1;letter-spacing:-.005em;text-shadow:0 3px 14px #0008}
+.s .f2{margin-top:16px;font-weight:650;font-stretch:88%;font-size:44px;line-height:1.1;letter-spacing:.01em;text-shadow:0 1px 3px #000a,0 2px 14px #000a}
+</style></head>
+<body>
+<div id="out"></div>
+<script>
+const R='fotos/';
+// [foto, posição do recorte, frase 1, frase 2] — fotos de lado (3/4), retocadas com scripts/realce-foto.py (sem vinheta)
+const S=[
+ ['verde-01','42% 50%','Bom dia!','Pablo Raez Esmeralda · disponível hoje'],
+ ['colmeia-02','55% 50%','Disponível hoje!','Pablo Raez Colmeia'],
+];
+const n=+(new URLSearchParams(location.search).get('n')||0);
+const lista=n?[S[n-1]]:S;
+document.getElementById('out').innerHTML=lista.map(([f,pos,a,b])=>`
+<div class="s"><img class="foto" src="${R}${f}.jpg" style="object-position:${pos}">
+<div class="veu"></div>
+<div class="topo"><img class="logo" src="../logo-lu-ricos-branca.png">
+<div class="f1">${a}</div>${b?`<div class="f2">${b}</div>`:''}</div></div>`).join('');
+</script>
+</body></html>
