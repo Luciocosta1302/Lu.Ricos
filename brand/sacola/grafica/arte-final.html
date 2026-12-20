@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Sacola LU.RICOS — arte final</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@500&display=block">
+<style>
+/* Arte final da sacola (frente e verso), face de 160 × 220 mm + 3 mm de sangria = 166 × 226 mm.
+   Logo e QR em vetor (SVG); fontes Archivo estáticas (fontes/) para embutir como TrueType. Outro tamanho: ajuste @page e .pg e as medidas em mm. */
+@font-face{font-family:'ArchivoS';font-weight:500;src:url(fontes/Archivo-500.ttf) format('truetype')}
+@font-face{font-family:'ArchivoS';font-weight:600;src:url(fontes/Archivo-600.ttf) format('truetype')}
+@font-face{font-family:'ArchivoS';font-weight:700;src:url(fontes/Archivo-700.ttf) format('truetype')}
+@font-face{font-family:'ArchivoS';font-weight:900;src:url(fontes/Archivo-900.ttf) format('truetype')}
+@page{size:166mm 226mm;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g:#1d1b18;--v:#cc2744;--c:#f1ebdd}
+html,body{background:var(--g)}
+.pg{position:relative;width:166mm;height:226mm;background:var(--g);color:#fff;font-family:ArchivoS,sans-serif;overflow:hidden;page-break-after:always;text-align:center}
+.guia .pg::before{content:"";position:absolute;inset:3mm;outline:.3mm dashed #00c2ff}               /* linha de corte */
+.guia .pg::after{content:"";position:absolute;inset:11mm 11mm 11mm;top:33mm;outline:.3mm dashed #39d353}/* área segura */
+/* FRENTE */
+.logo{position:absolute;left:50%;top:86mm;width:96mm;transform:translateX(-50%)}
+.rel{position:absolute;left:0;right:0;top:106.5mm;font-weight:600;font-size:4.3mm;letter-spacing:.46em;padding-left:.46em}
+.contato{position:absolute;left:0;right:0;bottom:30mm;font-weight:500;font-size:3.4mm;letter-spacing:.08em}
+/* VERSO */
+.tit{position:absolute;left:0;right:0;top:43mm;font-weight:900;font-size:14.5mm;line-height:.95;letter-spacing:-.01em}
+.tit span{color:var(--v)}
+.qr{position:absolute;left:50%;top:82mm;transform:translateX(-50%);background:var(--c);border-radius:4.6mm;padding:6mm}
+.qr img{display:block;width:54mm;height:54mm}
+.sub{position:absolute;left:0;right:0;top:157mm;font-weight:700;font-size:5.6mm;line-height:1.15}
+.url{position:absolute;left:0;right:0;top:173.5mm;font-family:'Martian Mono',monospace;font-size:3.5mm;letter-spacing:.08em;opacity:.8}
+</style></head><body>
+<div class="pg"><!-- FRENTE -->
+ <img class="logo" src="logo-lu-ricos-branca.svg" alt="LU.RICOS">
+ <div class="rel">RELÓGIOS</div>
+ <div class="contato">(94) 98137-1647 &nbsp;·&nbsp; @lu.ricos</div>
+</div>
+<div class="pg"><!-- VERSO -->
+ <div class="tit">Tem mais relógio<br><span>te esperando.</span></div>
+ <div class="qr"><img src="../verso/qr-loja.svg" alt="QR code da loja"></div>
+ <div class="sub">Aponte a câmera e veja<br>a vitrine completa</div>
+ <div class="url">storeluricos.netlify.app</div>
+ <div class="contato">(94) 98137-1647 &nbsp;·&nbsp; @lu.ricos</div>
+</div>
+<script>
+if(new URLSearchParams(location.search).get('guia')==='1')document.body.classList.add('guia');
+document.fonts.ready.then(()=>document.body.dataset.ok=1);
+</script></body></html>

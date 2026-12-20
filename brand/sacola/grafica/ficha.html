@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Sacola LU.RICOS — ficha técnica</title>
+<style>
+@font-face{font-family:'ArchivoS';font-weight:500;src:url(fontes/Archivo-500.ttf)}
+@font-face{font-family:'ArchivoS';font-weight:700;src:url(fontes/Archivo-700.ttf)}
+@font-face{font-family:'ArchivoS';font-weight:900;src:url(fontes/Archivo-900.ttf)}
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:ArchivoS,sans-serif;color:#1d1b18;font-size:9pt;line-height:1.3}
+.pg{width:210mm;height:297mm;padding:14mm 15mm}
+.faixa{height:4mm;margin:-14mm -15mm 8mm;background:repeating-linear-gradient(-45deg,#cc2744 0 9px,#fff 9px 13px,#1d1b18 13px 22px,#fff 22px 26px)}
+h1{font-weight:900;font-size:22pt;line-height:1}
+h1 span{color:#cc2744}
+.sub{margin:2mm 0 6mm;color:#6b655b}
+.prev{display:flex;gap:8mm;margin-bottom:3mm;justify-content:center}
+.prev figure{flex:0 0 50mm;text-align:center;font-size:8pt;color:#6b655b}
+.prev img{width:100%;display:block;border:1px solid #d9d2c3;margin-bottom:1.5mm}
+h2{font-weight:900;font-size:10.5pt;margin:3mm 0 1mm;color:#cc2744}
+table{width:100%;border-collapse:collapse}
+td{padding:1mm 2mm;border-bottom:1px solid #e6dfd1;vertical-align:top}
+td:first-child{font-weight:700;width:38mm}
+.cor{display:inline-block;width:4mm;height:4mm;border:1px solid #9994;vertical-align:-.7mm;margin-right:1.5mm}
+ul{margin-left:4mm}
+li{margin:.6mm 0}
+.leg{font-size:8pt;color:#6b655b}
+</style></head><body><div class="pg">
+<div class="faixa"></div>
+<h1>Sacola <span>LU.RICOS</span> · ficha para a gráfica</h1>
+<p class="sub">Arquivo de impressão: <b>sacola-arte-final.pdf</b> (página 1 = frente, página 2 = verso). Prévia com guias: sacola-arte-final-com-guias.pdf.</p>
+
+<div class="prev">
+ <figure><img src="prev-1.png">Frente</figure>
+ <figure><img src="prev-2.png">Verso</figure>
+</div>
+<p class="leg">Linha azul tracejada = corte da face. Linha verde = área segura (nenhum texto fora dela). As guias não estão no arquivo de impressão.</p>
+
+<h2>Medidas</h2>
+<table>
+ <tr><td>Sacola</td><td>16 × 22 × 8 cm (largura × altura × sanfona). Se o modelo da gráfica for outro, me avise que eu ajusto a arte.</td></tr>
+ <tr><td>Arquivo de cada face</td><td>166 × 226 mm = face de 160 × 220 mm + 3 mm de sangria em cada lado.</td></tr>
+ <tr><td>Área segura</td><td>8 mm das laterais e da base; 30 mm do topo (furos e reforço da alça).</td></tr>
+ <tr><td>Laterais (sanfona) e fundo</td><td>Grafite liso, sem impressão.</td></tr>
+</table>
+
+<h2>Cores</h2>
+<table>
+ <tr><td><span class="cor" style="background:#1d1b18"></span>Grafite (fundo)</td><td>#1D1B18. Para área chapada grande, sugerimos preto rico: C40 M40 Y40 K100.</td></tr>
+ <tr><td><span class="cor" style="background:#cc2744"></span>Vermelho da marca</td><td>#CC2744 ≈ C0 M81 Y67 K20 (aproximado; definir Pantone na prova de cor).</td></tr>
+ <tr><td><span class="cor" style="background:#f1ebdd"></span>Creme (quadro do QR)</td><td>#F1EBDD ≈ C0 M2 Y8 K5 (aproximado).</td></tr>
+ <tr><td><span class="cor" style="background:#fff"></span>Branco</td><td>Textos e logo. Em papel já preto (kraft preto), o branco precisa de tinta branca, serigrafia ou hot stamping.</td></tr>
+</table>
+
+<h2>QR code (verso)</h2>
+<ul>
+ <li>Leva para <b>https://storeluricos.netlify.app/?utm_source=sacola</b>. Testado na arte e no PDF.</li>
+ <li>Tamanho no arquivo: 54 mm. <b>Não reduzir abaixo de 30 mm</b> e manter o quadro creme (o leitor precisa do contraste escuro sobre claro).</li>
+ <li><b>Testar a leitura com o celular na prova impressa</b> antes de rodar a tiragem.</li>
+</ul>
+
+<h2>Acabamento sugerido</h2>
+<ul>
+ <li>Papel couché 210 a 250 g com laminação fosca (BOPP fosco).</li>
+ <li>Alça de cordão preto trançado, com reforço de papelão na boca e no fundo.</li>
+ <li>Opcional: aba interna da boca (reforço) impressa no vermelho #CC2744. É o detalhe vermelho que aparece quando a sacola abre.</li>
+</ul>
+
+<h2>Arquivo</h2>
+<ul>
+ <li>Logo e QR em vetor. Fontes (Archivo e Martian Mono) embutidas no PDF.</li>
+ <li>Pedir prova digital e prova de cor antes da produção.</li>
+</ul>
+<p class="leg" style="margin-top:4mm">LU.RICOS · Marabá – PA · WhatsApp (94) 98137-1647 · @lu.ricos</p>
+</div>
+<script>document.fonts.ready.then(()=>document.body.dataset.ok=1)</script></body></html>
