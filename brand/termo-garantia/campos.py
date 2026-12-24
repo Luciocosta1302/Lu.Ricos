@@ -1,16 +1,17 @@
 """Adiciona campos preenchíveis (AcroForm) ao termo-base.pdf nas posições de campos.json.
 Uso: node gera-pdf.cjs && python3 campos.py  ->  termo-garantia.pdf
 As assinaturas ficam como linha em branco (assinar à mão), sem campo."""
-import json
+import json, sys
 from pathlib import Path
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import (ArrayObject, BooleanObject, DictionaryObject, FloatObject,
                            NameObject, NumberObject, TextStringObject)
 
 D = Path(__file__).parent
-w = PdfWriter(clone_from=PdfReader(D / 'termo-base.pdf'))
+BASE, JS, OUT = (sys.argv[1:4] if len(sys.argv) >= 4 else (D / 'termo-base.pdf', D / 'campos.json', D / 'termo-garantia.pdf'))
+w = PdfWriter(clone_from=PdfReader(BASE))
 H = float(w.pages[0].mediabox.height)
-campos = [c for c in json.loads((D / 'campos.json').read_text()) if not c['nome'].startswith('ass_')]
+campos = [c for c in json.loads(Path(JS).read_text()) if not c['nome'].startswith('ass_')]
 
 fonte = DictionaryObject({NameObject('/Type'): NameObject('/Font'), NameObject('/Subtype'): NameObject('/Type1'),
                           NameObject('/BaseFont'): NameObject('/Helvetica'), NameObject('/Encoding'): NameObject('/WinAnsiEncoding')})
@@ -37,7 +38,7 @@ w._root_object[NameObject('/AcroForm')] = DictionaryObject({
     NameObject('/DA'): TextStringObject('/Helv 11 Tf 0 g'),
     NameObject('/DR'): DictionaryObject({NameObject('/Font'): DictionaryObject({NameObject('/Helv'): fonte_ref})}),
 })
-w.add_metadata({'/Title': 'Termo de garantia — LU.RICOS', '/Author': 'LU.RICOS'})
-with open(D / 'termo-garantia.pdf', 'wb') as fh:
+w.add_metadata({'/Title': 'Garantia — LU.RICOS', '/Author': 'LU.RICOS'})
+with open(OUT, 'wb') as fh:
     w.write(fh)
 print('campos:', [c['nome'] for c in campos])
