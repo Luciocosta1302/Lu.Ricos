@@ -1,0 +1,175 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+/* Reels de 15 s dos relógios (LU.RICOS, dez/2026). 1080 × 1920, 30 fps, renderizado quadro a quadro (render.cjs).
+   Regras da skill de retenção: gancho no 1º segundo, troca de visual a cada ~1,3 s, uma camada de texto por vez
+   (1 a 3 palavras), tranco de zoom nos cortes, chicote, grão animado, cartão final que emenda no começo (loop).
+   Fotos: sempre as reais da peça. Sem preço. Uso: reel.html?r=houston | esmeralda | colmeia | femininos */
+html, body { margin: 0; background: #000; }
+#v { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0d0c0b; font-family: Archivo, sans-serif; }
+.a { position: absolute; }
+.shot { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.shot img { position: absolute; transform-origin: 0 0; filter: brightness(1.06) contrast(1.07) saturate(1.06); }
+.txt { position: absolute; left: 60px; width: 960px; text-align: center; opacity: 0; z-index: 20; }
+.txt::before { content: ""; position: absolute; left: -10%; right: -10%; top: -45%; bottom: -45%; z-index: -1; background: radial-gradient(ellipse at center, rgba(0,0,0,.62) 0%, rgba(0,0,0,.38) 45%, transparent 72%); }
+.big { font-weight: 900; font-stretch: 100%; text-transform: uppercase; letter-spacing: -.035em; line-height: .92; color: #fff; text-shadow: 0 8px 40px rgba(0,0,0,.65), 0 2px 6px rgba(0,0,0,.5); }
+.ser { font-family: "Bodoni Moda", serif; font-style: italic; font-weight: 500; color: #fff; letter-spacing: -.015em; line-height: 1; text-shadow: 0 8px 40px rgba(0,0,0,.7); }
+.mono { font: 500 26px "Martian Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.logo { font-weight: 800; font-size: 44px; font-stretch: 125%; letter-spacing: -.01em; color: #fff; }
+.logo i { display: inline-block; width: 10px; height: 10px; background: #cc2744; margin: 0 4px; }
+.vin { inset: 0; z-index: 30; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45) 100%), linear-gradient(180deg, rgba(0,0,0,.35), transparent 18%, transparent 70%, rgba(0,0,0,.45)); }
+.grao { inset: -300px; z-index: 31; pointer-events: none; opacity: .11; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+#flash { inset: 0; z-index: 40; background: #fff; opacity: 0; }
+#fim { inset: 0; z-index: 25; opacity: 0; background: #0d0c0b; }
+.chip { display: inline-block; padding: 14px 26px 13px; border-radius: 999px; border: 2px solid; }
+</style>
+<div id="v"></div>
+<script>
+const R = '../../assets/img/relogios/';
+const DUR = 15, FPS = 30;
+/* foto: [arquivo, largura, altura]; f = ponto focado (fração da foto), s = zoom (1 = foto cobrindo a tela) */
+const F = {
+  h1: ['sg-houston-01', 1200, 1600], h2: ['sg-houston-02', 1200, 1600], h3: ['sg-houston-03', 1200, 1600],
+  v1: ['verde-01', 1200, 1600], v2: ['verde-02', 1200, 1600], v3: ['verde-03', 1200, 1600], v4: ['verde-04', 1200, 1600],
+  c1: ['colmeia-01', 1200, 1600], c2: ['colmeia-02', 1200, 1600], c3: ['colmeia-03', 1200, 1600], c4: ['colmeia-04', 900, 1600],
+  am: ['sg-vintage-amber-01', 1200, 1600], am3: ['sg-vintage-amber-03', 1200, 1600], bx: ['sg-boxy-bicolor-02', 1200, 1600], bx1: ['sg-boxy-bicolor-01', 1200, 1600],
+  go: ['sg-mini-belle-gold-02', 1200, 1600], go1: ['sg-mini-belle-gold-01', 1200, 1600], si: ['sg-mini-belle-silver-02', 1200, 1600], si1: ['sg-mini-belle-silver-01', 1200, 1600],
+  ca: ['casio-digital-prateado-01', 941, 1255], ca2: ['casio-digital-prateado-02', 941, 1255],
+};
+/* cada cena: foto, foco e zoom no começo (a) e no fim (b), texto, estilo do texto e transição de entrada */
+const REELS = {
+  houston: {
+    cor: '#d9d9d9', nome: 'Saint Germain Houston', sub: 'Preto · 40 mm · pulseira de malha', estoque: 'Peça única',
+    cenas: [
+      { f: 'h1', a: [.5, .43, 2.3], b: [.5, .43, 1.9], t: 'Todo<br>preto.', st: 'big', size: 230, y: 1180, tr: 'flash' },
+      { f: 'h1', a: [.5, .5, 1.0], b: [.5, .47, 1.08], tr: 'punch' },
+      { f: 'h1', a: [.5, .86, 2.2], b: [.52, .82, 2.0], t: 'Malha<br>milanesa', st: 'ser', size: 120, y: 1240, tr: 'whip' },
+      { f: 'h2', a: [.4, .5, 1.25], b: [.38, .5, 1.35], t: '40 mm', st: 'big', size: 210, y: 1200, tr: 'punch' },
+      { f: 'h2', a: [.36, .48, 2.6], b: [.4, .5, 2.3], t: 'Sem<br>números.', st: 'big', size: 170, y: 1220, tr: 'whip' },
+      { f: 'h3', a: [.3, .6, 1.5], b: [.27, .6, 1.65], t: 'Sem<br>data.', st: 'big', size: 170, y: 1220, tr: 'punch' },
+      { f: 'h1', a: [.5, .43, 1.6], b: [.5, .43, 1.4], t: 'Só o<br>essencial.', st: 'ser', size: 140, y: 1220, tr: 'whip' },
+    ],
+    fim: 'h1',
+  },
+  esmeralda: {
+    cor: '#8fc3a8', nome: 'Pablo Raez Esmeralda', sub: 'Verde solar · pulseira integrada', estoque: 'Últimas 2',
+    cenas: [
+      { f: 'v1', a: [.43, .5, 2.1], b: [.43, .5, 1.8], t: 'Na luz<br>do sol…', st: 'ser', size: 140, y: 1240, tr: 'flash' },
+      { f: 'v3', a: [.49, .55, 2.1], b: [.49, .55, 1.85], t: '…e na<br>sombra.', st: 'ser', size: 140, y: 1240, tr: 'whip' },
+      { f: 'v4', a: [.45, .5, 1.05], b: [.45, .5, 1.15], t: 'Verde<br>solar.', st: 'big', size: 190, y: 1220, tr: 'punch' },
+      { f: 'v1', a: [.6, .3, 1.5], b: [.55, .35, 1.35], t: 'Pulseira<br>integrada', st: 'big', size: 140, y: 1240, tr: 'whip' },
+      { f: 'v3', a: [.56, .53, 3.0], b: [.56, .53, 2.7], t: 'Dia e<br>data', st: 'big', size: 170, y: 1240, tr: 'punch' },
+      { f: 'v2', a: [.47, .56, 1.1], b: [.47, .5, 1.2], t: '50 m', st: 'big', size: 230, y: 1200, tr: 'whip' },
+      { f: 'v1', a: [.43, .5, 1.2], b: [.43, .5, 1.05], tr: 'punch' },
+    ],
+    fim: 'v4',
+  },
+  colmeia: {
+    cor: '#bcd8ea', nome: 'Pablo Raez Colmeia', sub: 'Azul gelo · pulseira de aço', estoque: 'Últimas 2',
+    cenas: [
+      { f: 'c2', a: [.42, .45, 2.6], b: [.42, .45, 2.2], t: 'Repara no<br>mostrador.', st: 'ser', size: 130, y: 1260, tr: 'flash' },
+      { f: 'c1', a: [.41, .42, 1.15], b: [.41, .44, 1.05], tr: 'punch' },
+      { f: 'c1', a: [.42, .4, 2.8], b: [.4, .42, 2.5], t: 'Relevo em<br>colmeia', st: 'big', size: 140, y: 1240, tr: 'whip' },
+      { f: 'c2', a: [.42, .46, 1.4], b: [.42, .46, 1.6], t: 'Muda a cada<br>reflexo', st: 'ser', size: 120, y: 1240, tr: 'punch' },
+      { f: 'c1', a: [.3, .36, 2.4], b: [.33, .38, 2.2], t: 'Luneta<br>trabalhada', st: 'big', size: 140, y: 1240, tr: 'whip' },
+      { f: 'c3', a: [.4, .55, 1.25], b: [.4, .55, 1.4], t: 'Azul<br>gelo.', st: 'big', size: 190, y: 1220, tr: 'punch' },
+      { f: 'c4', a: [.49, .49, 1.15], b: [.49, .49, 1.0], tr: 'whip' },
+    ],
+    fim: 'c1',
+  },
+  femininos: {
+    cor: '#e3c88f', nome: 'Femininos', sub: 'Saint Germain · Casio', estoque: 'Cada um é peça única', multi: ['am', 'bx1', 'go1', 'si1', 'ca'],
+    cenas: [
+      { f: 'am', a: [.51, .49, 2.4], b: [.51, .5, 2.1], t: '5 femininos.<br>15 segundos.', st: 'big', size: 120, y: 1240, tr: 'flash' },
+      { f: 'am3', a: [.5, .5, 1.3], b: [.5, .5, 1.45], t: 'Romano', st: 'ser', size: 150, y: 1260, tr: 'punch' },
+      { f: 'bx', a: [.49, .44, 2.0], b: [.49, .44, 1.8], t: 'Quadrado', st: 'ser', size: 150, y: 1260, tr: 'whip' },
+      { f: 'go', a: [.52, .49, 1.9], b: [.52, .49, 1.7], t: 'Dourado', st: 'ser', size: 150, y: 1260, tr: 'punch' },
+      { f: 'si', a: [.5, .52, 1.9], b: [.5, .52, 1.7], t: 'Prateado', st: 'ser', size: 150, y: 1260, tr: 'whip' },
+      { f: 'ca', a: [.49, .5, 1.6], b: [.49, .5, 1.45], t: 'Digital', st: 'ser', size: 150, y: 1260, tr: 'punch' },
+      { f: 'multi', t: 'Qual é<br>o seu?', st: 'big', size: 170, y: 1300, tr: 'whip' },
+    ],
+    fim: 'go1',
+  },
+};
+const r = REELS[new URLSearchParams(location.search).get('r') || 'houston'];
+const FIM = 11.4, N = r.cenas.length, LEN = FIM / N;   // cenas iguais até o cartão final
+r.cenas.forEach((c, i) => { c.t0 = i * LEN; c.t1 = (i + 1) * LEN; });
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3), eIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, k) => a + (b - a) * k;
+const src = k => `${R}${F[k][0]}.jpg`;
+
+let h = '';
+r.cenas.forEach((c, i) => {
+  if (c.f === 'multi') {
+    h += `<div class="shot" id="s${i}"><div class="a" style="left:40px;top:250px;width:1000px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px">${r.multi.map(k =>
+      `<div class="mi" style="width:318px;height:424px;overflow:hidden;border-radius:6px"><img src="${src(k)}" style="position:static;width:100%;height:100%;object-fit:cover"></div>`).join('')}</div></div>`;
+  } else h += `<div class="shot" id="s${i}"><img src="${src(c.f)}"></div>`;
+  if (c.t) h += `<div class="txt ${c.st}" id="t${i}" style="top:${c.y}px;font-size:${c.size}px">${c.t}</div>`;
+});
+const F0 = F[r.fim];
+h += `<div class="a" id="fim">
+  <img src="${src(r.fim)}" style="position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(36px) brightness(.35)">
+  <div class="a fimfoto" style="left:190px;top:330px;width:700px;height:930px;overflow:hidden;border:10px solid #f1ece2;box-shadow:0 40px 80px rgba(0,0,0,.6)"><img src="${src(r.fim)}" style="width:100%;height:100%;object-fit:cover"></div>
+  <div class="a logo" style="left:0;width:1080px;text-align:center;top:200px">LU<i></i>RICOS</div>
+  <div class="a ser" style="left:40px;width:1000px;text-align:center;top:1310px;font-size:96px">${r.nome}</div>
+  <div class="a mono" style="left:0;width:1080px;text-align:center;top:1440px;color:#cfc8ba">${r.sub}</div>
+  <div class="a" style="left:0;width:1080px;text-align:center;top:1510px"><span class="chip mono" style="color:${r.cor};border-color:${r.cor};font-size:24px">${r.estoque}</span></div>
+  <div class="a mono" style="left:0;width:1080px;text-align:center;top:1630px;color:#fff;font-size:24px">Entrega em Marabá · chama no direct</div>
+</div>`;
+h += '<div class="a vin"></div><div class="a grao" id="grao"></div><div class="a" id="flash"></div>';
+document.getElementById('v').innerHTML = h;
+const $ = id => document.getElementById(id);
+
+/* posiciona a foto: foco (fx, fy) no centro da tela, zoom s sobre o tamanho que cobre 1080 × 1920 */
+function poe(img, k, fx, fy, s) {
+  const [, w, hh] = F[k], base = Math.max(1080 / w, 1920 / hh) * s, W = w * base, H = hh * base;
+  const x = clamp(540 - fx * W, 1080 - W, 0), y = clamp(960 - fy * H, 1920 - H, 0);
+  img.style.width = W + 'px'; img.style.height = H + 'px'; img.style.left = x + 'px'; img.style.top = y + 'px';
+}
+
+window.SFX = [];
+r.cenas.forEach((c, i) => {
+  if (c.tr === 'whip') SFX.push({ t: c.t0 - .1, s: 'whoosh', v: 1 });
+  if (c.tr === 'flash') SFX.push({ t: c.t0, s: 'hit', v: 1.2 });
+  if (c.tr === 'punch') SFX.push({ t: c.t0, s: 'hit', v: .8 });
+  if (c.t) SFX.push({ t: c.t0 + .12, s: c.st === 'big' ? 'stamp' : 'pop', v: 1 });
+});
+SFX.push({ t: FIM - 1.6, s: 'riser', v: 1 }, { t: FIM, s: 'hit', v: 1.3 }, { t: FIM + .5, s: 'brilho', v: 1 }, { t: DUR - .25, s: 'whoosh', v: 1.4 });
+
+window.render = t => {
+  r.cenas.forEach((c, i) => {
+    const s = $('s' + i), vis = t >= c.t0 && t < c.t1 && t < FIM;
+    s.style.opacity = vis ? 1 : 0;
+    const tx = $('t' + i);
+    if (!vis) { if (tx) tx.style.opacity = 0; return; }
+    const lt = t - c.t0, k = eIO(seg(t, c.t0, c.t1));
+    if (c.f !== 'multi') poe(s.querySelector('img'), c.f, lerp(c.a[0], c.b[0], k), lerp(c.a[1], c.b[1], k), lerp(c.a[2], c.b[2], k));
+    else s.querySelectorAll('.mi').forEach((m, j) => { const q = eOut(seg(lt, j * .07, j * .07 + .3)); m.style.opacity = q; m.style.transform = `scale(${lerp(.85, 1, q)})`; });
+    // transição de entrada
+    let tf = '', fl = 'none';
+    if (c.tr === 'whip') { const w = 1 - eOut(seg(lt, 0, .2)); tf = `translateX(${(i % 2 ? 1 : -1) * 1400 * w}px)`; if (w > .02) fl = `blur(${(16 * w).toFixed(1)}px)`; }
+    if (c.tr === 'punch') tf = `scale(${1 + .09 * Math.exp(-lt * 10)})`;
+    if (c.tr === 'flash') tf = `scale(${1 + .12 * Math.exp(-lt * 6)})`;
+    s.style.transform = tf; s.style.filter = fl;
+    if (tx) {
+      const q = seg(lt, .1, .26), sai = seg(t, c.t1 - .12, c.t1);
+      tx.style.opacity = q * (1 - sai);
+      tx.style.transform = c.st === 'big' ? `scale(${lerp(1.5, 1, eOut(q))})` : `translateY(${(1 - eOut(q)) * 50}px)`;
+    }
+  });
+  // cartão final
+  const kf = seg(t, FIM, FIM + .3);
+  $('fim').style.opacity = kf;
+  $('fim').querySelector('.fimfoto').style.transform = `scale(${lerp(1.15, 1, eOut(kf)) + .04 * seg(t, FIM, DUR)})`;
+  // flash: abertura, cortes "flash", entrada do cartão final e fim (emenda no começo)
+  let f = Math.max(seg(t, DUR - .25, DUR) * .9, t >= FIM && t < FIM + .15 ? .7 * (1 - seg(t, FIM, FIM + .15)) : 0);
+  r.cenas.forEach(c => { if (c.tr === 'flash' && t >= c.t0 && t < c.t0 + .15) f = Math.max(f, .8 * (1 - seg(t, c.t0, c.t0 + .15))); });
+  $('flash').style.opacity = f;
+  const fr = Math.round(t * FPS); $('grao').style.transform = `translate(${(fr * 71) % 300 - 150}px, ${(fr * 137) % 300 - 150}px)`;
+};
+window.DUR_TOTAL = DUR;
+window.render(0);
+</script>

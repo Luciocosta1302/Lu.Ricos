@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Cormorant+Garamond:ital,wght@1,600&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+/* Post do Casio Digital Prateado — LU.RICOS.
+   Ideia: um 80 gigante em segmentos de visor digital (anos 80), um número de cada lado do relógio real,
+   com os segmentos apagados aparecendo como num LCD. Essência da loja: Archivo larga em caixa alta + uma palavra em serifa itálica,
+   rótulos em mono, ponto vermelho quadrado, estoque num selo. Escala áurea: 185 · 115 · 71 · 44 · 21.
+   Uso: casio-post.html?f=feed (1080 × 1350) ou ?f=story (1080 × 1920). */
+:root { --ink: #111214; --ink2: #1b1c1f; --steel: #e9eae6; --red: #cc2744; --gold: #c9a462; --gold2: #f3d9a0; }
+html, body { margin: 0; background: #000; }
+.p { position: relative; width: 1080px; height: var(--h); overflow: hidden; isolation: isolate; font-family: Archivo, sans-serif; color: var(--steel);
+  background: radial-gradient(ellipse 70% 45% at 50% 52%, #2a2c31 0%, var(--ink2) 45%, var(--ink) 100%); }
+.p * { box-sizing: border-box; }
+.a { position: absolute; }
+.mono { font: 500 21px "Martian Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.title { font-weight: 800; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.025em; line-height: .9; }
+.title em { font: italic 600 1.12em/.8 "Cormorant Garamond", serif; text-transform: none; letter-spacing: -.01em; color: var(--gold2); }
+.logo { font-weight: 800; font-size: 44px; font-stretch: 125%; letter-spacing: -.01em; }
+.logo i { display: inline-block; width: 8px; height: 8px; background: var(--red); margin: 0 3px; }
+.chip { display: inline-block; padding: 9px 16px; border-radius: 999px; color: #2a0a0f; background: linear-gradient(180deg, var(--gold2), var(--gold)); }
+.grain { inset: 0; z-index: 50; opacity: .08; mix-blend-mode: overlay; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.scan { inset: 0; z-index: 3; opacity: .05; background: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 5px); }
+.watch { z-index: 20; filter: drop-shadow(0 40px 40px rgba(0,0,0,.6)) drop-shadow(0 8px 8px rgba(0,0,0,.4));
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 13%, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 13%, #000 80%, transparent 100%); }
+.glint { width: 70px; height: 70px; mix-blend-mode: screen; z-index: 30; }
+.glint::before, .glint::after { content: ""; position: absolute; left: 50%; top: 50%; background: radial-gradient(closest-side, #fff, rgba(255,240,210,.6) 30%, transparent); }
+.glint::before { width: 100%; height: 6%; transform: translate(-50%, -50%); } .glint::after { width: 6%; height: 100%; transform: translate(-50%, -50%); }
+</style>
+<body>
+<script>
+const F = new URLSearchParams(location.search).get('f') || 'feed';
+const H = F === 'story' ? 1920 : 1350, OY = F === 'story' ? 285 : 0;
+
+/* visor de 7 segmentos: cada dígito em SVG (100 × 180), com os segmentos apagados em "fantasma" */
+const SEG = { a: 'M18 6 H82 L72 16 H28 Z', b: 'M86 10 V84 L76 78 V20 Z', c: 'M86 96 V170 L76 160 V102 Z', d: 'M18 174 H82 L72 164 H28 Z',
+  e: 'M14 96 V170 L24 160 V102 Z', f: 'M14 10 V84 L24 78 V20 Z', g: 'M20 90 L28 83 H72 L80 90 L72 97 H28 Z' };
+const ON = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcfgd' };
+const digit = (n, x, w) => `<svg class="a" viewBox="0 0 100 180" style="left:${x}px;top:0;width:${w}px;transform:skewX(-6deg)">${
+  Object.entries(SEG).map(([k, d]) => `<path d="${d}" fill="${ON[n].includes(k) ? 'url(#lit)' : 'rgba(233,234,230,.05)'}"/>`).join('')}</svg>`;
+const lcd = (top) => { const w = 262;
+  return `<div class="a" style="left:0;top:${top}px;width:1080px;height:${w * 1.8}px;z-index:5">
+    <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2405a"/><stop offset="1" stop-color="#a51a33"/></linearGradient></defs></svg>
+    ${digit(8, 34, w)}${digit(0, 1080 - 34 - w, w)}
+    <div class="a mono" style="left:44px;top:${w * 1.8 + 22}px;opacity:.75">Visual</div>
+    <div class="a mono" style="right:44px;top:${w * 1.8 + 22}px;opacity:.75">anos 80</div>
+  </div>`; };
+
+const wh = 1180, ww = wh * 468 / 1179, wx = 540 - ww / 2, wy = 230 + OY;
+document.body.innerHTML = `<div class="p" style="--h:${H}px">
+  <div class="a scan"></div>
+  <div class="a" style="left:50%;top:${560 + OY}px;width:900px;height:900px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side, rgba(204,39,68,.22), transparent);z-index:4"></div>
+  ${lcd(520 + OY)}
+  <img class="a watch" src="../recortes-png/casio-digital.png" style="left:${wx}px;top:${wy}px;width:${ww}px">
+  <div class="a glint" style="left:${wx + ww * .2 - 35}px;top:${wy + wh * .262 - 35}px"></div>
+  <div class="a glint" style="left:${wx + ww * .86 - 35}px;top:${wy + wh * .55 - 35}px;transform:scale(.7)"></div>
+
+  <div class="a logo" style="left:64px;top:${60 + OY}px;z-index:40">LU<i></i>RICOS</div>
+  <div class="a mono" style="right:64px;top:${74 + OY}px;z-index:40;opacity:.7">Casio · Digital</div>
+  <div class="a title" style="left:64px;top:${150 + OY}px;font-size:115px;z-index:10">O digital<br><em>voltou.</em></div>
+
+  <div class="a mono" style="left:64px;right:64px;top:${F === 'story' ? 1596 : 1240}px;z-index:40;display:flex;align-items:center;gap:20px;white-space:nowrap;text-shadow:0 2px 14px #000,0 0 30px rgba(0,0,0,.9)">
+    <span>Novo, nunca usado</span><span style="color:var(--red)">◆</span><span>Entrega em Marabá</span><span style="color:var(--red)">◆</span><span class="chip">Peça única</span>
+  </div>
+  <div class="a grain"></div>
+</div>`;
+</script>

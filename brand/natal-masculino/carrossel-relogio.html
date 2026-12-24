@@ -1,0 +1,105 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&display=block">
+<style>
+/* Um carrossel por relógio (pedido do dono, 11/12/2026: "se for carrossel, os slides devem conversar entre si").
+   Os 5 slides contam uma história só, com a mesma foto de cena:
+   1 a cena e a frase · 2 a câmera chega no mostrador · 3 a foto real · 4 os detalhes · 5 o pedido pro direct.
+   ?w=romano|retangular|esmeralda|serrilhado|riviera &s=1..5 (feed 1080 × 1350). Fatos só os do site; sem preço. */
+html,body { margin:0; background:#000; }
+#s { position:relative; width:1080px; height:1350px; overflow:hidden; font-family:Archivo,sans-serif; color:#f4ede0; background:#0c0708; }
+.a { position:absolute; }
+.mono { font:400 20px "Martian Mono",monospace; letter-spacing:.16em; text-transform:uppercase; }
+.serif { font-family:"DM Serif Display",serif; line-height:1.02; letter-spacing:-.01em; text-shadow:0 2px 6px rgba(0,0,0,.35), 0 4px 40px rgba(0,0,0,.55); }
+.serif em { font-style:italic; color:var(--ouro); }
+.marca { font:800 26px Archivo; font-stretch:125%; letter-spacing:.04em; text-shadow:0 2px 16px rgba(0,0,0,.4); } .marca i { display:inline-block; width:8px; height:8px; background:#cc2744; margin:0 4px 3px; }
+.cena { position:absolute; inset:0; background-repeat:no-repeat; }
+.veu { position:absolute; inset:0; }
+.pontos { position:absolute; left:0; right:0; top:120px; display:flex; justify-content:center; gap:10px; }
+.pontos b { width:34px; height:3px; background:rgba(244,237,224,.3); border-radius:2px; } .pontos b.on { background:var(--ouro); }
+.foto { position:absolute; background:#fff; padding:16px 16px 64px; box-shadow:0 30px 60px rgba(0,0,0,.5); }
+.foto img { display:block; width:100%; height:100%; object-fit:cover; }
+.foto span { position:absolute; left:18px; bottom:20px; font:400 16px "Martian Mono"; letter-spacing:.12em; text-transform:uppercase; color:#1b1416; }
+.item { display:flex; justify-content:space-between; gap:30px; padding:24px 0; border-bottom:1px solid rgba(244,237,224,.22); }
+.item b { font:400 18px "Martian Mono"; letter-spacing:.14em; text-transform:uppercase; color:var(--ouro); white-space:nowrap; padding-top:8px; }
+.item span { font:500 34px/1.2 Archivo; text-align:right; }
+</style>
+<div id="s"></div>
+<script>
+const P = new URLSearchParams(location.search), W = P.get('w') || 'romano', S = +(P.get('s') || 1);
+const R = '../../assets/img/relogios/', CENA = 'cenas/';
+// fx, fy: centro do mostrador na foto de cena (fração) · z: zoom do slide 2 · pos1: enquadramento do slide 1
+const D = {
+  romano: { nome:'Pablo Raez Romano', ouro:'#e9c98d', fx:.48, fy:.62, z:2.0, pos1:.5,
+    f1:'Pra quem te ensinou<br>o valor do <em>tempo.</em>',
+    f2:'Algarismos romanos,<br>mostrador <em>quadriculado.</em>', s2:'Vai do trabalho ao casamento sem trocar de relógio.',
+    fotos:['romano-01.jpg'],
+    itens:[['Mostrador','Preto, textura quadriculada'],['Escala','Algarismos romanos'],['Funções','Horas, minutos, segundos e data'],['Pulseira','Couro preto, textura croco'],['Movimento','Quartzo']],
+    f5:'Ele vai <em>lembrar</em><br>desse Natal.' },
+  retangular: { nome:'Pablo Raez Retangular', ouro:'#ecc28f', fx:.47, fy:.55, z:2.6, pos1:.25,
+    f1:'Feito pra ser aberto<br>no dia <em>25.</em>',
+    f2:'Ponteiros azuis e coroa<br>com <em>pedra azul.</em>', s2:'Um ar clássico que pouca gente usa.',
+    fotos:['retangular-real-01.jpg','retangular-real-02.jpg','retangular-real-03.jpg'],
+    itens:[['Caixa','Retangular, prateada'],['Mostrador','Branco, algarismos romanos'],['Ponteiros','Azuis, coroa com pedra azul'],['Funções','Horas, minutos e data às 6h'],['Pulseira','Couro preto, textura croco']],
+    f5:'Pra quem não gosta<br>de nada <em>igual.</em>' },
+  esmeralda: { nome:'Pablo Raez Esmeralda', ouro:'#e3c98a', fx:.50, fy:.50, z:1.75, pos1:0,
+    f1:'O enfeite<br>que <em>faltava.</em>',
+    f2:'Um verde que muda<br>de tom com a <em>luz.</em>', s2:'Mostrador degradê com efeito solar.',
+    fotos:['verde-01.jpg','verde-02.jpg','verde-03.jpg'],
+    itens:[['Mostrador','Verde degradê, efeito solar'],['Caixa','Aço, pulseira integrada'],['Funções','Dia da semana e data'],['Água','Water resistant 50 m'],['Movimento','Quartzo']],
+    f5:'Fica lindo<br>debaixo da <em>árvore.</em>' },
+  serrilhado: { nome:'Pablo Raez Serrilhado', ouro:'#efd3a0', fx:.45, fy:.46, z:1.85, pos1:.15,
+    f1:'Tempo de<br><em>presentear.</em>',
+    f2:'A luneta serrilhada<br>pega a <em>luz.</em>', s2:'E deixa o relógio mais elegante.',
+    fotos:['serrilhado-real-01.jpg','serrilhado-real-02.jpg','serrilhado-real-03.jpg'],
+    itens:[['Mostrador','Branco solar, índices em bastão'],['Luneta','Serrilhada, prateada'],['Funções','Horas, minutos, segundos e data'],['Pulseira','Aço, elos'],['Movimento','Quartzo']],
+    f5:'Do Natal<br>ao <em>réveillon.</em>' },
+  riviera: { nome:'Technos Riviera', ouro:'#e8c372', fx:.48, fy:.50, z:2.0, pos1:.5,
+    f1:'Azul, dourado<br>e <em>embrulhado.</em>',
+    f2:'Azul solar, que muda<br>de tom com a <em>luz.</em>', s2:'E ainda mostra o dia da semana e a data.',
+    fotos:['riviera-02.jpg','riviera-01.jpg','riviera-03.jpg'],
+    itens:[['Mostrador','Azul solar, índices dourados'],['Luneta','Canelada, dourada'],['Funções','Dia da semana e data'],['Água','Resistente a 50 m'],['Pulseira','Aço bicolor, prata e dourado']],
+    f5:'Pra quem gosta<br>de ser <em>notado.</em>' },
+}[W];
+const s = document.getElementById('s'); s.style.setProperty('--ouro', D.ouro);
+const IMG = `url(${CENA}${W}.jpg)`, IW = 1080, IH = 1920; // a cena 9:16 na largura do post
+// cena cobrindo o post: z = zoom, (fx, fy) = ponto da foto que vai para (cx, cy) do post
+const fundo = (z, fx, fy, cx, cy, extra = '') => `<div class="cena" style="background-image:${IMG};background-size:${IW*z}px ${IH*z}px;background-position:${cx - fx*IW*z}px ${cy - fy*IH*z}px;${extra}"></div>`;
+const topo = () => `<div class="a marca" style="left:0;right:0;top:56px;text-align:center">LU<i></i>RICOS</div>
+  <div class="pontos">${[1,2,3,4,5].map(k=>`<b class="${k===S?'on':''}"></b>`).join('')}</div>`;
+const pe = (ia, seta = true) => `<div class="a mono" style="left:70px;bottom:56px;font-size:16px;opacity:.7">${ia ? 'Imagem ilustrativa · ' : ''}${D.nome}</div>
+  ${seta ? `<div class="a mono" style="right:70px;bottom:52px;font-size:22px;color:var(--ouro)">→</div>` : ''}`;
+const escuro = (a, b) => `<div class="veu" style="background:linear-gradient(rgba(0,0,0,${a}) 0%, rgba(0,0,0,${a*.6}) 32%, rgba(0,0,0,0) 52%, rgba(0,0,0,0) 72%, rgba(0,0,0,${b}) 100%)"></div>`;
+
+const T = {
+  // 1 · a cena (o post enquadra a foto 9:16 na altura certa)
+  1: () => fundo(1, .5, D.pos1, 540, D.pos1 * 1350) + escuro(.66, .55) + topo() +
+     `<div class="a serif" style="left:60px;right:60px;top:170px;text-align:center;font-size:104px">${D.f1}</div>` + pe(true),
+  // 2 · a câmera chega no mostrador
+  2: () => fundo(D.z, D.fx, D.fy, 540, 850) + escuro(.75, .7) + topo() +
+     `<div class="a serif" style="left:60px;right:60px;top:170px;text-align:center;font-size:76px">${D.f2}</div>
+      <div class="a" style="left:0;right:0;bottom:120px;text-align:center;font:500 30px Archivo;text-shadow:0 2px 14px rgba(0,0,0,.7)">${D.s2}</div>` + pe(true),
+  // 3 · a foto real, sobre a cena desfocada
+  3: () => fundo(1.1, D.fx, D.fy, 540, 675, 'filter:blur(34px) brightness(.45) saturate(1.1);inset:-60px') + topo() +
+     `<div class="a serif" style="left:60px;right:60px;top:166px;text-align:center;font-size:84px">Sem filtro,<br><em>assim ele é.</em></div>` +
+     (D.fotos.length === 1
+       ? `<div class="foto" style="left:250px;top:420px;width:548px;height:690px;rotate:-1.5deg"><img src="${R}${D.fotos[0]}"><span>Foto real</span></div>`
+       : `<div class="foto" style="left:96px;top:470px;width:420px;height:560px;rotate:-3deg"><img src="${R}${D.fotos[1]}"><span>Foto real</span></div>
+          <div class="foto" style="left:566px;top:470px;width:420px;height:560px;rotate:3deg"><img src="${R}${D.fotos[2]}"><span>Foto real</span></div>
+          <div class="foto" style="left:300px;top:420px;width:468px;height:624px;rotate:-.5deg"><img src="${R}${D.fotos[0]}"><span>Foto real</span></div>`) +
+     pe(false),
+  // 4 · os detalhes
+  4: () => fundo(1.1, D.fx, D.fy, 540, 675, 'filter:blur(34px) brightness(.38) saturate(1.1);inset:-60px') + topo() +
+     `<div class="a serif" style="left:80px;top:180px;font-size:104px">Os <em>detalhes.</em></div>
+      <div class="a mono" style="left:84px;top:310px;font-size:18px;opacity:.75">${D.nome}</div>
+      <div class="a" style="left:80px;right:80px;top:380px">${D.itens.map(([k,v])=>`<div class="item"><b>${k}</b><span>${v}</span></div>`).join('')}</div>
+      <div class="a" style="left:80px;right:80px;top:900px;font:500 30px/1.4 Archivo">Entrega em Marabá em até 2 dias úteis.<br><span style="opacity:.75">Pix ou cartão, com opção de parcelar.</span></div>` + pe(false),
+  // 5 · o pedido: volta à cena, mais aberta
+  5: () => fundo(1, .5, D.pos1, 540, D.pos1 * 1350, 'filter:brightness(.55)') + escuro(.5, .85) + topo() +
+     `<div class="a serif" style="left:60px;right:60px;top:180px;text-align:center;font-size:104px">${D.f5}</div>
+      <div class="a" style="left:0;right:0;bottom:200px;text-align:center;font:500 40px Archivo">Comenta <b style="font-weight:900;color:#fff;background:#cc2744;padding:6px 18px">PRESENTE</b></div>
+      <div class="a" style="left:0;right:0;bottom:140px;text-align:center;font:500 28px Archivo;opacity:.9">que eu te mando as fotos e os detalhes no direct.</div>` + pe(true, false),
+};
+s.innerHTML = T[S]();
+const img = new Image(); img.src = `${CENA}${W}.jpg`;
+window.pronto = Promise.all([document.fonts.ready, img.decode().catch(()=>{}), ...[...document.images].map(i => i.decode().catch(() => {}))]);
+</script>

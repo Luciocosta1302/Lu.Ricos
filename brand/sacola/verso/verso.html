@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Sacola LU.RICOS — verso</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@500&display=block">
+<style>
+/* Verso da sacola: QR code real (gerado com segno, testado) que leva à loja.
+   ?fundo=0 → fundo transparente (para aplicar no mockup); padrão: fundo grafite (arte para a gráfica). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+.f{position:relative;width:1600px;height:2100px;font-family:Archivo,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center}
+.f.g{background:#1d1b18}
+.tit{margin-top:360px;font-weight:900;font-size:150px;line-height:.95;letter-spacing:-.01em}
+.tit span{color:#cc2744}
+.qr{margin-top:90px;background:#f1ebdd;border-radius:46px;padding:62px}
+.qr img{display:block;width:560px;height:560px}
+.sub{margin-top:70px;font-weight:700;font-size:62px;line-height:1.15}
+.url{margin-top:26px;font-family:'Martian Mono',monospace;font-size:38px;letter-spacing:.08em;opacity:.8}
+.pe{position:absolute;bottom:150px;left:0;right:0;font-family:'Martian Mono',monospace;font-size:36px;letter-spacing:.1em;opacity:.9}
+</style></head><body>
+<div class="f" id="f">
+ <div class="tit">Tem mais relógio<br><span>te esperando.</span></div>
+ <div class="qr"><img src="qr-loja.svg" alt="QR code da loja"></div>
+ <div class="sub">Aponte a câmera e veja<br>a vitrine completa</div>
+ <div class="url">storeluricos.netlify.app</div>
+ <div class="pe">(94) 98137-1647 · @lu.ricos</div>
+</div>
+<script>
+if(new URLSearchParams(location.search).get('fundo')!=='0')document.getElementById('f').classList.add('g');
+document.fonts.ready.then(()=>document.body.dataset.ok=1);
+</script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+/* Camadas de texto (PNG transparente, 1080 × 1920) do vídeo de apresentação do Vintage Amber.
+   ?c=titulo | detalhe | real | fim  — o fim é opaco (cartão final). */
+html, body { margin: 0; background: transparent; }
+#c { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Archivo, sans-serif; color: #f1e4c6; }
+.a { position: absolute; left: 0; width: 1080px; text-align: center; }
+.logo { font-weight: 800; font-size: 44px; font-stretch: 125%; letter-spacing: -.01em; color: #fff; }
+.logo i { display: inline-block; width: 10px; height: 10px; background: #cc2744; margin: 0 4px; }
+.ser { font-family: "Bodoni Moda", serif; font-style: italic; font-weight: 500; letter-spacing: -.015em; line-height: 1; }
+.mono { font: 500 24px "Martian Mono", monospace; letter-spacing: .18em; text-transform: uppercase; }
+.sombra { text-shadow: 0 6px 30px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.6); }
+.chip { display: inline-block; padding: 14px 28px 13px; border: 2px solid #c9a462; border-radius: 999px; color: #e3c88f; }
+</style>
+<div id="c"></div>
+<script>
+const c = new URLSearchParams(location.search).get('c') || 'titulo';
+const logo = y => `<div class="a logo" style="top:${y}px">LU<i></i>RICOS</div>`;
+let h = '';
+if (c === 'titulo') h = logo(150) + `<div class="a mono sombra" style="top:1600px;color:#e3c88f">Saint Germain</div><div class="a ser sombra" style="top:1650px;font-size:120px">Vintage Amber</div>`;
+if (c === 'detalhe') h = `<div class="a mono sombra" style="top:1500px;color:#e3c88f">Romanos · ponteiros azuis</div><div class="a ser sombra" style="top:1560px;font-size:96px">Mostrador creme</div>`;
+if (c === 'real') h = `<div class="a mono sombra" style="top:1620px;color:#fff;font-size:22px">Foto real da peça</div>`;
+if (c === 'fim') h = `<div style="position:absolute;inset:0;background:#0d0c0b"></div>
+  <img src="still-pedestal.png" style="position:absolute;left:-80px;top:-80px;width:1240px;height:2080px;object-fit:cover;filter:blur(40px) brightness(.35)">
+  <img src="../../assets/img/relogios/sg-vintage-amber-01.jpg" style="position:absolute;left:215px;top:360px;width:650px;height:866px;object-fit:cover;border:10px solid #f1ece2;box-shadow:0 40px 80px rgba(0,0,0,.6)">
+  ${logo(220)}
+  <div class="a ser" style="top:1300px;font-size:96px">Vintage Amber</div>
+  <div class="a mono" style="top:1420px;color:#cfc8ba">Saint Germain · relógio feminino</div>
+  <div class="a" style="top:1500px"><span class="chip mono" style="font-size:24px">Peça única</span></div>
+  <div class="a mono" style="top:1620px;color:#fff;font-size:24px">Entrega em Marabá · chama no direct</div>`;
+document.getElementById('c').innerHTML = h;
+</script>

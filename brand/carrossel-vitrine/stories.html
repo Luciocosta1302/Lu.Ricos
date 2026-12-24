@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Stories da vitrine — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500&display=block">
+<style>
+/* Stories pra divulgar o carrossel "A vitrine da LU.RICOS", no jeito dos stories do dono:
+   imagem cheia, logo grande, 1–2 frases em Archivo condensada, espaço livre embaixo pra figurinha. Sem Bodoni, sem vinheta. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Archivo,sans-serif;color:#fff}
+.s img.bg{position:absolute}
+.topo{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{width:620px;filter:drop-shadow(0 3px 10px #0007)}
+.f1{margin-top:34px;font-weight:800;font-stretch:72%;font-size:88px;line-height:1;text-shadow:0 3px 14px #0008}
+.f2{margin-top:16px;font-weight:650;font-stretch:88%;font-size:46px;line-height:1.1;text-shadow:0 1px 3px #000a,0 2px 14px #000a}
+.esc .f1,.esc .f2{color:#1f1d1a;text-shadow:none}
+.nota{position:absolute;left:0;right:0;text-align:center;font:400 20px "Martian Mono",monospace;letter-spacing:.08em;opacity:.85;text-shadow:0 1px 6px #000a}
+</style></head>
+<body><div id="out"></div>
+<script>
+const S=[
+ // 1 · fachada à noite: a placa já tem a marca, então o texto vai embaixo, num degradê escuro
+ `<img class="bg" src="fundos/fachada-cheia.jpg" style="height:1920px;left:50%;top:0;transform:translateX(-50%)">
+  <img src="../logo-lu-ricos-grafite.png" style="position:absolute;left:540px;top:314px;width:470px;transform:translate(-50%,-50%);opacity:.92;mix-blend-mode:multiply">
+  <div style="position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(#0000,#000c 55%)"></div>
+  <div class="topo" style="top:1250px"><div class="f1">Post novo no feed!</div><div class="f2">E se a LU.RICOS tivesse uma vitrine?</div></div>
+  <div class="nota" style="top:1530px">IMAGEM ILUSTRATIVA</div>`,
+ // 2 · a parede com os 6 nichos, sobre a pedra
+ `<div style="position:absolute;inset:0;background:#e6ddcd"></div>
+  <img class="bg" src="fundos/parede-cheia.jpg" style="width:1080px;left:0;top:440px;-webkit-mask-image:linear-gradient(#0000,#000 9%,#000 90%,#0000);mask-image:linear-gradient(#0000,#000 9%,#000 90%,#0000)">
+  <div class="topo esc" style="top:190px"><img class="logo" src="../logo-lu-ricos-grafite.png" style="filter:none"><div class="f1">6 relógios femininos</div><div class="f2">um em cada nicho · disponíveis hoje</div></div>
+  <div class="nota" style="top:1585px;color:#2a2722;text-shadow:none">IMAGEM ILUSTRATIVA</div>`,
+ // 3 · de perto, no nicho vermelho (Mini Belle Silver)
+ `<img class="bg" src="ia/silver-a.jpg" style="width:2444px;left:${540-908*1.345}px;top:${-(391+45)*1.345}px">
+  <div class="topo" style="top:190px"><img class="logo" src="../logo-lu-ricos-branca.png"><div class="f1">Qual desses ficaria</div><div class="f2" style="font-size:56px;font-weight:800;font-stretch:72%">na sua vitrine?</div><div class="nota" style="position:static;margin-top:18px">IMAGEM ILUSTRATIVA</div></div>`,
+ // 4 · de perto (Gold): chamada final
+ `<img class="bg" src="ia/gold-a.jpg" style="width:2444px;left:${540-908*1.345}px;top:${-(391+45)*1.345}px">
+  <div class="topo" style="top:190px"><img class="logo" src="../logo-lu-ricos-branca.png"><div class="f1">Já tá no feed!</div><div class="f2">arrasta, escolhe e comenta o número</div><div class="nota" style="position:static;margin-top:18px">IMAGEM ILUSTRATIVA · RELÓGIOS À VENDA HOJE</div></div>`,
+];
+const n=+(new URLSearchParams(location.search).get('n')||0);
+document.getElementById('out').innerHTML=(n?[S[n-1]]:S).map(x=>`<div class="s">${x}</div>`).join('');
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode()))).then(()=>document.body.dataset.ok=1);
+</script></body></html>

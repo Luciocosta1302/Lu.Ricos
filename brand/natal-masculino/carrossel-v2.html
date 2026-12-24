@@ -1,0 +1,148 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Martian+Mono:wght@400;500&display=block">
+<style>
+/* Carrossel v2 "Guia de presente pra ele" (feed 1080 × 1350). ?s=1..7
+   Uma revista: capa editorial, um "tipo de homem" por página com cenário próprio
+   (holofote, régua áurea, verde, risca de giz, faixas ouro e azul) e o fecho em papel de presente.
+   O que se repete: cabeçalho, numeral romano do tipo (I, II, III, IIII, V), rótulos mono, serifa itálica, foto real recortada.
+   Escala áurea: 300 · 185 · 115 · 71 · 44 · 27. Sem preço e sem urgência. */
+:root { --ink:#111214; --aco:#e9eae6; --creme:#efe8da; --red:#cc2744; --ouro:#c9a462; }
+html,body { margin:0; width:1080px; height:1350px; overflow:hidden; }
+#s { position:relative; width:1080px; height:1350px; overflow:hidden; font-family:Archivo,sans-serif; color:var(--ink); }
+.a { position:absolute; }
+.grao::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:50; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .46 0 0 0 0 .4 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode:multiply; }
+.escuro.grao::after { background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode:screen; }
+.mono { font:400 27px "Martian Mono",monospace; letter-spacing:.14em; text-transform:uppercase; }
+.it { font-family:"Bodoni Moda",serif; font-style:italic; font-weight:500; line-height:1; letter-spacing:-.01em; }
+.bod { font-family:"Bodoni Moda",serif; font-weight:700; line-height:.82; letter-spacing:-.03em; }
+.marca { font:800 27px Archivo; font-stretch:125%; letter-spacing:.02em; } .marca i { display:inline-block; width:8px; height:8px; background:var(--red); margin:0 4px 3px; }
+.rel { position:absolute; filter:drop-shadow(0 40px 40px rgba(0,0,0,.35)) drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
+.fade { -webkit-mask-image:linear-gradient(#000 70%, transparent 98%); mask-image:linear-gradient(#000 70%, transparent 98%); }
+.fade2 { -webkit-mask-image:linear-gradient(transparent 0%, #000 16%, #000 80%, transparent 99%); mask-image:linear-gradient(transparent 0%, #000 16%, #000 80%, transparent 99%); }
+.contorno { color:transparent; -webkit-text-stroke:2px currentColor; }
+.selo { position:absolute; width:200px; height:200px; }
+</style>
+<div id="s" class="grao"></div>
+<script>
+const S = +(new URLSearchParams(location.search).get('s') || 1), C = '../recortes-png/';
+// cabeçalho de revista: marca à esquerda, seção no meio, página à direita
+const topo = (i, cor = 'var(--ink)', sub = 'var(--red)') => `
+  <div class="a marca" style="left:80px;top:72px;color:${cor}">LU<i></i>RICOS</div>
+  <div class="a mono" style="left:0;right:0;top:76px;text-align:center;font-size:20px;color:${cor};opacity:.7">Guia de presente · Natal 2026</div>
+  <div class="a mono" style="right:80px;top:76px;font-size:20px;color:${cor}"><span style="color:${sub}">0${i}</span> / 07</div>
+  <div class="a" style="left:80px;right:80px;top:124px;height:1px;background:${cor};opacity:.25"></div>`;
+// bloco do pé: nome do relógio e fatos reais
+const pe = (nome, fatos, cor = 'var(--ink)', sub = 'var(--red)') => `
+  <div class="a" style="left:80px;right:80px;bottom:150px;height:1px;background:${cor};opacity:.25"></div>
+  <div class="a mono" style="left:80px;bottom:92px;font-size:20px;color:${cor}"><span style="color:${sub}">■</span>&nbsp; ${nome}</div>
+  <div class="a mono" style="left:80px;bottom:56px;font-size:18px;color:${cor};opacity:.7">${fatos}</div>
+  <div class="a mono" style="right:80px;bottom:92px;font-size:18px;color:${cor};opacity:.5">Foto real · Marabá</div>`;
+// rótulo do tipo + numeral romano em contorno
+const tipo = (num, nome, cor, sub, top = 176) => `
+  <div class="a bod" style="right:72px;top:${top - 10}px;font-size:185px;color:${sub}">${num}</div>
+  <div class="a mono" style="left:80px;top:${top + 4}px;font-size:22px;color:${sub}">Tipo ${num}</div>
+  <div class="a it" style="left:74px;top:${top + 44}px;font-size:115px;color:${cor}">${nome}</div>`;
+const selo = (txt, cor) => `<svg class="selo" viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+  <text style="font:500 15px 'Martian Mono';letter-spacing:4.2px;text-transform:uppercase" fill="${cor}"><textPath href="#c">${txt}</textPath></text>
+  <path d="M100 82v36M82 100h36" stroke="${cor}" stroke-width="2"/></svg>`;
+
+const T = {
+// 1 · CAPA — revista em papel creme, "ELE?" gigante atrás do Prata
+1: () => { s.style.background = 'radial-gradient(ellipse at 50% 55%, #f6f1e6 0%, var(--creme) 55%, #e2d9c6 100%)'; return topo(1) + `
+  <div class="a it" style="left:80px;top:178px;font-size:115px;line-height:1.02">Não sabe<br>o que dar pra</div>
+  <div class="a bod" style="left:0;right:0;top:445px;text-align:center;font-size:430px;letter-spacing:-.04em">ELE<span style="color:var(--red)">?</span></div>
+  <img class="rel fade" src="${C}prata.png" style="left:300px;top:420px;width:470px;transform:rotate(-4deg)">
+  <div class="a" style="left:80px;top:960px;width:360px">
+    <div class="mono" style="font-size:20px;color:var(--red)">Nesta edição</div>
+    <div class="it" style="font-size:44px;margin-top:14px;line-height:1.08">5 relógios,<br>5 tipos de homem.</div></div>
+  <div class="a" style="right:80px;top:960px;width:360px;text-align:right">
+    <div class="mono" style="font-size:20px;color:var(--red)">Entrega</div>
+    <div class="it" style="font-size:44px;margin-top:14px;line-height:1.08">Em Marabá,<br>em 2 dias úteis.</div></div>
+  <div class="selo" style="left:800px;top:160px;transform:rotate(-12deg)">${selo('Guia de Natal · Lu.Ricos · 2026 · ', '#111214')}</div>
+  <div class="a" style="left:80px;right:80px;bottom:150px;height:1px;background:#111214;opacity:.25"></div>
+  <div class="a mono" style="left:80px;bottom:92px;font-size:20px">Pablo Raez Prata · foto real</div>
+  <div class="a mono" style="right:80px;bottom:88px;font-size:24px">Arrasta <span style="color:var(--red)">→</span></div>`; },
+
+// 2 · TIPO I, O CLÁSSICO — palco escuro, holofote, poeira de luz, reflexo no chão
+2: () => { s.className = 'grao escuro'; s.style.background = '#0d0d0f'; return `
+  <div class="a" style="left:190px;top:-80px;width:700px;height:1250px;background:linear-gradient(180deg,rgba(255,244,222,.20),rgba(255,244,222,.05) 70%,transparent);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(18px)"></div>
+  <div class="a" style="left:240px;top:1010px;width:600px;height:120px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,240,215,.28),transparent 70%)"></div>
+  ${Array.from({length:46},(_,k)=>{const x=300+((k*137)%480),y=180+((k*251)%820),r=1+(k%3);return `<div class="a" style="left:${x}px;top:${y}px;width:${r*2}px;height:${r*2}px;border-radius:50%;background:#fff3dc;opacity:${.15+(k%5)*.1}"></div>`}).join('')}
+  ${topo(2, '#efe8da')}
+  ${tipo('I', 'O clássico.', '#efe8da', '#cc2744')}
+  <img class="rel" src="${C}romano.png" style="left:290px;top:470px;width:500px">
+  <img class="a" src="${C}romano.png" style="left:290px;top:1050px;width:500px;transform:scaleY(-1);opacity:.18;-webkit-mask-image:linear-gradient(transparent 70%,#000);mask-image:linear-gradient(transparent 70%,#000)">
+  <div class="a it" style="left:80px;top:385px;font-size:44px;color:#efe8da;opacity:.85;width:700px;line-height:1.15">Pro pai. Ele não gosta de moda,<br>gosta do que dura.</div>
+  ${pe('Pablo Raez Romano', 'Romanos · couro preto', '#efe8da')}`; },
+
+// 3 · TIPO II, O ELEGANTE — papel creme, construção do retângulo áureo em traço fino
+3: () => { s.style.background = 'radial-gradient(ellipse at 60% 55%, #f7f3ea 0%, var(--creme) 60%, #e3dac8 100%)';
+  const x = 300, y = 430, w = 618, h = 382; // retângulo áureo: 618 × 382
+  return topo(3) + tipo('II', 'O elegante.', '#111214', '#cc2744') + `
+  <svg class="a" style="left:0;top:0" width="1080" height="1350">
+    <g fill="none" stroke="#111214" stroke-width="1.2" opacity=".35">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}"/>
+      <line x1="${x+382}" y1="${y}" x2="${x+382}" y2="${y+h}"/>
+      <line x1="${x+382}" y1="${y+236}" x2="${x+w}" y2="${y+236}"/>
+      <line x1="${x+382+90}" y1="${y+236}" x2="${x+382+90}" y2="${y+h}"/>
+      <line x1="${x-60}" y1="${y}" x2="${x+w+60}" y2="${y}" stroke-dasharray="4 8"/>
+      <line x1="${x-60}" y1="${y+h}" x2="${x+w+60}" y2="${y+h}" stroke-dasharray="4 8"/>
+    </g>
+    <path d="M${x+382},${y+h} A382,382 0 0 1 ${x},${y} M${x+382},${y} A236,236 0 0 1 ${x+w},${y+236}" fill="none" stroke="#cc2744" stroke-width="2"/>
+    <text x="${x+w}" y="${y-18}" text-anchor="end" style="font:400 18px 'Martian Mono';letter-spacing:3px" fill="#111214" opacity=".6">1 : 1,618</text>
+  </svg>
+  <img class="rel fade2" src="${C}retangular.png" style="left:358px;top:345px;width:266px;transform:rotate(-4deg)">
+  <div class="a it" style="left:80px;top:950px;font-size:71px;width:900px;line-height:1.05">Pro namorado. O formato de relógio <span style="color:var(--red)">mais elegante</span> que existe.</div>
+  ${pe('Pablo Raez Retangular', 'Ponteiros azuis · coroa com pedra azul')}`; },
+
+// 4 · TIPO III, O ESTILOSO — verde profundo, "VERDE" gigante atrás do relógio, faixa de luz
+4: () => { s.className = 'grao escuro'; s.style.background = 'radial-gradient(ellipse at 55% 45%, #1f5446 0%, #12302a 55%, #0a1c18 100%)'; return `
+  <div class="a" style="left:-200px;top:300px;width:1500px;height:260px;background:linear-gradient(90deg,transparent,rgba(170,240,210,.10),transparent);transform:rotate(-24deg);filter:blur(30px)"></div>
+  ${topo(4, '#d8d2c1', '#8fc3a8')}
+  ${tipo('III', 'O estiloso.', '#d8d2c1', '#8fc3a8')}
+  <div class="a" style="left:0;right:0;top:590px;text-align:center;font:900 270px Archivo;font-stretch:100%;letter-spacing:-.04em;color:#8fc3a8;opacity:.9">VERDE</div>
+  <img class="rel fade2" src="${C}esmeralda.png" style="left:372px;top:330px;width:336px">
+  <div class="a it" style="left:80px;top:1010px;font-size:44px;color:#d8d2c1;width:520px;line-height:1.15">Pro irmão. Um verde que<br>muda de tom com a luz.</div>
+  ${pe('Pablo Raez Esmeralda', 'Pulseira integrada · dia e data', '#d8d2c1', '#8fc3a8')}`; },
+
+// 5 · TIPO IIII, O EXECUTIVO — grafite com risca de giz, como um terno
+5: () => { s.className = 'grao escuro'; s.style.background = `repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,.07) 34px 35px), radial-gradient(ellipse at 50% 50%, #2a2c31 0%, #17181b 70%)`; return `
+  ${topo(5, '#e9eae6')}
+  ${tipo('IIII', 'O executivo.', '#e9eae6', '#cc2744')}
+  <div class="a mono" style="right:80px;top:372px;font-size:16px;color:#e9eae6;opacity:.55;text-align:right">IIII, e não IV:<br>como nos relógios</div>
+  <img class="rel fade2" src="${C}serrilhado.png" style="left:330px;top:440px;width:420px;transform:rotate(5deg)">
+  <div class="a it" style="left:80px;top:1010px;font-size:44px;color:#e9eae6;width:600px;line-height:1.15">Pro cara do social. Combina<br>com camisa, terno e reunião.</div>
+  ${pe('Pablo Raez Serrilhado', 'Luneta serrilhada · data', '#e9eae6')}`; },
+
+// 6 · TIPO V, O VAIDOSO — faixas diagonais azul e creme, título em ouro
+6: () => { s.className = 'grao escuro'; s.style.background = `linear-gradient(-20deg, #dccab0 0 31%, #1c2943 31% 43%, #dccab0 43% 52%, #1c2943 52%)`; return `
+  <div class="a" style="right:-120px;top:-120px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,180,.22),transparent 65%)"></div>
+  ${topo(6, '#dccab0', '#c9a462')}
+  ${tipo('V', 'O vaidoso.', '#dccab0', '#c9a462')}
+  <div class="a" style="left:76px;top:360px;font:900 115px/0.9 Archivo;font-stretch:118%;letter-spacing:-.02em;color:#dccab0">OURO<br><span style="color:#c9a462">E AZUL.</span></div>
+  <img class="rel" src="${C}riviera.png" style="left:650px;top:690px;width:330px;transform:rotate(-38deg)">
+  <div class="a it" style="left:80px;top:572px;font-size:44px;color:#dccab0;width:460px;line-height:1.12">Pra quem gosta<br>de chamar atenção.</div>
+  ${pe('Technos Riviera', 'Azul solar · dia e data · 50 m', '#1c2943', '#cc2744')}`; },
+
+// 7 · FECHO — papel de presente vermelho, fita creme, comentário "PRESENTE"
+7: () => { s.className = 'grao escuro'; s.style.background = 'radial-gradient(ellipse at 50% 40%, #d8334f 0%, #cc2744 50%, #a81d35 100%)'; return `
+  <div class="a" style="left:0;top:0;width:1080px;height:1350px;opacity:.10;background:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 26px)"></div>
+  <div class="a" style="left:880px;top:480px;width:96px;height:870px;background:linear-gradient(90deg,#d9c9a8,#f1e6cf 50%,#d9c9a8)"></div>
+  <div class="a" style="left:0;top:520px;width:1080px;height:250px;background:linear-gradient(180deg,#d9c9a8,#f3e9d4 50%,#d9c9a8);box-shadow:0 10px 30px rgba(0,0,0,.18)"></div>
+  <style>.marca i{background:#f3e9d4}</style>${topo(7, '#f3e9d4', '#f3e9d4')}
+  <div class="a it" style="left:80px;top:200px;font-size:115px;color:#f3e9d4;line-height:1.02">Gostou de<br>algum? Comenta</div>
+  <div class="a" style="left:60px;top:548px;font:900 168px/1 Archivo;font-stretch:96%;letter-spacing:-.03em;color:#cc2744">PRESENTE</div>
+  <div class="a" style="left:80px;top:830px;width:640px;display:flex;gap:22px;align-items:flex-start">
+    <div style="width:66px;height:66px;border-radius:50%;background:#f3e9d4;flex:none;display:grid;place-items:center;font:800 22px Archivo;color:#cc2744">você</div>
+    <div style="font:400 30px/1.35 Archivo;color:#fff"><b style="font-weight:700">você</b> &nbsp;presente 🎁<br><span style="font-size:22px;opacity:.7">agora · Responder</span></div></div>
+  <div class="a" style="left:168px;top:960px;width:600px;display:flex;gap:18px;align-items:flex-start">
+    <div style="width:50px;height:50px;border-radius:50%;background:#111214;flex:none;display:grid;place-items:center"><i style="width:8px;height:8px;background:#cc2744;display:block"></i></div>
+    <div style="font:400 26px/1.35 Archivo;color:#fff"><b style="font-weight:700">lu.ricos</b> &nbsp;Te mandei as fotos no direct!</div></div>
+  <div class="a" style="left:80px;right:80px;bottom:150px;height:1px;background:#f3e9d4;opacity:.35"></div>
+  <div class="a mono" style="left:80px;bottom:92px;font-size:20px;color:#f3e9d4">Entrega em Marabá em 2 dias úteis</div>
+  <div class="a mono" style="left:80px;bottom:56px;font-size:20px;color:#f3e9d4">Pix ou cartão, com opção de parcelar</div>
+  <div class="a mono" style="right:80px;top:1080px;font-size:16px;color:#f3e9d4;opacity:.8;writing-mode:vertical-rl">@lu.ricos</div>`; },
+};
+const s = document.getElementById('s');
+s.innerHTML = T[S]();
+</script>

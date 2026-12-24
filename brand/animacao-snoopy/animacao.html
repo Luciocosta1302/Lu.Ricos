@@ -1,0 +1,434 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@600&family=Martian+Mono:wght@500&display=swap">
+<style>
+/* Animação 2D "Por que o Snoopy está nos relógios?" — LU.RICOS (Reels 1080 × 1920, 30 fps).
+   Estilos de referência enviados pelo dono: colagem editorial (fundo de papel claro, objetos recortados em
+   preto e branco com retícula, círculo amarelo de destaque, legenda curta numa pílula) + motion minimalista
+   (número gigante, palavras que entram em sequência, bloco verde-sálvia, gráfico simples).
+   Sem desenhar o personagem nem usar logotipos de marcas: tudo aqui é ilustração própria.
+   window.render(t) desenha o quadro do segundo t; o render.cjs grava quadro a quadro. */
+:root { --paper: #f1f0ec; --ink: #1b1b1c; --gray: #8d8d8d; --yellow: #f2e48c; --sage: #a9c7b4; --red: #cc2744; }
+html, body { margin: 0; background: var(--paper); }
+#v { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #efefed url(ref/papel.jpg) center/cover; font-family: Archivo, sans-serif; color: var(--ink); }
+.a { position: absolute; }
+.cena { position: absolute; inset: 0; opacity: 0; z-index: 1; }
+.grain { inset: 0; z-index: 90; opacity: .07; mix-blend-mode: multiply; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .4  0 0 0 0 .4  0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.recorte { filter: drop-shadow(0 18px 22px rgba(0,0,0,.16)) drop-shadow(0 3px 4px rgba(0,0,0,.12)); }
+.sol { border-radius: 50%; background: var(--yellow); }
+.pilula { left: 50%; top: 1470px; transform: translateX(-50%); z-index: 80; padding: 16px 28px; border-radius: 14px; background: rgba(70,70,72,.88); color: #fff; font: 500 40px/1.25 Archivo, sans-serif; text-align: center; white-space: normal; max-width: 900px; width: max-content; }
+.head { font-weight: 800; letter-spacing: -.025em; line-height: .98; }
+.mao { font-family: Caveat, cursive; font-weight: 600; }
+.mono { font: 500 26px "Martian Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.w { display: inline-block; }
+.foto { background: #fff; padding: 14px; box-shadow: 0 22px 34px rgba(0,0,0,.18), 0 3px 6px rgba(0,0,0,.12); overflow: hidden; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12) brightness(1.03); }
+.foto::after { content: ""; position: absolute; inset: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='3' cy='3' r='1' fill='rgba(0,0,0,.18)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; opacity: .5; }
+.credito { right: 64px; top: 150px; font-size: 18px; color: #777; }
+.chip { padding: 6px 22px; border-radius: 999px; background: #1b1b1c; color: #f1f0ec; font-size: 56px !important; }
+.aside { font-family: Caveat, cursive; font-weight: 600; color: #cc2744; }
+</style>
+<body>
+<div id="v"></div>
+<script>
+/* ---------- utilidades de tempo ---------- */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eBack = x => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+
+/* ---------- desenhos em SVG (preto e branco com retícula, como recorte de jornal) ---------- */
+const DEFS = `<svg width="0" height="0" style="position:absolute"><defs>
+  <pattern id="ret" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.7" fill="rgba(0,0,0,.28)"/></pattern>
+  <pattern id="ret2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.2" fill="rgba(0,0,0,.18)"/></pattern>
+  <linearGradient id="aco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#a9a9a9"/><stop offset=".6" stop-color="#e6e6e6"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+  <linearGradient id="prata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#c9c9c9"/><stop offset=".55" stop-color="#f5f5f5"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
+  <radialGradient id="mar" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#9c9c9c"/></radialGradient>
+</defs></svg>`;
+
+// cronógrafo genérico (sem marca): luneta com escala, 3 submostradores, ponteiros
+function cronografo() {
+  let ticks = '', idx = '';
+  for (let i = 0; i < 60; i++) { const a = i * 6 * Math.PI / 180, r1 = i % 5 ? 176 : 170; ticks += `<line x1="${200 + Math.sin(a) * r1}" y1="${200 - Math.cos(a) * r1}" x2="${200 + Math.sin(a) * 182}" y2="${200 - Math.cos(a) * 182}" stroke="#eee" stroke-width="${i % 5 ? 1.2 : 2.4}"/>`; }
+  for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180; if (i % 3 === 0) continue; idx += `<line x1="${200 + Math.sin(a) * 128}" y1="${200 - Math.cos(a) * 128}" x2="${200 + Math.sin(a) * 150}" y2="${200 - Math.cos(a) * 150}" stroke="#f2f2f2" stroke-width="6" stroke-linecap="round"/>`; }
+  const sub = (x, y) => { let s = `<circle cx="${x}" cy="${y}" r="36" fill="#262628" stroke="#9a9a9a" stroke-width="1.5"/>`; for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180; s += `<line x1="${x + Math.sin(a) * 28}" y1="${y - Math.cos(a) * 28}" x2="${x + Math.sin(a) * 34}" y2="${y - Math.cos(a) * 34}" stroke="#ddd" stroke-width="1.2"/>`; } return s + `<line class="subp" x1="${x}" y1="${y}" x2="${x}" y2="${y - 26}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`; };
+  return `<svg viewBox="0 0 400 400" width="100%" height="100%">
+    <rect x="165" y="-40" width="70" height="80" rx="8" fill="#3a3a3a"/><rect x="165" y="360" width="70" height="80" rx="8" fill="#3a3a3a"/>
+    <rect x="388" y="186" width="22" height="28" rx="4" fill="url(#aco)"/><rect x="372" y="120" width="16" height="22" rx="3" fill="url(#aco)" transform="rotate(30 380 131)"/><rect x="372" y="258" width="16" height="22" rx="3" fill="url(#aco)" transform="rotate(-30 380 269)"/>
+    <circle cx="200" cy="200" r="198" fill="url(#aco)"/><circle cx="200" cy="200" r="186" fill="#1e1e20"/>${ticks}
+    <circle cx="200" cy="200" r="162" fill="#2b2b2d"/><circle cx="200" cy="200" r="162" fill="url(#ret2)"/>${idx}
+    ${sub(200, 118)}${sub(282, 200)}${sub(200, 282)}${sub(118, 200)}
+    <g class="hora"><path d="M196 205 L200 110 L204 205 Z" fill="#f4f4f4"/></g>
+    <g class="minuto"><path d="M197 205 L200 64 L203 205 Z" fill="#f4f4f4"/></g>
+    <g class="crono"><line x1="200" y1="228" x2="200" y2="44" stroke="#ffffff" stroke-width="2.5"/><circle cx="200" cy="200" r="6" fill="#fff"/></g>
+    <ellipse cx="140" cy="120" rx="90" ry="40" fill="#fff" opacity=".08" transform="rotate(-30 140 120)"/>
+  </svg>`;
+}
+// foguete genérico de três estágios
+const foguete = `<svg viewBox="0 0 200 760" width="100%" height="100%">
+  <path d="M100 0 L112 40 L88 40 Z" fill="#555"/><rect x="96" y="-30" width="8" height="34" fill="#666"/>
+  <path d="M84 40 H116 L124 120 H76 Z" fill="#f2f2f2"/><path d="M84 40 H116 L124 120 H76 Z" fill="url(#ret2)"/>
+  <rect x="72" y="120" width="56" height="130" fill="#f4f4f4"/><rect x="72" y="150" width="56" height="14" fill="#2a2a2a"/>
+  <path d="M72 250 H128 L140 290 H60 Z" fill="#dcdcdc"/>
+  <rect x="60" y="290" width="80" height="380" fill="#f6f6f6"/><rect x="60" y="290" width="80" height="380" fill="url(#ret2)"/>
+  <rect x="60" y="330" width="80" height="40" fill="#222"/><rect x="60" y="560" width="80" height="22" fill="#222"/>
+  <rect x="80" y="600" width="12" height="60" fill="#222"/><rect x="108" y="600" width="12" height="60" fill="#222"/>
+  <path d="M60 600 L30 690 L60 670 Z" fill="#2a2a2a"/><path d="M140 600 L170 690 L140 670 Z" fill="#2a2a2a"/>
+  <path d="M70 670 h18 l4 26 h-26 z M112 670 h18 l4 26 h-26 z" fill="#444"/>
+</svg>`;
+const chama = `<svg viewBox="0 0 120 260" width="100%" height="100%"><path d="M60 0 C 100 60 110 140 60 260 C 10 140 20 60 60 0 Z" fill="#f2e48c"/><path d="M60 20 C 82 70 86 130 60 210 C 34 130 38 70 60 20 Z" fill="#fff8d9"/></svg>`;
+const fumaca = n => { let s = ''; for (let i = 0; i < n; i++) { const x = 40 + (i * 97) % 520, y = 60 + (i * 53) % 120, r = 50 + (i * 37) % 60; s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#e9e9e9"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#ret)"/>`; } return `<svg viewBox="0 0 600 260" width="100%" height="100%">${s}</svg>`; };
+// cápsula (módulo de comando + módulo de serviço), genérica
+const capsula = `<svg viewBox="0 0 320 300" width="100%" height="100%">
+  <path d="M138 10 H182 L250 120 H70 Z" fill="#e8e8e8"/><path d="M138 10 H182 L250 120 H70 Z" fill="url(#ret)"/><path d="M150 40 L170 40 L176 70 L144 70 Z" fill="#333"/>
+  <rect x="80" y="120" width="160" height="140" fill="#f3f3f3"/><rect x="80" y="120" width="160" height="140" fill="url(#ret2)"/>
+  <g stroke="#9a9a9a" stroke-width="2"><line x1="120" y1="120" x2="120" y2="260"/><line x1="160" y1="120" x2="160" y2="260"/><line x1="200" y1="120" x2="200" y2="260"/></g>
+  <rect x="200" y="150" width="40" height="44" fill="#2a2a2a" class="painel"/>
+  <path d="M130 260 H190 L206 298 H114 Z" fill="#555"/>
+</svg>`;
+const explosao = `<svg viewBox="0 0 300 300" width="100%" height="100%"><path d="M150 0 L172 92 L262 40 L208 122 L300 150 L208 178 L262 260 L172 208 L150 300 L128 208 L38 260 L92 178 L0 150 L92 122 L38 40 L128 92 Z" fill="#f2e48c"/><circle cx="150" cy="150" r="46" fill="#fffbe6"/></svg>`;
+const terra = `<svg viewBox="0 0 300 300" width="100%" height="100%"><circle cx="150" cy="150" r="148" fill="#d6d6d6"/><path d="M60 90 C 90 60 140 70 150 100 C 160 130 120 150 100 170 C 80 190 50 160 60 90 Z M170 170 C 200 150 250 170 240 210 C 230 250 190 250 180 230 C 170 210 150 190 170 170 Z M160 40 C 190 30 220 50 210 70 C 200 85 170 75 160 40 Z" fill="#9a9a9a"/><circle cx="150" cy="150" r="148" fill="url(#ret)"/><circle cx="150" cy="150" r="148" fill="none" stroke="#bbb" stroke-width="2"/></svg>`;
+const paraquedas = `<svg viewBox="0 0 420 420" width="100%" height="100%">
+  ${[[70, 70], [210, 30], [350, 70]].map(([x, y]) => `<path d="M${x - 70} ${y + 60} Q ${x} ${y - 40} ${x + 70} ${y + 60} Z" fill="#f4f4f4" stroke="#999" stroke-width="2"/><path d="M${x - 70} ${y + 60} Q ${x} ${y - 40} ${x + 70} ${y + 60} Z" fill="url(#ret2)"/><path d="M${x - 24} ${y + 60} Q ${x} ${y - 10} ${x + 24} ${y + 60} Z" fill="#cfcfcf"/><line x1="${x - 70}" y1="${y + 60}" x2="210" y2="330" stroke="#aaa" stroke-width="1.5"/><line x1="${x + 70}" y1="${y + 60}" x2="210" y2="330" stroke="#aaa" stroke-width="1.5"/>`).join('')}
+  <path d="M188 330 H232 L262 400 H158 Z" fill="#e3e3e3"/><path d="M188 330 H232 L262 400 H158 Z" fill="url(#ret)"/>
+</svg>`;
+const ondas = `<svg viewBox="0 0 1080 300" width="100%" height="100%" preserveAspectRatio="none">${[0, 1, 2].map(i => { let d = `M0 ${60 + i * 70}`; for (let x = 0; x <= 1080; x += 120) d += ` q 30 -22 60 0 t 60 0`; return `<path d="${d} V300 H0 Z" fill="${['#d2d2d2', '#bcbcbc', '#a6a6a6'][i]}"/><path d="${d} V300 H0 Z" fill="url(#ret2)"/>`; }).join('')}</svg>`;
+// broche de prata genérico (estrela num disco), sem o personagem
+const broche = `<svg viewBox="0 0 300 300" width="100%" height="100%"><circle cx="150" cy="150" r="140" fill="url(#prata)"/><circle cx="150" cy="150" r="140" fill="none" stroke="#7d7d7d" stroke-width="3"/><circle cx="150" cy="150" r="116" fill="none" stroke="#9a9a9a" stroke-width="2"/>
+  <path d="M150 52 L174 120 L246 122 L189 166 L210 236 L150 194 L90 236 L111 166 L54 122 L126 120 Z" fill="url(#prata)" stroke="#6f6f6f" stroke-width="3"/>
+  <ellipse cx="105" cy="90" rx="60" ry="22" fill="#fff" opacity=".55" transform="rotate(-35 105 90)"/></svg>`;
+const brilho = `<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21 14 26 19 40 20 C26 21 21 26 20 40 C19 26 14 21 0 20 C14 19 19 14 20 0Z" fill="#f2e48c"/></svg>`;
+
+/* ---------- montagem das cenas ---------- */
+const V = document.getElementById('v');
+const palavras = (txt, cls = '') => txt.split(' ').map(w => `<span class="w ${cls}">${w}&nbsp;</span>`).join('');
+V.innerHTML = DEFS + `
+<div class="cena" id="c1">
+  <div class="a sol" id="c1sol" style="left:290px;top:860px;width:500px;height:500px"></div>
+  <img class="a recorte" id="c1rel" src="ref/omega.png" style="left:330px;top:720px;height:780px">
+  <div class="a head" id="c1t" style="left:80px;top:250px;width:960px;font-size:84px">${palavras('Por que esse')} <span class="w mao" style="font-size:124px;color:#cc2744">cachorrinho</span><br>${palavras('tá em relógio de')}<br>${palavras('astronauta?')}</div>
+  <div class="a mono credito">Imagem: Omega</div>
+</div>
+<div class="cena" id="c1b">
+  <div class="a mono" id="c1bk" style="left:80px;top:260px">1968</div>
+  <div class="a head" id="c1bt" style="left:80px;top:310px;width:940px;font-size:80px">${palavras('A NASA escolheu o')} <span class="w mao" style="font-size:116px;color:#cc2744">cachorrinho&nbsp;</span>${palavras('como mascote de segurança.')}</div>
+  <div class="a foto" id="c1bf" style="left:170px;top:760px;width:740px;height:640px"><img src="nasa/as10-34-5112.jpg" style="object-position:62% 55%"></div>
+  <div class="a aside" id="c1bas" style="left:560px;top:640px;font-size:50px;line-height:1.05;text-align:right;width:470px;z-index:5">chegou perto da Lua<br>antes de muita gente</div>
+  <div class="a mono credito">Foto: NASA</div>
+</div>
+<div class="cena" id="c2">
+  <div class="a head" id="c2ano" style="left:60px;top:230px;font-size:430px;color:transparent;-webkit-text-stroke:5px #1b1b1c;letter-spacing:-.04em">1970</div>
+  <div class="a sol" id="c2sol" style="left:600px;top:600px;width:380px;height:380px"></div>
+  <div class="a foto" id="c2foto" style="left:260px;top:640px;width:560px;height:780px"><img src="nasa/S70-34852.jpg" style="object-position:50% 38%"></div>
+  <div class="a mono credito">Foto: NASA</div>
+</div>
+<div class="cena" id="c3">
+  <div class="a" id="c3exp" style="left:600px;top:560px;width:400px;height:400px;opacity:0;z-index:5">${explosao}</div>
+  <div class="a foto" id="c3foto" style="left:190px;top:700px;width:700px;height:680px"><img src="nasa/as13-59-8500.jpg" style="object-position:50% 50%;filter:grayscale(1) contrast(1.3) brightness(1.7)"></div>
+  <div class="a head" id="c3t" style="left:80px;top:300px;width:920px;font-size:84px">“Houston, <span class="mao" style="font-size:120px;color:#cc2744">tivemos um problema.</span>”</div>
+  <div class="a mono credito">Foto: NASA</div>
+</div>
+<div class="cena" id="c4">
+  <div class="a foto" id="c4foto" style="left:90px;top:660px;width:900px;height:620px"><img src="nasa/S70-34902.jpg" style="object-position:50% 40%"></div>
+  <div class="a" id="c4bloco" style="left:80px;top:250px;width:640px;height:150px;background:var(--sage)"></div>
+  <div class="a head" id="c4t" style="left:110px;top:272px;font-size:84px;line-height:1.05">Computador<br>desligado</div>
+  <div class="a mono" id="c4sub" style="left:110px;top:478px">para poupar energia</div>
+  <div class="a mono credito">Foto: NASA</div>
+</div>
+<div class="cena" id="c5">
+  <div class="a sol" id="c5sol" style="left:240px;top:620px;width:600px;height:600px"></div>
+  <div class="a recorte" id="c5dial" style="left:215px;top:600px;width:650px;height:650px">${cronografo()}</div>
+  <div class="a head" id="c5num" style="left:80px;top:230px;font-size:300px;letter-spacing:-.05em">14</div>
+  <div class="a head" id="c5seg" style="left:500px;top:300px;font-size:84px;line-height:1">segun-<br>dos</div>
+  <div class="a mono" id="c5cont" style="left:0;width:1080px;text-align:center;top:1290px;font-size:64px;letter-spacing:.08em">00:00</div>
+</div>
+<div class="cena" id="c6">
+  <div class="a foto" id="c6foto" style="left:110px;top:560px;width:560px;height:800px"><img src="nasa/S70-35638.jpg" style="object-position:50% 40%"></div>
+  <div class="a foto" id="c6foto2" style="left:520px;top:1010px;width:470px;height:330px"><img src="nasa/S70-35651.jpg" style="object-position:50% 55%"></div>
+  <div class="a head" id="c6t" style="left:80px;top:260px;width:920px;font-size:96px">${palavras('Os três voltaram')} <span class="w mao" style="font-size:140px;color:#cc2744">vivos.</span> <span class="w aside" style="font-size:70px">(ufa!)</span></div>
+  <div class="a mono credito">Fotos: NASA</div>
+</div>
+<div class="cena" id="c7">
+  <div class="a sol" id="c7sol" style="left:290px;top:690px;width:500px;height:500px"></div>
+  <img class="a recorte" id="c7br" src="ref/broche.png" style="left:380px;top:720px;height:440px">
+  <div class="a" id="c7b1" style="left:770px;top:720px;width:70px;height:70px">${brilho}</div>
+  <div class="a" id="c7b2" style="left:280px;top:1080px;width:46px;height:46px">${brilho}</div>
+  <div class="a mono" id="c7k" style="left:80px;top:260px">O prêmio da NASA</div>
+  <div class="a head" id="c7t" style="left:80px;top:310px;font-size:150px;font-stretch:112%">Silver<br><span class="mao" style="font-size:190px;font-weight:600;letter-spacing:0">Snoopy</span></div>
+  <div class="a aside" id="c7as" style="left:620px;top:560px;font-size:54px">um broche de<br>cachorrinho. sim.</div>
+  <div class="a foto" id="c7bolsa" style="left:90px;top:1000px;width:320px;height:320px"><img src="ref/bolsa.jpg" style="filter:grayscale(1) contrast(1.05)"></div>
+  <div class="a mono credito">Imagens: reprodução · Omega</div>
+</div>
+<div class="cena" id="c8o">
+  <div class="a sol" id="c8osol" style="left:330px;top:720px;width:440px;height:440px"></div>
+  <img class="a recorte" id="c8oimg" src="ref/omega.png" style="left:150px;top:560px;height:700px">
+  <div class="a mono" id="c8ok" style="left:80px;top:260px">Omega Speedmaster</div>
+  <div class="a head" id="c8ot" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("A Omega fez do prêmio")} <span class="w mao" style="font-size:120px;color:#cc2744">uma coleção.</span></div>
+  <div class="a foto" id="c8ofoto" style="left:580px;top:700px;width:400px;height:500px"><img src="ref/caixa-lua.jpg" style="filter:none"></div>
+  <div class="a head chip" id="c8oy0" style="left:80px;top:1300px;font-size:64px">2003</div><div class="a head chip" id="c8oy1" style="left:270px;top:1300px;font-size:64px">2015</div><div class="a head chip" id="c8oy2" style="left:460px;top:1300px;font-size:64px">2020</div>
+  <div class="a mono credito">Imagens: Omega · reprodução</div>
+</div>
+<div class="cena" id="c8s">
+  <div class="a sol" id="c8ssol" style="left:330px;top:720px;width:440px;height:440px"></div>
+  <img class="a recorte" id="c8simg" src="ref/seiko.png" style="left:250px;top:560px;height:700px">
+  <div class="a mono" id="c8sk" style="left:80px;top:260px">Seiko 5 Sports · 2023</div>
+  <div class="a head" id="c8st" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("Até a Seiko")} <span class="w mao" style="font-size:120px;color:#cc2744">entrou na onda.</span></div>
+  <div class="a aside" id="c8sas" style="left:680px;top:820px;font-size:50px;line-height:1.05;width:360px">de prancha<br>de surfe</div>
+  
+  <div class="a mono credito">Imagem: Seiko</div>
+</div>
+<div class="cena" id="c8m">
+  <div class="a sol" id="c8msol" style="left:330px;top:720px;width:440px;height:440px"></div>
+  <img class="a recorte" id="c8mimg" src="ref/moonswatch.png" style="left:240px;top:560px;height:700px">
+  <div class="a mono" id="c8mk" style="left:80px;top:260px">Omega × Swatch · 2024</div>
+  <div class="a head" id="c8mt" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("O cachorrinho no")} <span class="w mao" style="font-size:120px;color:#cc2744">MoonSwatch.</span></div>
+  <div class="a aside" id="c8mas" style="left:680px;top:820px;font-size:50px;line-height:1.05;width:360px">branco em março,<br>preto em abril</div>
+  
+  <div class="a mono credito">Imagem: Swatch</div>
+</div>
+<div class="cena" id="c8t">
+  <div class="a sol" id="c8tsol" style="left:330px;top:720px;width:440px;height:440px"></div>
+  <img class="a recorte" id="c8timg" src="ref/timex3.png" style="left:90px;top:700px;height:470px">
+  <div class="a mono" id="c8tk" style="left:80px;top:260px">Timex · desde os anos 60</div>
+  <div class="a head" id="c8tt" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("Há décadas no mostrador da")} <span class="w mao" style="font-size:120px;color:#cc2744">Timex.</span></div>
+  <div class="a aside" id="c8tas" style="left:600px;top:1190px;font-size:50px;line-height:1.05;width:360px">até fantasiado<br>de múmia</div>
+  
+  <div class="a mono credito">Imagem: Timex</div>
+</div>
+<div class="cena" id="c8r">
+  <div class="a sol" id="c8rsol" style="left:330px;top:720px;width:440px;height:440px"></div>
+  <img class="a recorte" id="c8rimg" src="ref/orient.png" style="left:260px;top:560px;height:640px">
+  <div class="a mono" id="c8rk" style="left:80px;top:260px">Orient · 2025</div>
+  <div class="a head" id="c8rt" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("75 anos.")} <span class="w mao" style="font-size:120px;color:#cc2744">Dos dois.</span></div>
+  <div class="a aside" id="c8ras" style="left:680px;top:820px;font-size:50px;line-height:1.05;width:360px">tirando um cochilo<br>no mostrador</div>
+  
+  <div class="a mono credito">Imagem: Orient</div>
+</div>
+<div class="cena" id="c8a">
+  <div class="a sol" id="c8asol" style="left:330px;top:720px;width:440px;height:440px"></div>
+  <img class="a recorte" id="c8aimg" src="ref/avi8.png" style="left:250px;top:560px;height:680px">
+  <div class="a mono" id="c8ak" style="left:80px;top:260px">AVI-8 · 2025</div>
+  <div class="a head" id="c8at" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("E virou")} <span class="w mao" style="font-size:120px;color:#cc2744">ás da aviação.</span></div>
+  <div class="a aside" id="c8aas" style="left:680px;top:820px;font-size:50px;line-height:1.05;width:360px">de óculos e<br>cachecol, claro</div>
+  
+  <div class="a mono credito">Imagem: AVI-8</div>
+</div>
+<div class="cena" id="c8f">
+  <div class="a sol" id="c8fsol" style="left:330px;top:720px;width:440px;height:440px"></div>
+  <img class="a recorte" id="c8fimg" src="ref/franck.png" style="left:290px;top:560px;height:760px">
+  <div class="a mono" id="c8fk" style="left:80px;top:260px">Franck Muller × Bamford</div>
+  <div class="a head" id="c8ft" style="left:80px;top:310px;width:940px;font-size:84px">${palavras("E chegou")} <span class="w mao" style="font-size:120px;color:#cc2744">ao luxo.</span></div>
+  <div class="a aside" id="c8fas" style="left:680px;top:820px;font-size:50px;line-height:1.05;width:360px">e os números vêm<br>embaralhados mesmo</div>
+  
+  <div class="a mono credito">Imagem: Bamford Watch Department</div>
+</div>
+<div class="cena" id="c8">
+  <div class="a head" id="c8t" style="left:80px;top:260px;width:920px;font-size:90px">${palavras('E o cachorrinho')} <span class="w mao" style="font-size:130px;color:#cc2744">virou lenda.</span></div>
+  ${[['moonswatch', 110, 560, 400, -6], ['omega', 420, 540, 420, 3], ['seiko', 700, 580, 380, 7], ['timex', 40, 960, 340, -4], ['orient', 300, 990, 300, 5], ['avi8', 560, 950, 350, -5], ['franck', 820, 940, 360, 6]].map(([n, x, y, h, r], i) => `<img class="a recorte" id="c8i${i}" src="ref/${n}.png" data-r="${r}" style="left:${x}px;top:${y}px;height:${h}px">`).join('')}
+  <div class="a mono credito">Imagens: Swatch · Omega · Seiko · Timex · Orient · AVI-8 · Bamford</div>
+</div>
+<div class="cena" id="c9">
+  <div class="a sol" id="c9sol" style="left:340px;top:560px;width:400px;height:400px"></div>
+  <div class="a head" id="c9logo" style="left:0;width:1080px;text-align:center;top:680px;font-size:130px;font-stretch:125%;letter-spacing:-.02em">LU<span style="display:inline-block;width:24px;height:24px;background:#cc2744;margin:0 8px"></span>RICOS</div>
+  <div class="a head" id="c9t" style="left:0;width:1080px;text-align:center;top:880px;font-size:56px;font-weight:600">Siga para mais histórias de relógio</div>
+  <div class="a aside" id="c9as" style="left:0;width:1080px;text-align:center;top:1548px;font-size:58px;line-height:1.05">aqui o tempo é levado a sério.<br>o cachorrinho, nem tanto.</div>
+  <div class="a mono" id="c9at" style="left:0;width:1080px;text-align:center;top:975px">@lu.ricos</div>
+  ${[['esmeralda', 774 / 1391], ['colmeia', 620 / 1400], ['riviera', 635 / 997]].map(([n, ar], i) => `<img class="a recorte" id="c9r${i}" src="loja/${n}.png" style="left:${[150, 410, 690][i]}px;top:${1090 + (i === 1 ? 0 : 40)}px;height:${i === 1 ? 420 : 340}px">`).join('')}
+</div>
+<div class="a" id="fogBg" style="left:0;top:0;width:300px;height:321px;z-index:0;transform-origin:35% 35%;opacity:0"><img src="ref/foguete-snoopy.png" style="width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18))"></div>
+<div class="a" id="rastro" style="left:0;top:0;width:1080px;height:1920px;z-index:0;pointer-events:none"></div>
+<div class="a pilula" id="leg" style="opacity:0"></div>
+<div class="a grain"></div>`;
+
+/* ---------- roteiro: cena, início, fim e legenda ---------- */
+const CENAS = [
+  { id: 'c1', a: 0, b: 4.6 },
+  { id: 'c1b', a: 4.6, b: 15.63, leg: 'Em 1969, o módulo lunar da Apollo 10 se chamava... Snoopy.' },
+  { id: 'c2', a: 15.63, b: 20.43, leg: 'Em 1970, a Apollo 13 partiu para a Lua.' },
+  { id: 'c3', a: 20.43, b: 25.56, leg: 'No caminho, um tanque de oxigênio explodiu.' },
+  { id: 'c4', a: 25.56, b: 32.28, leg: 'Para voltar, o motor tinha que ligar no tempo exato.' },
+  { id: 'c5', a: 32.28, b: 38.68, leg: 'O tempo foi marcado no cronógrafo do pulso. Sem pressão, né?' },
+  { id: 'c6', a: 38.68, b: 43.68, leg: 'Pousaram no mar em 17 de abril de 1970.' },
+  { id: 'c7', a: 43.68, b: 51.86, leg: 'A NASA deu à marca do relógio seu prêmio de segurança.' },
+  { id: 'c8o', a: 51.86, b: 58.38, leg: 'Edições Speedmaster Snoopy em 2003, 2015 e 2020.' },
+  { id: 'c8t', a: 58.38, b: 64.21, leg: 'A Timex coloca o Snoopy nos relógios desde os anos 60.' },
+  { id: 'c8s', a: 64.21, b: 69.02, leg: 'Edição de 55 anos do Seiko 5 Sports, com o Snoopy surfista.' },
+  { id: 'c8m', a: 69.02, b: 73.95, leg: 'O MoonSwatch Snoopy: branco em março e preto em abril de 2024.' },
+  { id: 'c8r', a: 73.95, b: 79.55, leg: 'Orient e Peanuts comemoraram 75 anos com edições limitadas.' },
+  { id: 'c8a', a: 79.55, b: 84.15, leg: 'Cinco relógios Snoopy Flying Ace, 250 peças de cada.' },
+  { id: 'c8f', a: 84.15, b: 89.15, leg: 'Edições de 25 a 50 peças desde 2021.' },
+  { id: 'c8', a: 89.15, b: 94.15, leg: 'Do espaço ao pulso de gente comum.' },
+  { id: 'c9', a: 94.15, b: 98.94 },
+];
+const DUR = 98.94;
+const $ = id => document.getElementById(id);
+const set = (id, { x = 0, y = 0, s = 1, r = 0, o, sx } = {}) => { const e = typeof id === 'string' ? $(id) : id; e.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${sx !== undefined ? sx : s}, ${s})`; if (o !== undefined) e.style.opacity = o; };
+const rot = (root, sel, deg, cx = 200, cy = 200) => root.querySelectorAll(sel).forEach(g => g.setAttribute('transform', `rotate(${deg} ${cx} ${cy})`));
+const entra = (lt, d = 0, dur = .55) => eOut(seg(lt, d, d + dur));
+const palavrasEm = (root, lt, d0, step) => root.querySelectorAll('.w').forEach((w, i) => { const k = entra(lt, d0 + i * step, .4); w.style.opacity = k; w.style.transform = `translateY(${(1 - k) * 40}px)`; });
+
+const ANIM = {
+  c8s(lt) {
+    set('c8ssol', { s: entra(lt, 0, .7) }); set('c8sk', { o: entra(lt, .1, .4) });
+    palavrasEm($('c8st'), lt, .2, .12);
+    const k = eBack(seg(lt, .3, 1.1)); set('c8simg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
+    const as = $('c8sas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
+    for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8sy' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+  },
+  c8r(lt) {
+    set('c8rsol', { s: entra(lt, 0, .7) }); set('c8rk', { o: entra(lt, .1, .4) });
+    palavrasEm($('c8rt'), lt, .2, .12);
+    const k = eBack(seg(lt, .3, 1.1)); set('c8rimg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
+    const as = $('c8ras'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
+    for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8ry' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+  },
+  c8f(lt) {
+    set('c8fsol', { s: entra(lt, 0, .7) }); set('c8fk', { o: entra(lt, .1, .4) });
+    palavrasEm($('c8ft'), lt, .2, .12);
+    const k = eBack(seg(lt, .3, 1.1)); set('c8fimg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
+    const as = $('c8fas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
+    for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8fy' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+  },
+  c1b(lt) {
+    set('c1bk', { o: entra(lt, 0, .4) });
+    palavrasEm($('c1bt'), lt, .1, .12);
+    const k = eOut(seg(lt, 1.6, 2.4)); set('c1bf', { y: (1 - k) * 900, r: lerp(9, -2, k) });
+    $('c1bf').querySelector('img').style.transform = `scale(${lerp(1.25, 1.05, eInOut(seg(lt, 1.6, 5.8)))})`;
+    const a = eBack(seg(lt, 3.3, 3.8)); set('c1bas', { s: a, r: -4 * a, o: seg(lt, 3.3, 3.4) });
+  },
+  c8o(lt) {
+    set('c8osol', { s: entra(lt, 0, .7) }); set('c8ok', { o: entra(lt, .1, .4) });
+    palavrasEm($('c8ot'), lt, .2, .12);
+    const k = eBack(seg(lt, .3, 1.1)); set('c8oimg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
+    const as = $('c8oas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
+    for (let i = 0; i < 3; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8oy' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+    const f = eBack(seg(lt, 2.2, 2.9)); set('c8ofoto', { s: lerp(.5, 1, f), o: seg(lt, 2.2, 2.4), r: 6 * f });
+  },
+  c8m(lt) {
+    set('c8msol', { s: entra(lt, 0, .7) }); set('c8mk', { o: entra(lt, .1, .4) });
+    palavrasEm($('c8mt'), lt, .2, .12);
+    const k = eBack(seg(lt, .3, 1.1)); set('c8mimg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
+    const as = $('c8mas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
+    for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8my' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+  },
+  c8t(lt) {
+    set('c8tsol', { s: entra(lt, 0, .7) }); set('c8tk', { o: entra(lt, .1, .4) });
+    palavrasEm($('c8tt'), lt, .2, .12);
+    const k = eBack(seg(lt, .3, 1.1)); set('c8timg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
+    const as = $('c8tas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
+    for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8ty' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+  },
+  c8a(lt) {
+    set('c8asol', { s: entra(lt, 0, .7) }); set('c8ak', { o: entra(lt, .1, .4) });
+    palavrasEm($('c8at'), lt, .2, .12);
+    const k = eBack(seg(lt, .3, 1.1)); set('c8aimg', { s: lerp(.4, 1, k), o: seg(lt, .3, .5), r: (1 - k) * 20 + Math.sin(lt * 2) * 2 });
+    const as = $('c8aas'); if (as) { const a = eBack(seg(lt, 2.2, 2.7)); set(as, { s: a, r: 5 * a, o: seg(lt, 2.2, 2.3) }); }
+    for (let i = 0; i < 0; i++) { const c = eBack(seg(lt, 1.2 + i * .3, 1.7 + i * .3)); set('c8ay' + i, { s: c, o: seg(lt, 1.2 + i * .3, 1.3 + i * .3) }); }
+  },
+  c1(lt) {
+    const k = eBack(seg(lt, .1, .9)); set('c1rel', { s: lerp(.4, 1, k), o: seg(lt, .1, .4), r: (1 - k) * -25 + Math.sin(lt * 2) * 2 });
+    set('c1sol', { s: entra(lt, 0, .8) });
+    palavrasEm($('c1t'), lt, .3, .14);
+  },
+  c2(lt) {
+    set('c2ano', { x: lerp(-200, 0, entra(lt, 0, .7)), o: entra(lt, 0, .5) });
+    set('c2sol', { s: entra(lt, .1, .7) });
+    const k = eOut(seg(lt, .2, 1.1)); set('c2foto', { y: (1 - k) * 900, r: lerp(8, -3, k) });
+    $('c2foto').querySelector('img').style.transform = `scale(${lerp(1.18, 1, eInOut(seg(lt, .2, 4.8)))})`;
+  },
+  c3(lt) {
+    const boom = 1.3, k = seg(lt, boom, boom + .35);
+    const shake = lt > boom && lt < boom + .8 ? Math.sin(lt * 90) * 14 * (1 - seg(lt, boom, boom + .8)) : 0;
+    const e = eOut(seg(lt, 0, .7)); set('c3foto', { x: shake + (1 - e) * 700, r: lerp(10, 2, e) });
+    $('c3foto').querySelector('img').style.transform = `scale(${lerp(1, 1.15, seg(lt, 0, 5))})`;
+    set('c3exp', { s: eBack(k) * (1 + Math.sin(lt * 9) * .03), o: k * (1 - seg(lt, 3.4, 4.6) * .6), r: lt * 12 });
+    set('c3t', { y: (1 - entra(lt, .4, .6)) * 40, o: entra(lt, .4, .5) });
+  },
+  c4(lt) {
+    set('c4bloco', { sx: entra(lt, 0, .6), s: 1, o: 1 }); $('c4bloco').style.transformOrigin = '0 50%';
+    set('c4t', { o: entra(lt, .35, .5), y: (1 - entra(lt, .35, .5)) * 30 });
+    set('c4sub', { o: entra(lt, .7, .5) });
+    const k = eOut(seg(lt, .3, 1.1)); set('c4foto', { y: (1 - k) * 700, r: lerp(-6, 1.5, k) });
+    $('c4foto').querySelector('img').style.transform = `translateX(${lerp(30, -30, seg(lt, 0, 5.4))}px) scale(1.12)`;
+  },
+  c5(lt) {
+    set('c5sol', { s: entra(lt, 0, .7) });
+    set('c5dial', { s: lerp(.6, 1, eBack(seg(lt, 0, .8))), o: entra(lt, 0, .3) });
+    const run = seg(lt, 1, 4.6), secs = run * 14; const d = $('c5dial');
+    rot(d, '.crono', secs * 6); rot(d, '.minuto', 54); rot(d, '.hora', 312);
+    d.querySelectorAll('.subp').forEach((g, i) => { if (i === 1) g.setAttribute('transform', `rotate(${secs * 6} 282 200)`); });
+    $('c5cont').textContent = `00:${String(Math.floor(secs)).padStart(2, '0')}`; set('c5cont', { o: entra(lt, .8, .4), s: run >= 1 ? 1 + Math.sin(seg(lt, 4.6, 5) * Math.PI) * .12 : 1 });
+    set('c5num', { o: entra(lt, 4.6, .4), y: (1 - entra(lt, 4.6, .4)) * 60 });
+    set('c5seg', { o: entra(lt, 4.8, .4), x: (1 - entra(lt, 4.8, .4)) * 60 });
+  },
+  c6(lt) {
+    const k = eOut(seg(lt, 0, .8)); set('c6foto', { y: (1 - k) * -900, r: lerp(-10, -3, k) });
+    $('c6foto').querySelector('img').style.transform = `scale(${lerp(1.2, 1.02, eInOut(seg(lt, 0, 5)))})`;
+    const k2 = eBack(seg(lt, 1.6, 2.3)); set('c6foto2', { s: lerp(.4, 1, k2), o: seg(lt, 1.6, 1.8), r: lerp(12, 4, k2) });
+    palavrasEm($('c6t'), lt, .8, .16);
+  },
+  c7(lt) {
+    set('c7sol', { s: entra(lt, 0, .7) });
+    const flip = eBack(seg(lt, .2, 1.2)); set('c7br', { sx: Math.cos((1 - flip) * Math.PI * 1.5) * flip, s: lerp(.5, 1, flip), o: seg(lt, .2, .4) });
+    set('c7b1', { s: Math.max(0, Math.sin(lt * 3.2)) * 1.1, r: lt * 60 }); set('c7b2', { s: Math.max(0, Math.sin(lt * 3.2 + 2)) * 1.1, r: -lt * 60 });
+    set('c7k', { o: entra(lt, .5, .4) }); set('c7t', { o: entra(lt, .7, .5), y: (1 - entra(lt, .7, .5)) * 50 });
+    const a = eBack(seg(lt, 2.6, 3.1)); set('c7as', { s: a, r: 5 * a, o: seg(lt, 2.6, 2.7) });
+    const b = eBack(seg(lt, 3.4, 4.1)); set('c7bolsa', { s: lerp(.5, 1, b), o: seg(lt, 3.4, 3.6), r: -7 * b });
+  },
+  c8(lt) {
+    palavrasEm($('c8t'), lt, 0, .14);
+    [0, 1, 2, 3, 4, 5, 6].forEach(i => { const e = $('c8i' + i), k = eBack(seg(lt, .6 + i * .22, 1.2 + i * .22)); set(e, { s: lerp(.3, 1, k), o: seg(lt, .6 + i * .22, .8 + i * .22), y: (1 - k) * 120, r: +e.dataset.r * k + Math.sin(lt * 2 + i) * 1.5 }); });
+  },
+  c9(lt) {
+    set('c9sol', { s: entra(lt, 0, .7) });
+    set('c9logo', { s: lerp(.85, 1, eBack(seg(lt, .2, .9))), o: entra(lt, .2, .4) });
+    set('c9t', { o: entra(lt, .9, .5), y: (1 - entra(lt, .9, .5)) * 30 }); set('c9at', { o: entra(lt, 1.3, .5) }); set('c9as', { o: entra(lt, 2.4, .5), y: (1 - entra(lt, 2.4, .5)) * 30 });
+    [0, 1, 2].forEach(i => { const k = eBack(seg(lt, 1.5 + i * .2, 2.2 + i * .2)); set('c9r' + i, { y: (1 - k) * 300, o: seg(lt, 1.5 + i * .2, 1.7 + i * .2), r: [-8, 0, 8][i] * k }); });
+  },
+};
+
+/* foguete do Snoopy ao fundo: só 3 aparições, perto dos cantos, cada uma com um trajeto próprio
+   (pontos de passagem suavizados + uma onda leve). Entra e sai devagar. */
+const VOOS = [
+  // canto de baixo à esquerda: entra pela esquerda, faz uma volta e sai subindo pela esquerda
+  { a: 21.63, b: 27.13, pts: [[-260, 1720], [120, 1690], [330, 1600], [300, 1470], [130, 1440], [-260, 1380]], onda: 26 },
+  // canto de cima à direita: entra pela direita, desce em ondas e volta pela direita
+  { a: 52.86, b: 58.36, pts: [[1340, 260], [960, 200], [790, 300], [860, 420], [1040, 380], [1340, 330]], onda: 22 },
+  // faixa de baixo: atravessa a tela da esquerda para a direita em ondas
+  { a: 84.55, b: 90.55, pts: [[-280, 1760], [200, 1690], [540, 1770], [880, 1690], [1360, 1740]], onda: 30 },
+];
+const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return .5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); };
+function noVoo(v, u) {
+  const P = v.pts, n = P.length - 1, x = clamp(u) * n, i = Math.min(n - 1, Math.floor(x)), f = x - i;
+  const g = k => P[Math.max(0, Math.min(n, k))];
+  const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+  return { x: cr(p0[0], p1[0], p2[0], p3[0], f), y: cr(p0[1], p1[1], p2[1], p3[1], f) + Math.sin(u * Math.PI * 6) * v.onda };
+}
+function voaFoguete(t) {
+  const el = $('fogBg'), v = VOOS.find(v => t >= v.a && t <= v.b);
+  if (!v) { el.style.opacity = 0; $('rastro').innerHTML = ''; return; }
+  const u = eInOut(seg(t, v.a, v.b)), p = noVoo(v, u), q = noVoo(v, Math.min(1, u + .004));
+  const dx = q.x - p.x, dy = q.y - p.y, esq = dx < 0;
+  const ang = clamp(Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI * .6, -28, 28);
+  el.style.opacity = Math.min(seg(t, v.a, v.a + .5), 1 - seg(t, v.b - .5, v.b)) * .95;
+  el.style.transform = `translate(${p.x - 105}px, ${p.y - 112}px) scale(${esq ? -.7 : .7}, .7) rotate(${ang + Math.sin(t * 3) * 3}deg)`;
+  let puffs = ''; for (let i = 1; i <= 6; i++) { const w = u - i * .02; if (w < 0) continue; const r = noVoo(v, w); puffs += `<div style="position:absolute;left:${r.x - 14 - i * 2}px;top:${r.y - 14 - i * 2}px;width:${28 + i * 4}px;height:${28 + i * 4}px;border-radius:50%;background:rgba(160,160,160,${(.26 - i * .035) * Math.min(1, seg(t, v.a, v.a + .5))})"></div>`; }
+  $('rastro').innerHTML = puffs;
+}
+window.DUR = DUR;
+window.render = t => {
+  voaFoguete(t);
+  const leg = $('leg'); let legTxt = '', legO = 0;
+  for (const c of CENAS) {
+    const el = $(c.id), lt = t - c.a, fadeIn = seg(t, c.a, c.a + .25), fadeOut = 1 - seg(t, c.b - .25, c.b);
+    const vis = t >= c.a - .01 && t <= c.b + .01;
+    el.style.opacity = vis ? Math.min(fadeIn || (c.a === 0 ? 1 : 0), fadeOut) : 0;
+    el.style.transform = vis ? `translateX(${(1 - eOut(seg(t, c.a, c.a + .45))) * 120 - eInOut(seg(t, c.b - .3, c.b)) * 120}px)` : '';
+    if (vis) { ANIM[c.id](Math.max(0, lt)); if (c.leg) { legTxt = c.leg; legO = Math.min(seg(t, c.a + .5, c.a + .8), 1 - seg(t, c.b - .35, c.b - .1)); } }
+  }
+  if (leg.textContent !== legTxt && legTxt) leg.textContent = legTxt;
+  leg.style.opacity = legO;
+};
+window.render(0);
+</script>
