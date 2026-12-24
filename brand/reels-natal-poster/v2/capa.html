@@ -32,7 +32,7 @@ function numero(ch,x,y,tam){const g=document.createElementNS(NS,'g');g.setAttrib
   document.getElementById('num').appendChild(g)}
 numero('2',40,560,900); numero('5',430,600,900);
 function est(x,y,r){const p=document.createElementNS(NS,'path');let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}p.setAttribute('d',d+'Z');p.setAttribute('fill','#f2c230');document.getElementById('est').appendChild(p)}
-[[150,520,48],[960,1180,56],[470,1640,40],[980,700,30]].forEach(a=>est(...a));
+[[150,520,48],[960,1180,56],[150,1630,40],[980,700,30]].forEach(a=>est(...a));
 function pos(id,cx,cy,h,rot){const el=document.getElementById(id);const w=el.naturalWidth/el.naturalHeight*h;el.style.height=h+'px';el.style.left=(cx-w/2)+'px';el.style.top=(cy-h/2)+'px';el.style.transform=`rotate(${rot}deg)`}
 Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{pos('a1',390,960,1020,-9);pos('a2',740,1000,1020,8);document.body.dataset.ok=1});
 </script></body></html>
