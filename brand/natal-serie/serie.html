@@ -1,0 +1,104 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Série Natal e Ano Novo — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat+Brush&family=Martian+Mono:wght@500&display=block">
+<style>
+/* Série de fim de ano (referências do dono, 24/12/2026). Uma referência por peça, fotos reais, pouco texto.
+   ?n=1 Luz e sombra (feed, Riviera)  ?n=2 Película com bokeh (story, Serrilhado)
+   ?n=3 Papel vermelho e estrela (feed, Mini Belle Gold como enfeite)  ?n=4 Xadrez (story, Boas festas / Feliz 2027)
+   Fontes: Archivo (logo) + Caveat Brush só numa palavra (contraste de fontes); nada de serifa fina. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+:root{--v:#cc2744;--v2:#e01a3c;--p:#f1ebdd;--g:#141210;--ouro:#ffd89a}
+.mono{font-family:'Martian Mono',monospace;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.arch{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.01em;line-height:.88}
+.script{font-family:'Caveat Brush',cursive;font-weight:400;line-height:.9}
+.peca{position:relative;overflow:hidden;color:var(--p)}
+.f45{width:1080px;height:1350px}.f916{width:1080px;height:1920px}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grao{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.35;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.glow{text-shadow:0 0 18px rgba(255,190,110,.75),0 0 46px rgba(255,160,70,.45),0 0 90px rgba(255,140,50,.25)}
+.canto{position:absolute;font-size:19px;letter-spacing:.06em;text-transform:none;font-style:italic;opacity:.72}
+</style></head><body><div id="out"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="aspero"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+</defs></svg>
+<script>
+const n=+(new URLSearchParams(location.search).get('n')||1);
+const P={};
+
+/* 1 — LUZ E SOMBRA: holofote dourado caindo sobre o Riviera no escuro */
+P[1]=`<div class="peca f45" style="background:#050403">
+ <img class="cover" src="fotos/riviera-03.jpg" style="object-position:50% 12%">
+ <div style="position:absolute;inset:0;background:linear-gradient(#000d 0%,#0009 22%,#0000 46%,#0000 78%,#000b 100%)"></div>
+ <!-- lâmpada e cone de luz -->
+ <div style="position:absolute;left:50%;top:318px;width:150px;height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(#fff8e6,#ffd58a 45%,#ffb14a00 72%);filter:blur(2px)"></div>
+ <div style="position:absolute;left:50%;top:330px;width:720px;height:420px;transform:translateX(-50%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);
+   background:linear-gradient(rgba(255,214,140,.42),rgba(255,190,100,.12) 70%,rgba(255,170,80,0));mix-blend-mode:screen;filter:blur(14px)"></div>
+ <div style="position:absolute;left:50%;top:640px;width:760px;height:380px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(255,205,130,.22),rgba(255,205,130,0) 70%);mix-blend-mode:screen"></div>
+ <div class="mono" style="position:absolute;left:392px;top:560px;transform:rotate(-58deg);transform-origin:0 0;font-size:17px;color:var(--ouro);opacity:.85;text-transform:none;letter-spacing:.12em">feliz natal</div>
+ <div class="mono" style="position:absolute;left:696px;top:420px;transform:rotate(58deg);transform-origin:0 0;font-size:17px;color:var(--ouro);opacity:.85;text-transform:none;letter-spacing:.12em">e um feliz 2027</div>
+ <div class="arch glow" style="position:absolute;left:0;right:0;top:110px;text-align:center;font-size:150px;color:#ffe6bd">Boas Festas</div>
+ <div class="mono canto" style="left:56px;top:56px">(Momento)</div><div class="mono canto" style="right:56px;top:56px">(Ouro)</div>
+ <div class="mono canto" style="left:56px;bottom:56px">(Luz)</div><div class="mono canto" style="right:56px;bottom:56px">(Tempo)</div>
+ <img src="../logo-lu-ricos-branca.png" style="position:absolute;left:50%;bottom:92px;width:300px;transform:translateX(-50%)">
+ <div class="mono" style="position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:15px;opacity:.7">Marabá – PA</div>
+ <div class="grao" style="opacity:.22"></div></div>`;
+
+/* 2 — PELÍCULA COM BOKEH: frame do vídeo do Serrilhado no escuro, luzes de Natal desfocadas e furos de filme */
+function bokeh(seed,qtd,zonas){let s=seed,r=()=>(s=(s*9301+49297)%233280)/233280,h='';
+  for(let i=0;i<qtd;i++){const z=zonas[i%zonas.length];const x=z[0]+r()*(z[2]-z[0]),y=z[1]+r()*(z[3]-z[1]),d=18+r()*70,o=.25+r()*.55,b=1+r()*5;
+   const c=r()<.18?'255,90,90':'255,'+(185+r()*40|0)+','+(90+r()*60|0);
+   h+=`<span style="position:absolute;left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;background:radial-gradient(rgba(${c},${o}),rgba(${c},${o*.55}) 60%,rgba(${c},0) 72%);filter:blur(${b}px);mix-blend-mode:screen"></span>`}return h}
+const furos=lado=>{let h='';for(let i=0;i<11;i++)h+=`<span style="position:absolute;${lado}:22px;top:${70+i*172}px;width:64px;height:58px;border-radius:12px;border:2px solid rgba(241,235,221,.28);background:rgba(241,235,221,.05)"></span>`;return h};
+P[2]=`<div class="peca f916" style="background:#000">
+ <img class="cover" src="fotos/serrilhado-4.67.jpg" style="object-position:50% 30%">
+ <div style="position:absolute;inset:0;background:rgba(255,170,90,.10);mix-blend-mode:soft-light"></div>
+ <div style="position:absolute;inset:0;background:linear-gradient(#0000 40%,#000a 62%,#000d 100%)"></div>
+ ${bokeh(7,46,[[110,1180,970,1880],[110,40,970,260],[700,560,980,1150]])}
+ ${furos('left')}${furos('right')}
+ <div style="position:absolute;left:0;right:0;top:1290px;text-align:center">
+  <div class="mono" style="font-size:24px;color:var(--ouro);letter-spacing:.22em">A LU.RICOS deseja</div>
+  <div class="arch glow" style="margin-top:26px;font-size:196px;color:#ffe6bd">Feliz<br>Natal</div>
+  <div class="mono" style="margin-top:34px;font-size:24px;color:var(--ouro);letter-spacing:.22em">e boas festas</div>
+ </div>
+ <div class="grao" style="opacity:.3"></div></div>`;
+
+/* 3 — PAPEL VERMELHO E ESTRELA: o relógio pendurado como enfeite */
+const estrela=(cx,cy,R,r,pts=8)=>{let p=[];for(let i=0;i<pts*2;i++){const a=Math.PI*i/pts-Math.PI/2,rr=i%2?r:R;p.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1))}return p.join(' ')};
+P[3]=`<div class="peca f45" style="background:#c62340">
+ <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#d22c48,#b51d37 70%,#a5182f)"></div>
+ <svg style="position:absolute;inset:0" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <polygon points="${estrela(540,610,560,170)}" fill="#7d1022" opacity=".72" filter="url(#aspero)" transform="rotate(4 540 610)"/>
+  <polygon points="${estrela(540,610,300,95)}" fill="#6a0c1c" opacity=".55" filter="url(#aspero)" transform="rotate(26 540 610)"/>
+  <line x1="540" y1="0" x2="540" y2="218" stroke="#f1ebdd" stroke-width="4"/>
+  <path d="M540 206 c-60 -46 -96 -6 -60 18 c22 14 48 0 60 -18 c12 18 38 32 60 18 c36 -24 0 -64 -60 -18z" fill="none" stroke="#f1ebdd" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M540 210 l-34 58 M540 210 l34 58" stroke="#f1ebdd" stroke-width="7" stroke-linecap="round"/>
+ </svg>
+ <img src="o-mini-belle-gold.png" style="position:absolute;left:50%;top:232px;width:300px;height:300px;transform:translateX(-50%) rotate(-6deg);filter:drop-shadow(0 22px 26px rgba(60,0,10,.55))">
+ <div class="script" style="position:absolute;left:0;right:0;top:600px;text-align:center;font-size:190px;color:var(--p);transform:rotate(-4deg)">Feliz</div>
+ <div class="arch" style="position:absolute;left:0;right:0;top:770px;text-align:center;font-size:260px;color:var(--p)">NATAL</div>
+ <div class="mono" style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-size:22px;color:var(--p)">e boas festas · LU.RICOS · Marabá</div>
+ <div class="grao" style="opacity:.55"></div></div>`;
+
+/* 4 — XADREZ: tartã nas cores da marca, frase em cima e embaixo */
+const tarta=`background-color:#a71f33;background-image:
+  repeating-linear-gradient(90deg,transparent 0 70px,rgba(20,18,16,.55) 70px 130px,transparent 130px 150px,rgba(241,235,221,.35) 150px 154px,transparent 154px 220px),
+  repeating-linear-gradient(0deg,transparent 0 70px,rgba(20,18,16,.55) 70px 130px,transparent 130px 150px,rgba(241,235,221,.35) 150px 154px,transparent 154px 220px),
+  repeating-linear-gradient(90deg,transparent 0 196px,rgba(20,18,16,.35) 196px 206px,transparent 206px 220px),
+  repeating-linear-gradient(0deg,transparent 0 196px,rgba(20,18,16,.35) 196px 206px,transparent 206px 220px)`;
+P[4]=`<div class="peca f916" style="${tarta}">
+ <div class="grao" style="opacity:.6"></div>
+ <div style="position:absolute;left:0;right:0;top:170px;text-align:center;text-shadow:0 4px 18px rgba(20,0,5,.55)">
+  <span class="arch" style="font-size:170px;color:var(--p);margin-right:34px">Boas</span><span class="script" style="font-size:210px;color:var(--p)">festas</span>
+ </div>
+ <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#141210;padding:44px 64px 40px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.45)">
+  <img src="../logo-lu-ricos-branca.png" style="width:440px;display:block">
+  <div class="mono" style="margin-top:22px;font-size:20px;color:var(--p);opacity:.8">Marabá – PA</div>
+ </div>
+ <div style="position:absolute;left:0;right:0;bottom:200px;text-align:center;text-shadow:0 4px 18px rgba(20,0,5,.55)">
+  <span class="script" style="font-size:210px;color:var(--p);margin-right:34px">feliz</span><span class="arch" style="font-size:170px;color:var(--p)">2027</span>
+ </div></div>`;
+
+document.getElementById('out').innerHTML=P[n];
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>
