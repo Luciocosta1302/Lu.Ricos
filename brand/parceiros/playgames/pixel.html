@@ -1,0 +1,101 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Play Games — série 8-bit de fim de ano</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,800;1,900&family=Press+Start+2P&family=Pixelify+Sans:wght@600;700&display=block">
+<style>
+/* Série 8-bit de fim de ano da Play Games (1080×1350). Ilustrações em pixel art geradas por IA (ia/px-*), números em blocos de pixel
+   desenhados aqui, etiquetas rasgadas como nos pôsteres da LU.RICOS e o logo original deles grande (logo/logo-adesivo.png).
+   pixel.html?p=enfeites|25|conquista|2027 */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden}
+.abs{position:absolute}
+svg{position:absolute;left:0;top:0;overflow:visible}
+.logo{position:absolute;left:50%;transform:translateX(-50%) rotate(-2deg);filter:drop-shadow(0 14px 18px rgba(40,0,0,.45)) drop-shadow(8px 10px 0 rgba(90,10,10,.3))}
+.px{font-family:'Press Start 2P',monospace;line-height:1.25;text-transform:uppercase}
+.tag{position:absolute;font-family:'Exo 2',sans-serif;font-weight:900;font-style:italic;white-space:nowrap;line-height:.95;padding:14px 28px 12px;
+  box-shadow:7px 9px 0 rgba(60,0,0,.35);clip-path:polygon(0 6%,7% 0,45% 5%,72% 0,100% 5%,98% 50%,100% 95%,62% 100%,28% 94%,0 100%,2% 52%)}
+.amarela{background:#ffc400;color:#7a0d0d}
+.vermelha{background:#d8141c;color:#fff}
+.caixa{position:absolute;background:#1d1b18;color:#fff3c4;padding:30px 34px;box-shadow:0 0 0 6px #fff3c4,0 0 0 12px #d8141c,12px 14px 0 12px rgba(40,0,0,.35)}
+#rod{position:absolute;left:0;right:0;bottom:0;height:76px;display:flex;align-items:flex-end;justify-content:center;gap:40px;padding-bottom:16px;
+  font-family:'Exo 2',sans-serif;font-weight:800;font-size:27px;letter-spacing:.02em}
+#rod b{color:#ffc400}
+.claro{color:#fff;background:linear-gradient(transparent,rgba(20,4,4,.85) 40%)}
+.escuro{color:#3a0606;background:linear-gradient(transparent,rgba(255,236,170,.9) 40%)}
+.escuro b{color:#d8141c!important}
+</style></head><body><div id="p"></div>
+<script>
+const P=new URLSearchParams(location.search).get('p')||'enfeites', $=s=>document.querySelector(s), R=$('#p');
+/* dígitos em blocos de pixel (5×7) com luz em cima, sombra embaixo e sombra projetada */
+const FONTE={'0':['01110','10001','10011','10101','11001','10001','01110'],'1':['00100','01100','00100','00100','00100','00100','01110'],
+ '2':['01110','10001','00001','00110','01000','10000','11111'],'5':['11111','10000','11110','00001','00001','10001','01110'],'7':['11111','00001','00010','00100','01000','01000','01000']};
+function blocos(txt,x0,y0,c,cor){let s='';const sh=Math.round(c*.32);
+ const cel=(x,y,f)=>{s+=f(x,y)};
+ [...txt].forEach((ch,k)=>{const g=FONTE[ch],ox=x0+k*6*c;g.forEach((l,r)=>[...l].forEach((b,q)=>{if(b!=='1')return;const x=ox+q*c,y=y0+r*c;
+   s+=`<rect x="${x+sh}" y="${y+sh}" width="${c}" height="${c}" fill="${cor.sombra}"/>`}))});
+ [...txt].forEach((ch,k)=>{const g=FONTE[ch],ox=x0+k*6*c;g.forEach((l,r)=>[...l].forEach((b,q)=>{if(b!=='1')return;const x=ox+q*c,y=y0+r*c,e=Math.round(c*.16);
+   s+=`<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${cor.base}"/><rect x="${x}" y="${y}" width="${c}" height="${e}" fill="${cor.luz}"/><rect x="${x}" y="${y}" width="${e}" height="${c}" fill="${cor.luz}"/>`+
+      `<rect x="${x}" y="${y+c-e}" width="${c}" height="${e}" fill="${cor.escuro}"/><rect x="${x+c-e}" y="${y}" width="${e}" height="${c}" fill="${cor.escuro}"/>`}))});
+ return s}
+/* sprites em pixel: azevinho, estrela, troféu */
+function sprite(mapa,cores,x0,y0,c){let s='';mapa.forEach((l,r)=>[...l].forEach((ch,q)=>{if(ch==='.')return;s+=`<rect x="${x0+q*c}" y="${y0+r*c}" width="${c+.5}" height="${c+.5}" fill="${cores[ch]}"/>`}));return s}
+const AZEVINHO=['..gg....gg..','.gGGg..gGGg.','gGGGGggGGGGg','.gGGGrrGGGg.','..ggrRRrgg..','....rRRr....','.....rr.....'];
+const CAZ={g:'#1b6b34',G:'#2f9a4c',r:'#b3101a',R:'#f0343c'};
+const ESTRELA=['....y....','....y....','...yYy...','yyyYYYyyy','.yYYYYYy.','..yYYYy..','..yYyYy..','.yy...yy.'];
+const CES={y:'#c97800',Y:'#ffd23a'};
+const TROFEU=['yyyyyyyyy','yYYYYYYYy','yYYYYYYYy','.yYYYYYy.','..yYYYy..','...yYy...','....y....','..yyyyy..','.yyyyyyy.'];
+const logo=(top,w)=>`<img class="logo" src="logo/logo-adesivo.png" style="top:${top}px;width:${w}px">`;
+const tag=(cls,txt,x,y,f,r,extra='')=>`<div class="tag ${cls}" style="left:${x}px;top:${y}px;font-size:${f}px;transform:rotate(${r}deg);${extra}">${txt}</div>`;
+const rod=(cls)=>`<div id="rod" class="${cls}"><span>@playgamesdigital</span><span><b>WhatsApp</b> (94) 99114-9412</span></div>`;
+const pxTit=(txt,y,f,cor,sombra,extra='')=>{let sh='';for(let i=1;i<=Math.round(f/12);i++)sh+=`${i}px ${i}px 0 ${sombra},`;
+ return `<div class="px abs" style="left:0;right:0;text-align:center;top:${y}px;font-size:${f}px;color:${cor};text-shadow:${sh}${Math.round(f/12)+3}px ${Math.round(f/12)+4}px 0 rgba(0,0,0,.25);${extra}">${txt}</div>`};
+const flocos=(n,cor,x0,y0,w,h)=>{let s='';for(let k=0;k<n;k++){const x=x0+(k*397)%w,y=y0+(k*733)%h,c=k%3?5:7;s+=`<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${cor}"/><rect x="${x-c}" y="${y}" width="${c}" height="${c}" fill="${cor}" opacity=".6"/><rect x="${x+c}" y="${y}" width="${c}" height="${c}" fill="${cor}" opacity=".6"/><rect x="${x}" y="${y-c}" width="${c}" height="${c}" fill="${cor}" opacity=".6"/><rect x="${x}" y="${y+c}" width="${c}" height="${c}" fill="${cor}" opacity=".6"/>`}return s};
+
+if(P==='enfeites'){ // enfeites pendurados dourados + caixa de diálogo de RPG
+ R.innerHTML=`<img class="abs" src="ia/px-enfeites.jpg" style="inset:0;width:100%;height:100%;object-fit:cover">
+ <div class="abs" style="inset:0;background:#f2b400;mix-blend-mode:multiply;opacity:.38"></div>
+ ${logo(26,600)}
+ ${tag('vermelha','a Play Games deseja',318,402,44,-3)}
+ ${pxTit('Feliz<br>Natal',500,138,'#d8141c','#7a0d0d','line-height:1.12')}
+ <div class="caixa" style="left:100px;top:930px;width:880px;font-family:'Pixelify Sans';font-weight:700;font-size:46px;line-height:1.25">Que o seu Natal seja uma<br><span style="color:#ffc400">fase bônus</span> cheia de<br>alegria e família!<span style="position:absolute;right:26px;bottom:18px;color:#ffc400">▼</span></div>
+ <svg width="1080" height="1350">${sprite(AZEVINHO,CAZ,80,890,9)}${sprite(AZEVINHO,CAZ,880,1180,9)}${sprite(ESTRELA,CES,80,460,8)}${sprite(ESTRELA,CES,930,700,8)}</svg>
+ ${rod('escuro')}`;
+}
+if(P==='25'){ // "25" em blocos de pixel + adesivo do Noel gamer, como o pôster 25 da LU.RICOS
+ const c=84, x0=(1080-(11*c))/2;
+ R.innerHTML=`<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 45%,#ffd84a,#f2a100 75%,#e08a00)"></div>
+ <svg width="1080" height="1350"><defs><pattern id="gr" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="none" stroke="#c97800" stroke-width="1" opacity=".35"/></pattern></defs>
+  <rect width="1080" height="1350" fill="url(#gr)"/>${flocos(40,'#fff6d6',20,40,1040,1200)}
+  ${blocos('25',x0,350,c,{base:'#d8141c',luz:'#ff5a5f',escuro:'#9e0c14',sombra:'#5a0808'})}
+  ${sprite(ESTRELA,CES,70,300,9)}${sprite(ESTRELA,CES,470,250,7)}${sprite(ESTRELA,CES,420,1180,8)}${sprite(ESTRELA,CES,40,820,7)}</svg>
+ ${logo(24,520)}
+ <img class="abs" src="ia/px-noel-adesivo.png" style="left:500px;top:610px;height:640px;transform:rotate(5deg);filter:drop-shadow(14px 20px 0 rgba(110,20,0,.3)) drop-shadow(0 18px 24px rgba(0,0,0,.25))">
+ ${tag('amarela','a Play Games deseja',40,930,40,-4,'background:#fff3c4')}
+ ${tag('amarela','Feliz<br>Natal!',50,1000,104,-4)}
+ ${tag('vermelha','25.12',820,300,58,6)}
+ <svg width="1080" height="1350">${sprite(AZEVINHO,CAZ,400,1070,8)}${sprite(AZEVINHO,CAZ,980,290,8)}</svg>
+ ${rod('escuro')}`;
+}
+if(P==='conquista'){ // colagem granulada com fita de giz + notificação de conquista
+ R.innerHTML=`<div class="abs" style="inset:0;background:#141210"></div><img class="abs" src="ia/px-giz.jpg" style="left:0;top:150px;width:1080px;height:1350px">
+ ${logo(26,600)}
+ <div class="abs" style="left:70px;top:470px;width:940px;height:150px;border-radius:80px;background:linear-gradient(90deg,#2a2622,#1a1816);box-shadow:0 0 0 6px #ffc400,0 20px 30px rgba(0,0,0,.5);display:flex;align-items:center;gap:26px;padding:0 40px 0 24px">
+  <div style="width:112px;height:112px;border-radius:50%;background:#d8141c;box-shadow:inset 0 0 0 6px #ffc400;position:relative;flex:none"><svg width="112" height="112">${sprite(TROFEU,CES,24,20,7)}</svg></div>
+  <div><div class="px" style="font-size:20px;color:#ffc400">Conquista desbloqueada</div>
+   <div style="font-family:'Exo 2';font-weight:900;font-style:italic;font-size:48px;color:#fff;line-height:1.1;margin-top:8px">Feliz Natal em família</div></div>
+  <div class="px" style="margin-left:auto;font-size:20px;color:#fff3c4;text-align:right;line-height:1.5">+1000<br>pts</div></div>
+ ${tag('vermelha','a Play Games deseja a você',260,380,40,-3)}
+ ${rod('claro')}`;
+}
+if(P==='2027'){ // fogos em pixel: fase 2026 completa, 2027 em blocos, press start
+ const c=40, w=4*5*c+3*c, x0=(1080-w)/2;
+ R.innerHTML=`<img class="abs" src="ia/px-fogos.jpg" style="inset:0;width:100%;height:100%;object-fit:cover">
+ ${logo(22,560)}
+ ${pxTit('Fase 2026 completa!',392,30,'#fff3c4','#7a0d0d')}
+ <svg width="1080" height="1350">${blocos('2027',x0,450,c,{base:'#ffc400',luz:'#fff08a',escuro:'#d98200',sombra:'#8e1428'})}</svg>
+ ${tag('amarela','a Play Games deseja um',330,780,40,-3)}
+ ${pxTit('Feliz Ano Novo!',870,46,'#ffffff','#d8141c')}
+ <div class="px abs" style="left:50%;top:960px;transform:translateX(-50%);font-size:26px;color:#7a0d0d;background:#ffc400;padding:18px 30px;box-shadow:0 0 0 5px #fff3c4,0 0 0 10px #7a0d0d">▶ Press start</div>
+ ${rod('claro')}`;
+}
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>
