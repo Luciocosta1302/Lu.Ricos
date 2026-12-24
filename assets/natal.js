@@ -386,8 +386,8 @@
           <span class="xa-hint">Clique para ver grande</span></header>
         <div class="xa-row">${AN.map((a, i) => { const one = a.ps.length === 1;
           return `<figure class="xa-item" data-reveal style="--d:${i * .08}s">
-            <button class="xa-open" type="button" data-xa="${i}" aria-label="Ver o anúncio ${esc(a.titulo)} em tamanho grande">
-              <img ${anuncioPic(a.imagem)} width="540" height="720" alt="Anúncio LU.RICOS: ${esc(a.titulo)} (${esc(a.ps.map(p => p.name).join(', '))})" loading="lazy" decoding="async"></button>
+            <button class="xa-open" type="button" data-xa="${i}" aria-label="Ver o anúncio ${esc(a.titulo)} em tamanho grande"${a.fundo ? ` style="background:${esc(a.fundo)}"` : ''}>
+              <img ${anuncioPic(a.imagem)} width="540" height="720" alt="Anúncio LU.RICOS: ${esc(a.titulo)} (${esc(a.ps.map(p => p.name).join(', '))})" loading="lazy" decoding="async"${a.fundo ? ' style="object-fit:contain"' : ''}></button>
             <figcaption><b>${esc(a.titulo)}</b><a class="link" href="${one ? LR.url.product(a.ps[0]) : 'loja.html'}">${one ? 'Ver o relógio' : 'Ver os relógios'} <span class="arrow">→</span></a></figcaption></figure>`; }).join('')}</div>
         <p class="xa-note">Arte de campanha. Os relógios são os mesmos das fotos reais de cada página.</p></div>
         <dialog class="xa-box" aria-label="Anúncio em tamanho grande"><button class="xa-x" type="button" aria-label="Fechar">×</button>

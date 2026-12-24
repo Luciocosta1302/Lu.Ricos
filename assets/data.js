@@ -888,7 +888,12 @@ LR.natal = {
   bannerArte: { id: 'pablo-raez-colmeia-branco', imagem: 'assets/img/natal/campanha/colmeia-branco.jpg' },
   // anúncios da campanha (artes do dono da loja), na seção "Anúncios de Natal" da home.
   // Cada um só aparece se todos os relógios dele estiverem à venda. Só entram artes em que o relógio é igual ao real.
+  // fundo (opcional): para artes em 4:5, mostra a arte inteira no cartão 3:4 e preenche a sobra com a cor da borda dela.
   anuncios: [
+    { imagem: 'assets/img/natal/anuncios/natal-boxy-25.jpg', titulo: 'Feliz Natal', ids: ['saint-germain-boxy-bicolor'], fundo: '#f2ece0' },
+    { imagem: 'assets/img/natal/anuncios/natal-prata-boas-festas.jpg', titulo: 'Boas festas', ids: ['pablo-raez-prata'], fundo: '#c82a40' },
+    { imagem: 'assets/img/natal/anuncios/natal-retangular-25.jpg', titulo: 'Natal em grade', ids: ['pablo-raez-retangular'], fundo: '#e3e3e3' },
+    { imagem: 'assets/img/natal/anuncios/ano-novo-barril-2027.jpg', titulo: 'Feliz 2027', ids: ['pablo-raez-barril'], fundo: '#f2ebd8' },
     { imagem: 'assets/img/natal/anuncios/riviera-redoma.jpg', titulo: 'Natal na redoma', ids: ['technos-riviera'] },
     { imagem: 'assets/img/natal/anuncios/tres-relogios.jpg', titulo: 'Tempo de presentear', ids: ['pablo-raez-rosa-dos-ventos', 'technos-riviera', 'pablo-raez-esmeralda'] },
     { imagem: 'assets/img/natal/anuncios/riviera-classico.jpg', titulo: 'Clássico e atemporal', ids: ['technos-riviera'] },
