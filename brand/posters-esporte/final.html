@@ -2,10 +2,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@500&display=block">
 <style>
 /* Pôsteres na linguagem de pôster esportivo (referências do dono, 24/12/2026): cenas por IA a partir da foto real de cada relógio.
-   Aqui só entram a logo real e o selo "Imagem ilustrativa". ?n=1 capa (Serrilhado) ?n=2 número (Riviera) ?n=3 grid (Houston) ?n=4 Feliz Natal (Boxy Bicolor) */
+   Aqui só entram a logo real e o selo "Imagem ilustrativa". ?n=1 capa (Serrilhado) ?n=2 número (Riviera) ?n=3 grid (Houston) ?n=4 Feliz Natal (Boxy Bicolor) ?n=5 capa Natal (Prata) ?n=6 grid Natal (Retangular) ?n=7 Feliz 2027 (Barril) ?n=8–11 stories 9:16 (Boxy, Prata, Retangular, Barril) */
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#111}
 .p{position:relative;width:1080px;height:1350px;overflow:hidden}
+.p.s{height:1920px}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ilus{position:absolute;font-family:'Martian Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 </style></head><body><div id="out"></div>
@@ -18,6 +19,27 @@ const P={
 2:`<div class="p"><img class="bg" src="ia/numero-a.jpg">
  <img src="../logo-lu-ricos-grafite.png" style="position:absolute;left:56px;top:52px;width:270px">
  <div class="ilus" style="right:34px;bottom:24px;color:#1d1b18;opacity:.6">Imagem ilustrativa</div></div>`,
+5:`<div class="p"><img class="bg" src="ia/prata-b.jpg">
+ <div style="position:absolute;left:50%;top:18px;transform:translateX(-50%);background:#1d1b18;padding:12px 24px 10px;box-shadow:0 6px 16px rgba(0,0,0,.35)"><img src="../logo-lu-ricos-branca.png" style="display:block;width:280px"></div>
+ <div class="ilus" style="right:26px;bottom:20px;color:#f1ebdd;opacity:.75">Imagem ilustrativa</div></div>`,
+6:`<div class="p"><img class="bg" src="ia/retangular-a.jpg">
+ <img src="../logo-lu-ricos-grafite.png" style="position:absolute;right:64px;bottom:40px;width:250px">
+ <div class="ilus" style="left:64px;bottom:44px;color:#1d1b18;opacity:.6">Imagem ilustrativa</div></div>`,
+7:`<div class="p"><img class="bg" src="ia/barril-b.jpg">
+ <img src="../logo-lu-ricos-grafite.png" style="position:absolute;left:52px;top:46px;width:250px">
+ <div class="ilus" style="right:34px;bottom:24px;color:#1d1b18;opacity:.6">Imagem ilustrativa</div></div>`,
+8:`<div class="p s"><img class="bg" src="ia/natal-boxy-story.jpg">
+ <img src="../logo-lu-ricos-grafite.png" style="position:absolute;left:50%;top:120px;width:440px;transform:translateX(-50%)">
+ <div class="ilus" style="left:0;right:0;bottom:34px;text-align:center;color:#1d1b18;opacity:.6;font-size:14px">Imagem ilustrativa</div></div>`,
+9:`<div class="p s"><img class="bg" src="ia/prata-story.jpg">
+ <div style="position:absolute;left:50%;top:90px;transform:translateX(-50%);background:#1d1b18;padding:16px 30px 13px;box-shadow:0 6px 16px rgba(0,0,0,.35)"><img src="../logo-lu-ricos-branca.png" style="display:block;width:400px"></div>
+ <div class="ilus" style="left:0;right:0;bottom:34px;text-align:center;color:#f1ebdd;opacity:.75;font-size:14px">Imagem ilustrativa</div></div>`,
+10:`<div class="p s"><img class="bg" src="ia/retangular-story.jpg">
+ <img src="../logo-lu-ricos-grafite.png" style="position:absolute;left:50%;top:110px;width:440px;transform:translateX(-50%)">
+ <div class="ilus" style="left:0;right:0;bottom:34px;text-align:center;color:#1d1b18;opacity:.6;font-size:14px">Imagem ilustrativa</div></div>`,
+11:`<div class="p s"><img class="bg" src="ia/barril-story.jpg">
+ <img src="../logo-lu-ricos-grafite.png" style="position:absolute;left:50%;top:120px;width:440px;transform:translateX(-50%)">
+ <div class="ilus" style="left:0;right:0;bottom:34px;text-align:center;color:#1d1b18;opacity:.6;font-size:14px">Imagem ilustrativa</div></div>`,
 4:`<div class="p"><img class="bg" src="ia/natal-b.jpg">
  <img src="../logo-lu-ricos-grafite.png" style="position:absolute;left:52px;top:46px;width:250px">
  <div class="ilus" style="left:52px;bottom:24px;color:#f1ebdd;opacity:.75">Imagem ilustrativa</div></div>`,
