@@ -1,0 +1,27 @@
+// Grava o Reels de Natal (1080×1920, 30 fps) quadro a quadro com Playwright + ffmpeg.
+// Uso: node render.cjs → video-mudo.mp4 ; node render.cjs prova 0.3 2.6 … → prova-*.jpg
+const { chromium } = require('playwright');
+const { spawn } = require('child_process');
+const path = require('path');
+(async () => {
+  const [modo, ...tempos] = process.argv.slice(2);
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  await p.goto('file://' + path.join(__dirname, 'video.html'));
+  await p.waitForSelector('body[data-ok]');
+  await p.waitForTimeout(400);
+  if (modo === 'prova') {
+    for (const t of tempos) { await p.evaluate(t => window.render(t), +t); await p.screenshot({ path: path.join(__dirname, `prova-${t}.jpg`), type: 'jpeg', quality: 80 }); }
+    await b.close(); return;
+  }
+  const FPS = 30, dur = await p.evaluate(() => window.DUR_TOTAL), n = Math.round(dur * FPS);
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(__dirname, 'video-mudo.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let i = 0; i < n; i++) {
+    await p.evaluate(t => window.render(t), i / FPS);
+    const buf = await p.screenshot({ type: 'jpeg', quality: 92 });
+    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+    if (i % 150 === 0) console.log(`quadro ${i}/${n}`);
+  }
+  ff.stdin.end(); await new Promise(r => ff.on('close', r));
+  await b.close(); console.log('pronto');
+})();
