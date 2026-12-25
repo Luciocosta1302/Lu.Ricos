@@ -1,0 +1,206 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O OVNI de Natal da NASA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Martian+Mono:wght@500;700&family=Archivo:wdth,wght@75..100,800..900&family=Mrs+Saint+Delafield&display=block">
+<style>
+/* "O OVNI de Natal da NASA" (1080×1920, 30 fps, 50 s). Ilustração plana com granulado (IA), fotos reais da NASA (domínio público),
+   tipografia de cinema, HUD de missão, transcrição de rádio digitada, virada de Natal. window.render(t). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+:root{--navy:#0f1b33;--teal:#4fb3b0;--cr:#f1ebdd;--v:#cc2744;--vv:#8e1428;--ouro:#e9b53b;--vd:#2f6b46}
+#tela{position:relative;width:1080px;height:1920px;overflow:hidden}
+.cena{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.abs{position:absolute}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.anton{font-family:Anton,sans-serif;text-transform:uppercase;line-height:.9;white-space:nowrap}
+.mono{font-family:'Martian Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.mao{font-family:'Caveat Brush',cursive;line-height:1;white-space:nowrap}
+.script{font-family:'Mrs Saint Delafield',cursive;line-height:1;white-space:nowrap}
+.pol{position:absolute;background:#fbf8f1;padding:16px 16px 60px;box-shadow:0 22px 40px rgba(0,0,0,.45);transform-origin:50% 50%}
+.pol img{display:block;width:100%;height:100%;object-fit:cover}
+.fita{position:absolute;left:50%;top:-24px;width:170px;height:52px;margin-left:-85px;background:rgba(238,230,205,.82);transform:rotate(-3deg)}
+.tag{position:absolute;font-family:Archivo,sans-serif;font-weight:900;font-stretch:80%;line-height:.95;padding:16px 30px 10px;white-space:nowrap;
+  box-shadow:7px 9px 0 rgba(0,0,0,.3);clip-path:polygon(0 5%,6% 0,40% 4%,70% 0,100% 3%,98% 50%,100% 96%,60% 100%,30% 96%,0 100%,2% 50%);transform-origin:50% 50%}
+.am{background:var(--ouro);color:var(--vv)} .vm{background:var(--v);color:var(--cr)} .cr{background:var(--cr);color:var(--vv)}
+.hud{position:absolute;font-family:'Martian Mono',monospace;font-size:24px;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+#leg{position:absolute;left:60px;right:60px;top:1640px;text-align:center;font-family:Archivo,sans-serif;font-weight:900;font-stretch:85%;font-size:64px;line-height:1.05;color:var(--cr);text-shadow:0 4px 18px rgba(0,0,0,.7),0 2px 0 rgba(0,0,0,.6);z-index:35}
+#leg b{color:var(--ouro)} .escuro b{color:var(--v)!important}
+#fx{position:absolute;inset:0;z-index:40;pointer-events:none}
+#grao{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.35;z-index:50;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.4'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+</style></head><body>
+<div id="tela">
+ <!-- 1: gancho — TV, 1965, astronautas, OVNI -->
+ <div class="cena" id="s1"><img class="cover" src="ia/espaco.jpg">
+  <div class="anton abs" id="ano" style="left:0;right:0;top:110px;text-align:center;font-size:300px;color:var(--cr);text-shadow:0 0 40px rgba(79,179,176,.5)">1965</div>
+  <div class="tag am" id="gancho" style="left:50%;top:420px;font-size:58px">o OVNI de Natal da NASA 👽</div>
+  <canvas id="tela1" width="476" height="373" style="position:absolute;left:242px;top:898px;width:476px;height:373px"></canvas>
+  <img class="abs" src="ia/tv.png" style="left:40px;top:560px;width:1000px">
+  <div class="pol" id="astro" style="left:600px;top:330px;width:400px;height:310px"><img src="nasa/S65-56151.jpg" style="object-position:50% 30%"><i class="fita"></i></div>
+  <div class="mono abs" id="astroTag" style="left:610px;top:690px;font-size:20px;color:var(--cr)">Stafford · Schirra</div>
+  <div class="anton abs" id="ovni" style="left:0;right:0;top:120px;text-align:center;font-size:400px;color:var(--v);text-shadow:12px 12px 0 #000">OVNI?</div>
+  <div class="tag vm" id="alerta" style="left:600px;top:470px;font-size:80px">ALERTA</div>
+ </div>
+ <!-- 2: dezembro, cápsula em órbita -->
+ <div class="cena" id="s2"><img class="cover" src="ia/espaco.jpg" id="bg2">
+  <svg class="abs" width="1080" height="1920" style="left:0;top:0"><path id="orb" d="M-100 1300 C 300 700, 800 640, 1200 820" fill="none" stroke="#4fb3b0" stroke-width="4" stroke-dasharray="14 14"/></svg>
+  <img class="abs" id="cap" src="ia/capsula.png" style="left:0;top:0;width:760px">
+  <div class="hud" id="h2a" style="left:70px;top:140px"></div>
+  <div class="hud" id="h2b" style="left:70px;top:190px;color:var(--cr)"></div>
+  <div class="anton abs" id="dez" style="left:0;right:0;top:300px;text-align:center;font-size:210px;color:var(--cr)">DEZEMBRO</div>
+  <div class="tag am" id="nove" style="left:50%;top:1330px;font-size:84px">faltam 9 dias pro Natal 🎄</div>
+ </div>
+ <!-- 3: controle da missão, rádio -->
+ <div class="cena" id="s3"><img class="cover" src="ia/controle.jpg" id="bg3">
+  <div class="pol" id="mcc" style="left:80px;top:1080px;width:520px;height:340px"><img src="nasa/s65-62062.jpg"><i class="fita"></i></div>
+  <div class="mono abs" style="left:96px;top:1440px;font-size:20px;color:var(--cr);text-shadow:0 2px 6px #000" id="mccTag">Controle da missão · 1965</div>
+ </div>
+ <!-- 4: transmissão — Terra do Polo Norte, radar, transcrição -->
+ <div class="cena" id="s4" style="background:radial-gradient(ellipse at 50% 55%,#16294a,#0a1222 75%)">
+  <svg class="abs" width="1080" height="1920" id="grade"></svg>
+  <img class="abs" id="terra" src="ia/terra.png" style="left:115px;top:640px;width:850px">
+  <canvas id="radar" width="1080" height="1920" class="abs" style="left:0;top:0"></canvas>
+  <div class="abs" id="trans" style="left:70px;right:70px;top:120px;height:430px;background:rgba(6,12,24,.82);border:2px solid #4fb3b0;padding:26px 30px;font-family:'Martian Mono';font-size:34px;line-height:1.45;color:#d9f2ee;text-transform:uppercase"></div>
+  <div class="anton abs" id="norte" style="left:0;right:0;top:600px;text-align:center;font-size:90px;color:var(--cr)">NORTE</div>
+  <div class="anton abs" id="sul" style="left:0;right:0;top:1500px;text-align:center;font-size:90px;color:var(--cr)">SUL ↓</div>
+ </div>
+ <!-- 5: tensão — Polo Norte, quem será? -->
+ <div class="cena" id="s5" style="background:#060b16">
+  <img class="abs" id="terra5" src="ia/terra.png" style="left:115px;top:640px;width:850px">
+  <img class="abs" id="sombra" src="ia/treno.png" style="left:0;top:520px;width:520px;filter:brightness(0) drop-shadow(0 0 2px rgba(255,255,255,.25));opacity:0">
+  <div class="script abs" id="polo" style="left:0;right:0;top:180px;text-align:center;font-size:200px;color:var(--cr)">Polo Norte…</div>
+  <div class="mao abs" id="perto" style="left:0;right:0;top:420px;text-align:center;font-size:84px;color:var(--ouro)">pertinho do Natal</div>
+  <div class="anton abs" id="quem" style="left:0;right:0;top:1460px;text-align:center;font-size:185px;color:transparent;-webkit-text-stroke:5px var(--cr)">QUEM SERÁ?</div>
+ </div>
+ <!-- 6: a NASA escuta -->
+ <div class="cena" id="s6"><img class="cover" src="ia/controle.jpg" style="filter:brightness(.45) saturate(.8)">
+  <canvas id="tela6" width="476" height="373" style="position:absolute;left:242px;top:898px;width:476px;height:373px"></canvas>
+  <img class="abs" src="ia/tv.png" style="left:40px;top:560px;width:1000px">
+  <div class="anton abs" id="escuta" style="left:0;right:0;top:210px;text-align:center;font-size:118px;color:var(--cr)">a NASA escuta…</div>
+ </div>
+ <!-- 7: JINGLE BELLS -->
+ <div class="cena" id="s7" style="background:radial-gradient(circle,#e0384f,#8e1428 80%)">
+  <canvas id="raios" width="1080" height="1920" class="abs" style="left:0;top:0"></canvas>
+  <img class="abs" id="treno7" src="ia/treno.png" style="left:0;top:180px;width:900px">
+  <img class="abs" id="gaita7" src="ia/gaita.png" style="left:140px;top:640px;width:800px">
+  <div class="anton abs" id="jb" style="left:0;right:0;top:1380px;text-align:center;font-size:200px;color:var(--cr);text-shadow:10px 10px 0 var(--vv)"></div>
+ </div>
+ <!-- 8: fatos — escondido, 1ª música, museu -->
+ <div class="cena" id="s8"><img class="cover" src="ia/fundo-creme.jpg">
+  <div class="pol" id="astro8" style="left:110px;top:200px;width:520px;height:400px"><img src="nasa/S65-56151.jpg" style="object-position:50% 30%"><i class="fita"></i></div>
+  <div class="tag vm" id="esc" style="left:400px;top:560px;font-size:60px">levaram escondido 🤫</div>
+  <img class="abs" id="gaita8" src="ia/gaita.png" style="left:150px;top:700px;width:780px">
+  <svg class="abs" width="1080" height="1920" id="selo"></svg>
+  <img class="abs" id="museu" src="ia/museu.png" style="left:110px;top:900px;height:820px">
+  <div class="tag am" id="museuTag" style="left:470px;top:1560px;font-size:56px">até hoje no museu 🏛️</div>
+ </div>
+ <!-- 9: final — globo de neve -->
+ <div class="cena" id="s9"><img class="cover" id="globo" src="ia/globo.jpg">
+  <div class="anton abs" id="f1" style="left:0;right:0;top:160px;text-align:center;font-size:110px;color:var(--cr);text-shadow:0 4px 20px rgba(0,0,0,.7)">até do espaço,</div>
+  <div class="mao abs" id="f2" style="left:0;right:0;top:300px;text-align:center;font-size:80px;color:var(--ouro);text-shadow:0 4px 16px rgba(0,0,0,.8)">alguém viu o Papai Noel passar</div>
+  <div class="script abs" id="fn" style="left:0;right:0;top:1290px;text-align:center;font-size:260px;color:var(--v);text-shadow:0 4px 0 #fff3e0">Feliz Natal!</div>
+  <div class="tag vm" id="cmt" style="left:50%;top:1560px;font-size:66px">comenta: você acreditaria? 👇</div>
+  <div class="mono abs" id="ass" style="left:0;right:0;top:1830px;text-align:center;font-size:22px;color:#6b4a2a">@lu.ricos</div>
+ </div>
+ <div id="leg"></div>
+ <canvas id="fx" width="1080" height="1920"></canvas>
+ <div id="grao"></div>
+</div>
+<script>
+const DUR=50; window.DUR_TOTAL=DUR;
+const CUT=[0,6.0,11.4,13.4,21.3,27.2,30.3,33.0,40.95,DUR];
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const eo=x=>1-Math.pow(1-clamp(x),3), ei=x=>Math.pow(clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=(x,c=1.7)=>{x=clamp(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const vis=(el,on)=>{el.style.visibility=on?'visible':'hidden'};
+function pop(el,t,t0,rot=0,s0=0,extra=''){const q=back((t-t0)/.3,2.2);el.style.opacity=t>=t0?1:0;el.style.transform=`${extra} rotate(${rot}deg) scale(${lerp(s0,1,clamp(q,0,1.4))})`}
+function slam(el,t,t0,rot,dx=0,dy=-700){const u=(t-t0)/.32;el.style.opacity=t>=t0?1:0;const q=back(u,1.5);el.style.transform=`translate(${(1-clamp(q,0,1.2))*dx}px,${(1-clamp(q,0,1.2))*dy}px) rotate(${lerp(rot*3,rot,eo(u))}deg) scale(${lerp(1.2,1,eo(u))})`}
+function revela(el,t,t0,d){const u=eio((t-t0)/d);el.style.clipPath=`inset(-20% ${100-u*100}% -20% -5%)`;el.style.opacity=t>=t0?1:0}
+function sobe(el,t,t0){const u=eo((t-t0)/.35);el.style.opacity=t>=t0?u:0;el.style.transform=`translateY(${(1-u)*60}px)`}
+const fx=$('#fx').getContext('2d');
+/* ---- legenda palavra por palavra (só onde não há título grande) ---- */
+const PAL=[["Em", 0.287], ["1965,", 0.39], ["dois", 2.19], ["astronautas", 2.39], ["avisaram", 3.07], ["a", 3.39], ["NASA:", 3.51], ["tem", 4.23], ["um", 4.39], ["OVNI", 4.59], ["aqui", 4.87], ["em", 5.03], ["cima!", 5.19], ["Era", 6.07], ["dezembro.", 6.31], ["A", 7.15], ["cápsula", 7.27], ["Gemini", 7.75], ["6", 8.15], ["estava", 8.47], ["em", 8.75], ["órbita,", 8.87], ["faltando", 9.31], ["nove", 9.83], ["dias", 10.23], ["pro", 10.55], ["Natal.", 10.67], ["Aí", 11.55], ["o", 11.71], ["astronauta", 11.83], ["pega", 12.35], ["o", 12.51], ["rádio:", 12.63], ["Os", 33.137], ["dois", 33.24], ["tinham", 33.48], ["levado", 33.76], ["escondido", 34.04], ["uma", 34.52], ["gaitinha", 34.813], ["e", 35.28], ["uns", 35.44], ["guizos!", 35.64], ["Foi", 36.48], ["a", 36.68], ["primeira", 36.92], ["música", 37.32], ["tocada", 37.72], ["no", 38], ["espaço,", 38.12], ["e", 38.84], ["a", 38.92], ["gaita", 39.04], ["tá", 39.44], ["até", 39.64], ["hoje", 39.88], ["num", 40.12], ["museu.", 40.307]];
+const LEG=[[2.15,4.2,['astronautas','NASA:']],[6.05,7.2,['dezembro.']],[7.15,9.3,['Gemini','6']],[11.5,13.4,['rádio:']],[33.1,36.5,['escondido','gaitinha','guizos!']],[38.8,40.95,['museu.']]];
+function legenda(t){const L=LEG.find(([a,b])=>t>=a&&t<b);const el=$('#leg');const cl=t>=33&&t<40.95;el.style.color=cl?'#1d1b18':'#f1ebdd';el.style.textShadow=cl?'none':'0 4px 18px rgba(0,0,0,.7),0 2px 0 rgba(0,0,0,.6)';if(!L){el.innerHTML='';return}
+ const ws=PAL.filter(([w,s])=>s>=L[0]-.05&&s<L[1]&&s<=t);el.className=cl?'escuro':'';el.innerHTML=ws.map(([w])=>L[2].includes(w)?`<b>${w}</b>`:w).join(' ')}
+/* ---- telas de TV: chiado e foto ---- */
+const fotoTV=new Image();fotoTV.src='nasa/S65-63220.jpg';
+function chiado(ctx,w,h,int=1){const d=ctx.createImageData(w,h);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255*int;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}ctx.putImageData(d,0,0)}
+function linhas(ctx,w,h,t){ctx.fillStyle='rgba(0,0,0,.18)';for(let y=(t*60)%4;y<h;y+=4)ctx.fillRect(0,y,w,2)}
+const c1=$('#tela1').getContext('2d'), c6=$('#tela6').getContext('2d');
+/* ---- cena 4: grade HUD ---- */
+$('#grade').innerHTML=[...Array(19)].map((_,k)=>`<line x1="0" y1="${k*110}" x2="1080" y2="${k*110}" stroke="#4fb3b0" stroke-opacity=".08"/>`).join('')+[...Array(11)].map((_,k)=>`<line x1="${k*108}" y1="0" x2="${k*108}" y2="1920" stroke="#4fb3b0" stroke-opacity=".08"/>`).join('');
+const rd=$('#radar').getContext('2d');
+const TRANS=[[13.52,'"TEMOS UM OBJETO…"'],[14.79,'"PARECE UM SATÉLITE…"'],[16.23,'"VINDO DO NORTE,'],[17.23,' INDO PRO SUL…"'],[18.36,'"BEM BAIXO…"'],[19.43,'"VAI ENTRAR NA ATMOSFERA."']];
+/* ---- selo 1ª música ---- */
+$('#selo').innerHTML=`<g id="seloG" style="transform-origin:830px 380px;transform-box:view-box"><circle cx="830" cy="380" r="170" fill="#e9b53b" stroke="#8e1428" stroke-width="8"/><circle cx="830" cy="380" r="145" fill="none" stroke="#8e1428" stroke-width="3" stroke-dasharray="6 8"/>
+ <text x="830" y="350" text-anchor="middle" font-family="Anton" font-size="68" fill="#8e1428">1ª MÚSICA</text><text x="830" y="410" text-anchor="middle" font-family="Anton" font-size="40" fill="#8e1428">TOCADA NO</text><text x="830" y="465" text-anchor="middle" font-family="Anton" font-size="60" fill="#8e1428">ESPAÇO</text></g>`;
+/* ---- partículas ---- */
+const NEVE=[...Array(80)].map((_,k)=>({x:(k*397)%1080,y:(k*733)%1920,r:2+(k%4)*1.5,v:50+(k%5)*22,f:k*.7}));
+function neve(t,cor){fx.fillStyle=cor;NEVE.forEach(n=>{const y=(n.y+t*n.v)%1960-20,x=n.x+Math.sin(t*.8+n.f)*18;fx.beginPath();fx.arc(x,y,n.r,0,6.29);fx.fill()})}
+const CONF=[...Array(70)].map((_,k)=>({x:(k*277)%1080,v:300+(k%7)*90,r:k*1.3,c:['#f1ebdd','#e9b53b','#2f6b46','#ffffff'][k%4]}));
+function confete(t,t0){const u=t-t0;CONF.forEach((p,k)=>{const y=-40+((u*p.v)+k*97)%2000;fx.save();fx.translate(p.x+Math.sin(u*3+k)*30,y);fx.rotate(u*5+p.r);fx.fillStyle=p.c;fx.fillRect(-10,-5,20,10);fx.restore()})}
+function brilhos(t,n=14){for(let k=0;k<n;k++){const x=(k*331)%1040+20,y=(k*577)%1800+60,a=.5+.5*Math.sin(t*3+k*1.7);fx.fillStyle=`rgba(255,246,220,${a})`;const r=3+a*5;fx.beginPath();fx.moveTo(x,y-r*3);fx.quadraticCurveTo(x,y,x+r*3,y);fx.quadraticCurveTo(x,y,x,y+r*3);fx.quadraticCurveTo(x,y,x-r*3,y);fx.quadraticCurveTo(x,y,x,y-r*3);fx.fill()}}
+function transicao(t){const j=(a,d)=>{const p=(t-a+d/2)/d;return p>=0&&p<=1?p:null};let p;
+ for(const a of [6.0,11.4,21.3,27.2,40.95]){if((p=j(a,.3))!==null){fx.fillStyle=`rgba(255,250,240,${(1-Math.abs(2*p-1))*.8})`;fx.fillRect(0,0,1080,1920)}}
+ if((p=j(13.4,.3))!==null){chiadoFx(1-Math.abs(2*p-1))}
+ if((p=j(30.3,.35))!==null){fx.fillStyle=`rgba(255,255,255,${1-Math.abs(2*p-1)})`;fx.fillRect(0,0,1080,1920)}
+ if((p=j(33.0,.4))!==null){const x=lerp(-300,1380,eio(p));fx.fillStyle='#f1ebdd';fx.beginPath();fx.moveTo(-10,0);fx.lineTo(x,0);for(let y=0;y<=1920;y+=40)fx.lineTo(x+((y*7919)%60)-30,y);fx.lineTo(-10,1920);fx.fill()}
+ if(t>49.4){chiadoFx(clamp((t-49.4)/.4))}}
+function chiadoFx(a){const w=270,h=480;const d=fx.createImageData(w,h);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255*a}const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').putImageData(d,0,0);fx.imageSmoothingEnabled=false;fx.drawImage(tmp,0,0,1080,1920)}
+
+window.render=t=>{
+ fx.clearRect(0,0,1080,1920);
+ let c=CUT.findIndex((a,k)=>t>=a&&t<CUT[k+1]); if(c<0)c=8;
+ for(let k=0;k<9;k++)vis($('#s'+(k+1)),k===c);
+ $('#tela').style.transform=`scale(${1+.004*Math.sin(t*2.1)})`;
+ if(c===0){ // gancho
+  if(t<.35)chiado(c1,476,373); else {c1.drawImage(fotoTV,200,150,1520,1190,0,0,476,373);linhas(c1,476,373,t); if(t>4.4&&t<4.9)chiado(c1,476,373,.8)}
+  $('#ano').style.opacity=t<4.35?1:0;$('#ano').style.transform=`scale(${lerp(1.08,1,eo(t/.5))})`; {const g=$('#gancho');g.style.opacity=t<2.15?1:0;g.style.transform=`translateX(-50%) rotate(-3deg) scale(${lerp(1.15,1,eo(t/.4))})`;}
+  slam($('#astro'),t,2.2,6,400,-200); sobe($('#astroTag'),t,2.5);
+  pop($('#ovni'),t,4.4,-3,2.4); pop($('#alerta'),t,4.55,8,1.8);
+  if(t>4.4&&t<4.75){$('#tela').style.transform+=` translate(${Math.sin(t*90)*12}px,${Math.cos(t*80)*10}px)`}
+  brilhos(t,8);}
+ if(c===1){const u=t-6.0; const p=$('#orb'),L=p.getTotalLength(); p.style.strokeDasharray=`14 14`; p.style.strokeDashoffset=-t*40;
+  const q=eio(clamp(u/5.2)); const pt=p.getPointAtLength(L*lerp(.12,.62,q)); $('#cap').style.transform=`translate(${pt.x-380}px,${pt.y-215}px) rotate(${lerp(-18,-4,q)}deg)`;
+  $('#bg2').style.transform=`scale(${1.04+u*.008})`;
+  const s1='GEMINI 6 · EM ÓRBITA',s2='16 · DEZ · 1965';$('#h2a').textContent=s1.slice(0,Math.round(clamp((u-.9)/.6)*s1.length));$('#h2b').textContent=s2.slice(0,Math.round(clamp((u-1.4)/.5)*s2.length));
+  revela($('#dez'),t,6.1,.7); $('#dez').style.opacity=t<7.1?1:Math.max(0,1-(t-7.1)/.3);
+  pop($('#nove'),t,9.3,-3,1.6,'translateX(-50%)'); brilhos(t,10);}
+ if(c===2){const u=t-11.4;$('#bg3').style.transform=`scale(${1.08-u*.02})`;slam($('#mcc'),t,11.6,-4,-500,300);sobe($('#mccTag'),t,11.9);
+  // ondas de rádio saindo do telão
+  for(let k=0;k<4;k++){const r=((u*1.6+k*.25)%1);fx.strokeStyle=`rgba(79,179,176,${1-r})`;fx.lineWidth=6;fx.beginPath();fx.arc(540,330,60+r*420,Math.PI*.15,Math.PI*.85);fx.stroke()}}
+ if(c===3){const u=t-13.4;$('#terra').style.transform=`rotate(${u*3}deg) scale(${1+u*.01})`;
+  // transcrição digitada
+  $('#trans').innerHTML='<span style="color:#4fb3b0;font-size:22px;letter-spacing:.2em">GEMINI 6 · RÁDIO · 16/12/1965</span><br>'+TRANS.filter(([s])=>t>=s).map(([s,txt],k,arr)=>{const n=k===arr.length-1?Math.round(clamp((t-s)/.55)*txt.length):txt.length;return txt.slice(0,n)}).join(' ')+(Math.floor(t*3)%2?'▌':'');
+  // radar e rota do polo para o sul
+  const cx=540,cy=1065,R=425; rd.clearRect(0,0,1080,1920); const a=t*2.2;
+  const g=rd.createConicGradient?rd.createConicGradient(a,cx,cy):null; if(g){g.addColorStop(0,'rgba(79,179,176,.35)');g.addColorStop(.08,'rgba(79,179,176,0)');g.addColorStop(1,'rgba(79,179,176,0)');rd.fillStyle=g;rd.beginPath();rd.arc(cx,cy,R,0,6.29);rd.fill()}
+  rd.strokeStyle='rgba(79,179,176,.5)';rd.lineWidth=2;[R*.33,R*.66,R].forEach(r=>{rd.beginPath();rd.arc(cx,cy,r,0,6.29);rd.stroke()});
+  const rota=clamp((t-16.2)/3.2); if(rota>0){rd.setLineDash([16,14]);rd.strokeStyle='#e9b53b';rd.lineWidth=7;rd.beginPath();rd.moveTo(cx,cy);rd.lineTo(cx+rota*120,cy+rota*400);rd.stroke();rd.setLineDash([]);
+   const bx=cx+rota*120,by=cy+rota*400,pis=.5+.5*Math.sin(t*14);rd.fillStyle=`rgba(204,39,68,${.6+.4*pis})`;rd.beginPath();rd.arc(bx,by,16+pis*6,0,6.29);rd.fill();rd.strokeStyle='rgba(204,39,68,.5)';rd.beginPath();rd.arc(bx,by,40+pis*20,0,6.29);rd.stroke()}
+  pop($('#norte'),t,16.25,0,1.6); pop($('#sul'),t,17.25,0,1.6);}
+ if(c===4){const u=t-21.3; const z=lerp(1,2.6,eio(u/3));$('#terra5').style.transform=`scale(${z}) rotate(${u*2}deg)`;$('#terra5').style.transformOrigin='50% 50%';$('#terra5').style.filter=`brightness(${lerp(.9,.55,clamp(u/3))})`;
+  revela($('#polo'),t,21.35,1.2); sobe($('#perto'),t,24.07); pop($('#quem'),t,25.45,-2,1.4);
+  const pis=.5+.5*Math.sin(t*9);fx.fillStyle=`rgba(255,60,60,${.5+.5*pis})`;fx.beginPath();fx.arc(540,1065,10+pis*8,0,6.29);fx.fill();fx.fillStyle=`rgba(255,60,60,${.18*pis})`;fx.beginPath();fx.arc(540,1065,60+pis*30,0,6.29);fx.fill();
+  const s=$('#sombra'),ps=clamp((t-26.0)/1.1);s.style.opacity=ps>0&&ps<1?.9:0;s.style.transform=`translate(${lerp(-560,1120,ps)}px,${lerp(80,-40,ps)}px)`;brilhos(t,6);}
+ if(c===5){const u=t-27.2;// forma de onda crescendo na TV
+  c6.fillStyle='#08130f';c6.fillRect(0,0,476,373);c6.strokeStyle='#7dffb0';c6.lineWidth=4;c6.beginPath();for(let x=0;x<476;x+=4){const amp=lerp(4,120,clamp(u/2.8))*Math.sin(x*.08+t*20)*Math.sin(x*.013+t*3);x?c6.lineTo(x,186+amp):c6.moveTo(x,186+amp)}c6.stroke();linhas(c6,476,373,t);
+  revela($('#escuta'),t,27.95,1.6);}
+ if(c===6){const u=t-30.3; const R=$('#raios').getContext('2d');R.clearRect(0,0,1080,1920);R.save();R.translate(540,1000);R.rotate(u*.6);for(let k=0;k<18;k++){R.rotate(Math.PI/9);R.fillStyle=k%2?'rgba(241,235,221,.12)':'rgba(233,181,59,.12)';R.beginPath();R.moveTo(0,0);R.lineTo(-120,-1400);R.lineTo(120,-1400);R.fill()}R.restore();
+  const bt=.42; const b=Math.exp(-((u%bt)/bt)*4);
+  $('#gaita7').style.transform=`scale(${clamp(back(u/.35,2.4),0,1.3)*(1+.05*b)}) rotate(${Math.sin(u*6)*5}deg)`;
+  $('#treno7').style.transform=`translate(${lerp(-950,1150,clamp(u/2.6))}px,${Math.sin(u*4)*20}px)`;
+  const txt='JINGLE BELLS';$('#jb').innerHTML=[...txt].map((ch,k)=>{const q=back((u-.15-k*.05)/.25,2.5);const y=(1-clamp(q,0,1.3))*-300+Math.sin(u*10+k)*10*b;return `<span style="display:inline-block;transform:translateY(${y}px);opacity:${u>.15+k*.05?1:0}">${ch===' '?'&nbsp;':ch}</span>`}).join('');
+  confete(t,30.3); neve(t,'rgba(255,255,255,.7)');}
+ if(c===7){slam($('#astro8'),t,33.1,-5,-500,-300);pop($('#esc'),t,34.0,6,1.8);
+  const g=$('#gaita8');pop(g,t,34.5,-8,0);if(t>35.3)g.style.transform+=` translateY(${Math.sin(t*16)*6}px)`;if(t>38.6){const k=clamp((t-38.6)/.3);g.style.opacity=1-k;g.style.transform+=` translateX(${k*600}px) scale(${1-k*.4})`}
+  const s=$('#seloG');const q=back((t-36.5)/.4,2);s.style.opacity=t>=36.5?1:0;s.style.transform=`scale(${clamp(q,0,1.3)}) rotate(${(1-clamp(q))*-200+Math.sin(t*2)*4}deg)`;
+  const m=$('#museu');const qm=back((t-38.8)/.45,1.4);m.style.opacity=t>=38.8?1:0;m.style.transform=`translateY(${(1-clamp(qm,0,1.1))*900}px)`;pop($('#museuTag'),t,39.4,-4,1.6);
+  neve(t,'rgba(255,255,255,.55)');}
+ if(c===8){const u=t-40.95;$('#globo').style.transform=`scale(${lerp(1.22,1.02,eio(u/5))})`;$('#globo').style.transformOrigin='50% 45%';
+  sobe($('#f1'),t,41.1); revela($('#f2'),t,42.6,1.4); revela($('#fn'),t,44.68,1.0); pop($('#cmt'),t,45.94,-3,1.6,'translateX(-50%)'); sobe($('#ass'),t,46.6);
+  neve(t,'rgba(255,255,255,.8)'); brilhos(t,10);}
+ legenda(t); transicao(t);
+};
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{})),fotoTV.decode().catch(()=>{})]).then(()=>{window.render(0);document.body.dataset.ok=1});
+</script></body></html>
