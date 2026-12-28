@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Carrossel de rotina "Um dia com relógio" — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@500;700&display=block">
+<style>
+/* Carrossel 4:5 (1080×1350). Ideia: o relógio acompanha o dia. Cada slide é uma hora do dia, com o horário gigante em Archivo.
+   Cenas por IA a partir da foto real (mostrador conferido); último slide com as fotos reais. ?s=1..6 */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Archivo,sans-serif;color:#fff;background:#141210}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veu{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(#000b 0%,#0005 50%,#0000 100%)}
+.veuB{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(#0000,#0008)}
+.hora{position:absolute;left:64px;top:70px;font-weight:900;font-stretch:125%;font-size:190px;line-height:.85;letter-spacing:-.02em;text-shadow:0 4px 30px #0007}
+.hora i{font-style:normal;color:#e9b53b}
+.frase{position:absolute;left:68px;top:260px;font-weight:800;font-stretch:80%;font-size:62px;line-height:1.02;max-width:900px;text-shadow:0 2px 16px #000a}
+.frase b{color:#ffd36a;font-weight:900}
+.peca{position:absolute;left:68px;bottom:64px;font-family:'Martian Mono',monospace;font-weight:700;font-size:24px;letter-spacing:.16em;text-transform:uppercase;display:flex;gap:16px;align-items:center}
+.peca span{background:#cc2744;padding:10px 16px}
+.ilus{position:absolute;right:40px;bottom:30px;font-family:'Martian Mono';font-size:15px;color:#fffa;letter-spacing:.08em}
+.pag{position:absolute;right:64px;top:84px;font-family:'Martian Mono';font-weight:700;font-size:22px;letter-spacing:.2em;color:#fffc}
+.logo{position:absolute;right:64px;bottom:58px;width:250px;filter:drop-shadow(0 2px 8px #0008)}
+/* capa */
+.capa .t{position:absolute;left:0;right:0;top:110px;text-align:center}
+.capa .t1{font-weight:900;font-stretch:125%;font-size:122px;line-height:.9;letter-spacing:-.02em;text-transform:uppercase}
+.capa .t1 b{color:#e9b53b}
+.capa .t2{margin-top:26px;font-family:'Martian Mono';font-weight:700;font-size:26px;letter-spacing:.24em;text-transform:uppercase;color:#f1ebdd}
+.linha{position:absolute;left:64px;right:64px;bottom:150px;height:4px;background:#fff4}
+.linha i{position:absolute;top:-10px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #0005}
+.linha em{position:absolute;top:26px;transform:translateX(-50%);font-style:normal;font-family:'Martian Mono';font-weight:700;font-size:22px;letter-spacing:.1em}
+/* final (fotos reais, papel creme) */
+.final{background:#f1ebdd;color:#1d1b18}
+.final:before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .32  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.final .tt{position:absolute;left:64px;top:70px;font-weight:900;font-stretch:110%;font-size:84px;line-height:.92;text-transform:uppercase;letter-spacing:-.01em}
+.final .tt b{color:#cc2744}
+.final .sub{position:absolute;left:68px;top:250px;font-family:'Martian Mono';font-weight:700;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#6b5a44}
+.grade{position:absolute;left:64px;right:64px;top:320px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{position:relative;height:400px;background:#fff;padding:12px 12px 52px;box-shadow:0 14px 30px #0002}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card p{position:absolute;left:14px;right:14px;bottom:12px;font-family:'Martian Mono';font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
+.card p em{font-style:normal;color:#cc2744}
+.final .cta{position:absolute;left:64px;bottom:60px;font-weight:800;font-stretch:85%;font-size:42px}
+.final .cta b{color:#cc2744}
+.final .logo{filter:none}
+</style></head>
+<body><div id="out"></div>
+<script>
+const C='cenas/', R='../../assets/img/relogios/';
+const s=+(new URLSearchParams(location.search).get('s')||1);
+const ilus='<div class="ilus">imagem ilustrativa · relógio real da loja</div>';
+const linha=(k)=>`<div class="linha">${['07h','10h','17h','20h'].map((h,i)=>`<i style="left:${i*33.33}%;margin-left:-12px;${i===k?'background:#e9b53b;transform:scale(1.4)':''}"></i><em style="left:${i*33.33}%">${h}</em>`).join('')}</div>`;
+const cena=(img,pos,h,m,frase,peca,n)=>`<div class="s"><img class="foto" src="${C}${img}" style="object-position:${pos}"><div class="veu"></div><div class="veuB"></div>
+ <div class="hora">${h}<i>:</i>${m}</div><div class="frase">${frase}</div><div class="pag">${n}/6</div>
+ <div class="peca"><span>${peca}</span></div>${ilus}</div>`;
+let h='';
+if(s===1)h=`<div class="s capa">${[['a-cafe.jpg','50% 60%','07h'],['b-mesa.jpg','40% 50%','10h'],['c-estrada.jpg','52% 60%','17h'],['d-presente.jpg','22% 70%','20h']].map(([f,p,hh],k)=>`<div style="position:absolute;top:0;bottom:0;left:${k*270}px;width:270px;overflow:hidden;border-left:${k?4:0}px solid #141210"><img src="${C}${f}" style="height:100%;width:auto;position:absolute;left:50%;transform:translateX(-${p.split(' ')[0]})"><div style="position:absolute;left:0;right:0;bottom:150px;text-align:center;font-family:'Martian Mono';font-weight:700;font-size:30px;letter-spacing:.1em;text-shadow:0 2px 10px #000">${hh}</div></div>`).join('')}
+ <div class="veu" style="height:720px;background:linear-gradient(#000d 0%,#0008 55%,#0000 100%)"></div><div class="veuB" style="height:420px"></div>
+ <div class="t"><div class="t1">Um dia<br>com <b>relógio</b></div><div class="t2">do café ao presente · arrasta →</div></div>
+ <img class="logo" src="../logo-lu-ricos-branca.png" style="bottom:56px;right:50%;transform:translateX(50%);width:320px"><div class="ilus" style="right:auto;left:40px">imagens ilustrativas · relógios reais da loja</div></div>`;
+if(s===2)h=cena('a-cafe.jpg','50% 45%','07','00','O café ainda tá quente<br>e você <b>já tá no horário.</b>','Saint Germain Houston',2);
+if(s===3)h=cena('b-mesa.jpg','50% 55%','10','30','A reunião começa.<br>O relógio <b>fala antes de você.</b>','Pablo Raez Retangular',3);
+if(s===4)h=cena('c-estrada.jpg','50% 55%','17','45','Fim de tarde.<br><b>Ninguém olha o celular</b><br>numa vista dessas.','Technos Riviera',4);
+if(s===5)h=cena('d-presente.jpg','50% 55%','20','00','E à noite, o laço.<br>Tem hora que <b>vira presente.</b>','Saint Germain Mini Belle Gold',5);
+if(s===6)h=`<div class="s final"><div class="tt">Os 4 são<br><b>de verdade.</b></div><div class="sub">fotos reais · estoque da loja em Marabá</div>
+ <div class="grade">
+  <div class="card"><img src="${R}sg-houston-01.jpg"><p>Houston<em>07h</em></p></div>
+  <div class="card"><img src="${R}retangular-real-01.jpg"><p>Retangular<em>10h</em></p></div>
+  <div class="card"><img src="fotos/riviera-02.jpg"><p>Riviera<em>17h</em></p></div>
+  <div class="card"><img src="fotos/sg-mini-belle-gold-02.jpg"><p>Mini Belle Gold<em>20h</em></p></div></div>
+ <div class="cta">Qual é o <b>seu horário?</b> 👇</div><img class="logo" src="../logo-lu-ricos-grafite.png"></div>`;
+document.getElementById('out').innerHTML=h;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>
