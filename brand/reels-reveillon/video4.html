@@ -35,6 +35,7 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 #leg{position:absolute;left:60px;right:60px;top:1660px;text-align:center;font-family:Archivo,sans-serif;font-weight:800;font-stretch:88%;font-size:58px;line-height:1.05;color:#fff;
   text-shadow:0 4px 18px #000d,0 2px 2px #000a;z-index:45}
 #leg b{color:#f2c230;font-weight:900}
+#leg span{background:rgba(20,18,16,.82);padding:6px 22px 10px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #cursor{position:absolute;left:0;top:0;width:64px;height:64px;pointer-events:none;z-index:50;transform-origin:8px 6px}
 #ilus{position:absolute;right:26px;bottom:22px;font-family:'Martian Mono';font-size:14px;letter-spacing:.08em;color:#1d1b18;opacity:.7;z-index:60}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:40}
@@ -184,7 +185,7 @@ function confete(t,a,n=50){const u=t-a;if(u<0)return;for(let k=0;k<n;k++){const 
 const BLOCOS=[];{let c=[];PAL.forEach(([w,s,e],i)=>{c.push([w,s,e]);if(c.length>=3||/[.,?!:…]$/.test(w)||i===PAL.length-1){BLOCOS.push(c);c=[]}})}
 const CHAVE=['paz.','dinheiro.','amor.','prata','dourado','preto','mostarda','vermelho','branco,','clássico'];
 function legenda(t,on){const el=$('#leg');if(!on){el.innerHTML='';return}let bl=null;for(const B of BLOCOS){if(B[0][1]<=t+.02)bl=B}
- if(!bl||t>bl[bl.length-1][2]+.6){el.innerHTML='';return}el.innerHTML=bl.filter(([w,s])=>s<=t+.02).map(([w])=>CHAVE.includes(w.toLowerCase())?`<b>${w}</b>`:w).join(' ')}
+ if(!bl||t>bl[bl.length-1][2]+.6){el.innerHTML='';return}el.innerHTML='<span>'+bl.filter(([w,s])=>s<=t+.02).map(([w])=>CHAVE.includes(w.toLowerCase())?`<b>${w}</b>`:w).join(' ')+'</span>'}
 
 window.render=t=>{
  fx.clearRect(0,0,1080,1920);
@@ -213,7 +214,7 @@ window.render=t=>{
  if(cenaId[0]==='s'){const i=+cenaId[1],s=SEC[i],u=t-s.t,up=t-s.tc,modoP=up>=0;
   s.lns.forEach((l,k)=>l.style.transform=`translateX(${(k%2?-1:1)*u*220-(k%2?0:1500)}px)`);
   cai(s.palL,u-.1,-500);
-  if(s.tm<s.tc)pop(s.sigEl,t-s.tm,4);else s.sigEl.style.opacity=0;
+  if(s.tm<s.tc&&!modoP)pop(s.sigEl,t-s.tm,4);else s.sigEl.style.opacity=0;
   const pp=back((u-.25)/.45,1.3);s.painel.style.transform=`translateY(${(1-clamp(pp,0,1.1))*1300}px) rotate(${lerp(8,-2,clamp(pp))}deg)`;
   s.painel.firstElementChild.style.transform=`scale(${1.04+u*.004})`;
   // cursor desenha a janela no relógio, depois órbita e estrelas
