@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Carrossel "Metas 2027" — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@500;700&family=Caveat:wght@600;700&display=block">
+<style>
+/* Carrossel 4:5. Fio: a lista de metas do caderno da capa; cada slide "risca" ou "marca" um item.
+   Cada slide tem uma tira de papel do caderno com o item escrito à mão. ?s=1..5 */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Archivo,sans-serif;color:#fff;background:#141210}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veu{position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(#000a,#0000)}
+.veuB{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(#0000,#000c)}
+/* tira de papel pautado */
+.papel{position:absolute;left:56px;top:64px;padding:26px 40px 24px 96px;background:#f6f1e4;color:#1d2a4a;font-family:Caveat,cursive;font-weight:700;font-size:72px;line-height:1;
+  box-shadow:0 14px 30px #0006;transform:rotate(-2deg);background-image:repeating-linear-gradient(#f6f1e4 0 46px,#c9d6ea 46px 48px);
+  clip-path:polygon(0 4%,3% 0,30% 3%,62% 0,100% 2%,99% 60%,100% 100%,70% 97%,35% 100%,0 98%)}
+.papel:before{content:"";position:absolute;left:62px;top:0;bottom:0;width:3px;background:#e7a0a8}
+.papel .ck{position:absolute;left:18px;top:30px;width:52px;height:52px;border:4px solid #1d2a4a;border-radius:6px}
+.papel .ck b{position:absolute;left:4px;top:-34px;font-size:88px;color:#b3122e}
+.papel s{text-decoration-color:#b3122e;text-decoration-thickness:6px}
+.txt{position:absolute;left:60px;right:60px;bottom:120px;font-weight:900;font-stretch:105%;font-size:64px;line-height:1;text-shadow:0 3px 20px #000c}
+.txt b{color:#e9b53b}
+.peca{position:absolute;left:60px;bottom:52px;font-family:'Martian Mono',monospace;font-weight:700;font-size:22px;letter-spacing:.16em;text-transform:uppercase;background:#cc2744;padding:10px 16px}
+.ilus{position:absolute;right:40px;bottom:24px;font-family:'Martian Mono';font-size:15px;color:#fffa;letter-spacing:.08em}
+.pag{position:absolute;right:56px;top:80px;font-family:'Martian Mono';font-weight:700;font-size:22px;letter-spacing:.2em;color:#fffc;text-shadow:0 2px 8px #000}
+/* capa: lista no caderno */
+.lista{position:absolute;left:62px;top:332px;font-family:Caveat,cursive;font-weight:700;color:#1d2a4a;transform:rotate(4deg);transform-origin:0 0}
+.lista h3{font-size:54px;line-height:1;margin-bottom:14px;color:#1d1b18}
+.lista li{list-style:none;font-size:40px;line-height:1.15;position:relative}
+.lista li.um{color:#b3122e}
+.lista s{text-decoration-thickness:4px}
+.lista .circ{position:absolute;left:-18px;top:-6px;width:112%;height:62px;border:5px solid #b3122e;border-radius:50%;transform:rotate(-2deg)}
+/* final */
+.final{background:#f6f1e4;color:#1d1b18;background-image:repeating-linear-gradient(#f6f1e4 0 58px,#c9d6ea 58px 60px)}
+.final .margem{position:absolute;left:96px;top:0;bottom:0;width:3px;background:#e7a0a8}
+.final .mao{position:absolute;left:130px;top:70px;font-family:Caveat,cursive;font-weight:700;font-size:96px;line-height:1;color:#1d2a4a;transform:rotate(-2deg)}
+.final .mao b{color:#b3122e}
+.final .tt{position:absolute;left:130px;right:60px;top:200px;font-weight:900;font-stretch:105%;font-size:74px;line-height:1;text-transform:uppercase}
+.final .tt b{color:#cc2744}
+.grade{position:absolute;left:130px;right:60px;top:380px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{position:relative;height:370px;background:#fff;padding:10px 10px 46px;box-shadow:0 12px 26px #0002}
+.card:nth-child(odd){transform:rotate(-1.5deg)}.card:nth-child(even){transform:rotate(1.5deg)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card p{position:absolute;left:12px;right:12px;bottom:12px;font-family:'Martian Mono';font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.final .cta{position:absolute;left:130px;bottom:130px;font-weight:800;font-stretch:90%;font-size:44px}
+.final .cta b{color:#cc2744}
+.final .logo{position:absolute;left:130px;bottom:56px;width:260px}
+</style></head>
+<body><div id="out"></div>
+<script>
+const R='../../assets/img/relogios/';
+const s=+(new URLSearchParams(location.search).get('s')||1);
+const ilus=(t='imagem ilustrativa · relógio real da loja')=>`<div class="ilus">${t}</div>`;
+const papel=(item,ck)=>`<div class="papel"><span class="ck">${ck?'<b>✓</b>':''}</span>${item}</div>`;
+let h='';
+if(s===1)h=`<div class="s"><img class="foto" src="cenas/meta.jpg" style="object-position:50% 40%">
+ <div class="lista"><h3>Metas 2027</h3><ul>
+  <li class="um">1. Chegar no horário<i class="circ"></i></li>
+  <li><s>2. Academia todo dia</s></li>
+  <li>3. Me dar um presente</li>
+  <li>4. Responder o direct</li></ul></div>
+ <div class="veu" style="height:300px"></div><div class="veuB" style="height:260px"></div>
+ <div style="position:absolute;left:56px;right:56px;top:40px;font-weight:900;font-stretch:110%;font-size:66px;line-height:.95;text-transform:uppercase;text-shadow:0 3px 20px #000c">Minhas metas<br><span style="color:#e9b53b">pra 2027</span></div>
+ <div class="pag" style="top:auto;bottom:110px">arrasta →</div>
+ <div class="peca">Pablo Raez Retangular</div>${ilus()}</div>`;
+if(s===2)h=`<div class="s"><img class="foto" src="cenas/m-horario.jpg" style="object-position:50% 50%"><div class="veu"></div><div class="veuB"></div>
+ ${papel('1. Chegar no horário',1)}<div class="pag">2/5</div>
+ <div class="txt">Com relógio no pulso,<br>não dá mais pra mandar<br><b>"tô chegando"</b> de casa.</div>
+ <div class="peca">Pablo Raez Prata</div>${ilus()}</div>`;
+if(s===3)h=`<div class="s"><img class="foto" src="cenas/m-academia.jpg" style="object-position:50% 50%"><div class="veu"></div><div class="veuB"></div>
+ ${papel('<s>2. Academia todo dia</s>',0)}<div class="pag">3/5</div>
+ <div class="txt">Essa a gente risca<br>em fevereiro. 😅<br><b>O relógio vai todo dia.</b></div>
+ <div class="peca">Casio Digital Feminino</div>${ilus()}</div>`;
+if(s===4)h=`<div class="s"><img class="foto" src="fotos/riviera-02.jpg" style="object-position:50% 55%;transform:scale(1.04)"><div class="veu"></div><div class="veuB"></div>
+ ${papel('3. Me dar um presente',1)}<div class="pag">4/5</div>
+ <div class="txt">Depois de um ano<br>desses, <b>você merece.</b></div>
+ <div class="peca">Technos Riviera</div>${ilus('foto real · na caixa, do jeito que chega')}</div>`;
+if(s===5)h=`<div class="s final"><div class="margem"></div>
+ <div class="mao">4. Responder o direct <b>✓</b></div>
+ <div class="tt">Essa meta a gente<br><b>já cumpre.</b></div>
+ <div class="grade">
+  <div class="card"><img src="${R}retangular-real-01.jpg"><p>Pablo Raez Retangular</p></div>
+  <div class="card"><img src="fotos/prata-real-02.jpg"><p>Pablo Raez Prata</p></div>
+  <div class="card"><img src="${R}casio-digital-prateado-01.jpg"><p>Casio Digital Feminino</p></div>
+  <div class="card"><img src="fotos/riviera-02.jpg"><p>Technos Riviera</p></div></div>
+ <div class="cta">Chama no direct 📩 <b>a gente responde.</b></div>
+ <img class="logo" src="../logo-lu-ricos-grafite.png"></div>`;
+document.getElementById('out').innerHTML=h;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>
