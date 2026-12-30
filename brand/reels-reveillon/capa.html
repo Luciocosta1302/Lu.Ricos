@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Capa — Reels Réveillon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@700&display=block">
+<style>
+/* Capa 1080×1920; essencial entre y=240 e y=1680 (corte 3:4 do perfil). 4 tiras com os looks. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Archivo,sans-serif;color:#fff;background:#000}
+.t{position:absolute;top:0;bottom:0;width:270px;overflow:hidden;border-left:4px solid #000}
+.t img{position:absolute;top:330px;height:100%;left:50%;transform:translateX(-50%)}
+.t b{position:absolute;left:0;right:0;bottom:420px;text-align:center;font-family:"Martian Mono";font-size:24px;letter-spacing:.14em}
+.t i{position:absolute;left:50%;bottom:470px;width:46px;height:46px;margin-left:-23px;border-radius:50%;border:4px solid #fff}
+.veu{position:absolute;left:0;right:0;top:0;height:1000px;background:linear-gradient(#000 0%,#000 30%,#000a 65%,#0000)}
+.veuB{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(#0000,#000c)}
+.h{position:absolute;left:0;right:0;top:260px;text-align:center;font-weight:900;font-stretch:108%;font-size:118px;line-height:.9;text-transform:uppercase;letter-spacing:-.01em}
+.h b{color:#e9b53b}
+.s{margin-top:28px;font-family:'Martian Mono';font-weight:700;font-size:28px;letter-spacing:.22em;color:#f1ebdd}
+.logo{position:absolute;left:50%;transform:translateX(-50%);bottom:270px;width:330px}
+</style></head><body>
+<div class="t" style="left:0;border:0"><img src="cenas/branco-prata.jpg"><i style="background:#fff"></i><b>PAZ</b></div>
+<div class="t" style="left:270px"><img src="cenas/amarelo-riviera.jpg"><i style="background:#f2c230"></i><b>DINHEIRO</b></div>
+<div class="t" style="left:540px"><img src="cenas/vermelho-minibelle.jpg"><i style="background:#cc2744"></i><b>AMOR</b></div>
+<div class="t" style="left:810px"><img src="cenas/preto-houston.jpg"><i style="background:#111"></i><b>OUSADIA</b></div>
+<div class="veu"></div><div class="veuB"></div>
+<div class="h">Qual relógio<br>combina com<br>a sua <b>cor</b><br>do Réveillon?<div class="s">4 LOOKS · 4 RELÓGIOS</div></div>
+<img class="logo" src="logo-lu-ricos-branca.png">
+<script>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1)</script>
+</body></html>
