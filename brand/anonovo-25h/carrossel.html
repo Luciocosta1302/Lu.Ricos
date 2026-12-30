@@ -1,0 +1,98 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Carrossel "O Ano Novo dura 25 horas" — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Martian+Mono:wght@500;700&display=block">
+<style>
+/* Carrossel 4:5 (30/12/2026), fora do óbvio do Réveillon: a virada não é ao mesmo tempo no mundo.
+   Fusos conferidos (meia-noite local de 1/1/2027 em horário de Brasília/Marabá, UTC-3):
+   Kiribati (UTC+14) 31/12 07h · Nova Zelândia (UTC+13) 08h · Sydney (UTC+11) 10h · Tóquio 12h · Paris 20h · Lisboa 21h ·
+   Noronha 23h · Marabá 00h · Manaus 01h · Acre/Nova York 02h · Los Angeles 05h · Samoa Americana (UTC-11) 1/1 08h = 25 horas.
+   ?s=1..5 */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden}
+.creme{background:#f1ebdd repeating-linear-gradient(90deg,rgba(120,90,40,.035) 0 2px,transparent 2px 5px)}
+.navy{background:radial-gradient(circle,rgba(255,255,255,.07) 2.6px,transparent 3.2px) 0 0/13px 13px,#14203a}
+.vermelho{background:radial-gradient(circle,rgba(110,10,25,.45) 2.6px,transparent 3.2px) 0 0/13px 13px,#cc2744}
+.abs{position:absolute}
+.tit{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;line-height:.86;text-transform:uppercase;white-space:nowrap}
+.txt{font-family:Archivo,sans-serif;font-weight:800;font-stretch:90%;line-height:1.05}
+.tag{position:absolute;background:#f2c230;color:#8e1428;font-family:Archivo,sans-serif;font-weight:900;font-stretch:82%;line-height:.92;padding:14px 26px 9px;text-transform:uppercase;white-space:nowrap;
+  box-shadow:7px 9px 0 rgba(0,0,0,.28);clip-path:polygon(0 5%,6% 0,40% 4%,70% 0,100% 3%,98% 50%,100% 96%,60% 100%,30% 96%,0 100%,2% 50%)}
+.tag.vm{background:#cc2744;color:#f1ebdd}.tag.cr{background:#f1ebdd;color:#1d1b18}
+.mono{font-family:'Martian Mono',monospace;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.pag{position:absolute;right:40px;top:40px;font-family:'Martian Mono';font-weight:700;font-size:20px;letter-spacing:.2em}
+.adesivo{position:absolute;filter:drop-shadow(10px 0 0 #f1ebdd) drop-shadow(-10px 0 0 #f1ebdd) drop-shadow(0 10px 0 #f1ebdd) drop-shadow(0 -10px 0 #f1ebdd) drop-shadow(16px 24px 0 rgba(120,20,30,.3))}
+.pol{position:absolute;background:#fbf8f1;padding:12px 12px 54px;box-shadow:0 22px 44px rgba(0,0,0,.4)}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol p{position:absolute;left:14px;right:14px;bottom:15px;font-family:'Martian Mono';font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:#1d1b18}
+.pol .fita{position:absolute;left:50%;top:-20px;width:130px;height:40px;margin-left:-65px;background:rgba(238,230,205,.85);transform:rotate(-3deg)}
+.linha{position:absolute;left:150px;display:flex;align-items:center;gap:26px;height:64px}
+.linha .h{font-family:Archivo;font-weight:900;font-stretch:80%;font-size:58px;width:170px;color:#cc2744}
+.linha .c{font-family:Archivo;font-weight:800;font-stretch:88%;font-size:46px;color:#1d1b18}
+.linha .d{font-family:'Martian Mono';font-weight:700;font-size:18px;letter-spacing:.1em;color:#6b5a44}
+.bola{position:absolute;left:112px;width:26px;height:26px;border-radius:50%;background:#cc2744;border:5px solid #f1ebdd;box-shadow:0 0 0 3px #cc2744}
+.grao{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.2;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 1 -.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+</style></head><body>
+<svg width="0" height="0"><defs><filter id="pincel" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26"/></filter></defs></svg>
+<div id="out"></div>
+<script>
+const R='../../assets/img/relogios/';
+const s=+(new URLSearchParams(location.search).get('s')||1);
+// relógio desenhado (mostrador) com a hora h:m
+function relogio(cx,cy,r,h,m,cor='#1d1b18',fundo='#fbf8f1',dest='#cc2744'){const ah=((h%12)+m/60)*30-90,am=m*6-90,rad=Math.PI/180;
+ let t='';for(let i=0;i<12;i++){const a=i*30*rad,r1=r*.82,r2=i%3?r*.9:r*.94;t+=`<line x1="${cx+Math.cos(a)*r1}" y1="${cy+Math.sin(a)*r1}" x2="${cx+Math.cos(a)*r2}" y2="${cy+Math.sin(a)*r2}" stroke="${cor}" stroke-width="${i%3?r*.025:r*.05}" stroke-linecap="round"/>`}
+ return `<svg class="abs" width="1080" height="1350" style="left:0;top:0;overflow:visible"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${fundo}" stroke="${cor}" stroke-width="${r*.07}"/>${t}
+  <line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ah*rad)*r*.5}" y2="${cy+Math.sin(ah*rad)*r*.5}" stroke="${cor}" stroke-width="${r*.07}" stroke-linecap="round"/>
+  <line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(am*rad)*r*.75}" y2="${cy+Math.sin(am*rad)*r*.75}" stroke="${dest}" stroke-width="${r*.04}" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="${cy}" r="${r*.05}" fill="${dest}"/></svg>`}
+const pincel=(d,x,y,sc,cor='#cc2744',sombra='#8e1428')=>`<g transform="translate(${x},${y}) scale(${sc}) skewX(-12)"><path d="${d}" fill="none" stroke="${sombra}" stroke-width="190" stroke-linecap="round" stroke-linejoin="round" filter="url(#pincel)" transform="translate(26,26)"/><path d="${d}" fill="none" stroke="${cor}" stroke-width="190" stroke-linecap="round" stroke-linejoin="round" filter="url(#pincel)"/></g>`;
+const D2='M190 300 C210 110 640 80 650 300 C660 470 410 580 170 880 L720 880',D5='M680 130 L330 130 L280 450 C430 380 720 410 720 640 C720 880 370 930 190 800';
+let h='';
+if(s===1)h=`<div class="s creme">
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0">${pincel(D2,0,360,.9)}${pincel(D5,400,380,.9)}</svg>
+ <img class="adesivo" src="../recortes-png/retangular.png" style="left:790px;top:330px;height:430px;transform:rotate(14deg)">
+ <div class="tag cr" style="left:50px;top:70px;font-size:60px;transform:rotate(-3deg)">Você sabia?</div>
+ <div class="tit abs" style="left:50px;top:180px;font-size:124px;color:#1d1b18">O Ano Novo dura</div>
+ <div class="tag" style="left:600px;top:1100px;font-size:110px;transform:rotate(-4deg)">horas</div>
+ <div class="mono abs" style="right:44px;bottom:40px;font-size:22px;color:#1d1b18">arrasta →</div>
+ <img class="abs" src="../logo-lu-ricos-grafite.png" style="left:46px;bottom:38px;width:230px"><div class="grao"></div></div>`;
+if(s===2)h=`<div class="s navy"><div class="pag" style="color:#f1ebdd">2/5</div>
+ <div class="tag vm" style="left:50px;top:70px;font-size:56px;transform:rotate(-3deg)">Começa aqui</div>
+ <div class="tit abs" style="left:50px;top:180px;font-size:170px;color:#f1ebdd;text-shadow:8px 8px 0 #0a1222">Kiribati</div>
+ <div class="mono abs" style="left:56px;top:345px;font-size:24px;color:#f2c230">ilhas no meio do oceano pacífico · UTC+14</div>
+ ${relogio(540,760,280,7,0,'#1d1b18','#fbf8f1','#cc2744')}
+ <div class="tag" style="left:620px;top:960px;font-size:66px;transform:rotate(5deg)">7h da manhã</div>
+ <div class="txt abs" style="left:56px;right:56px;top:1110px;font-size:58px;color:#f1ebdd">Quando eles viram o ano, aqui em Marabá ainda é <span style="color:#f2c230">31/12, 7h da manhã.</span></div>
+ <div class="grao"></div></div>`;
+if(s===3){const L=[['07h','Kiribati','31/12'],['08h','Nova Zelândia','31/12'],['10h','Sydney','31/12'],['12h','Tóquio','31/12'],['20h','Paris','31/12'],['21h','Lisboa','31/12'],['00h','Marabá','1/1'],['02h','Nova York','1/1'],['05h','Los Angeles','1/1'],['08h','Samoa Americana','1/1']];
+ h=`<div class="s creme"><div class="pag" style="color:#1d1b18">3/5</div>
+ <div class="tit abs" style="left:50px;top:60px;font-size:96px;color:#1d1b18">A virada pelo mundo</div>
+ <div class="mono abs" style="left:54px;top:160px;font-size:20px;color:#6b5a44">no horário de marabá</div>
+ <div class="abs" style="left:122px;top:240px;width:6px;height:960px;background:#cc2744"></div>
+ ${L.map(([hh,c,d],i)=>{const y=232+i*96,eu=c==='Marabá';return `<div class="bola" style="top:${y+19}px;${eu?'background:#f2c230;box-shadow:0 0 0 3px #f2c230':''}"></div>
+  ${eu?`<div class="tag vm" style="left:140px;top:${y-6}px;font-size:58px;transform:rotate(-2deg)">00h · Marabá 🎆</div>`:`<div class="linha" style="top:${y}px"><span class="h">${hh}</span><span class="c">${c}</span><span class="d">${d}</span></div>`}`}).join('')}
+ <div class="tag" style="left:500px;top:1215px;font-size:46px;transform:rotate(-3deg)">= 25 horas de festa</div>
+ <div class="grao"></div></div>`}
+if(s===4){const B=[['23h','Fernando de Noronha',23],['00h','Marabá',0],['01h','Manaus',1],['02h','Acre',2]];
+ h=`<div class="s vermelho"><div class="pag" style="color:#f1ebdd">4/5</div>
+ <div class="tag" style="left:50px;top:70px;font-size:54px;transform:rotate(-3deg)">E no Brasil?</div>
+ <div class="tit abs" style="left:50px;top:180px;font-size:118px;color:#f1ebdd;text-shadow:7px 7px 0 #5e0c1a">Nem aqui é<br>junto</div>
+ ${B.map(([hh,c,v],i)=>{const x=i%2?560:60,y=520+(i>>1)*380,eu=c==='Marabá';return `${relogio(x+120,y+120,110,v,0,'#1d1b18',eu?'#f2c230':'#fbf8f1','#cc2744')}
+  <div class="txt abs" style="left:${x+250}px;top:${y+60}px;font-size:${eu?64:54}px;color:#f1ebdd;font-weight:900">${hh}</div>
+  <div class="txt abs" style="left:${x+250}px;top:${y+130}px;width:240px;font-size:34px;color:#f1ebdd">${c}</div>`}).join('')}
+ <div class="txt abs" style="left:56px;right:56px;top:1270px;font-size:30px;color:#f1ebdd;opacity:.9">horários no fuso de Marabá</div>
+ <div class="grao"></div></div>`}
+if(s===5)h=`<div class="s creme"><div class="pag" style="color:#1d1b18">5/5</div>
+ <div class="tit abs" style="left:50px;top:70px;font-size:104px;color:#1d1b18">Em Marabá, é à</div>
+ <div class="tit abs" style="left:50px;top:170px;font-size:150px;color:#cc2744;text-shadow:8px 8px 0 #8e1428">meia-noite</div>
+ <div class="tag" style="left:620px;top:330px;font-size:64px;transform:rotate(5deg)">em ponto.</div>
+ <div class="pol" style="left:60px;top:470px;width:300px;height:390px;transform:rotate(-6deg)"><img src="${R}retangular-real-01.jpg"><p>Retangular</p><i class="fita"></i></div>
+ <div class="pol" style="left:390px;top:450px;width:300px;height:390px;transform:rotate(3deg)"><img src="${R}sg-houston-01.jpg"><p>Houston</p><i class="fita"></i></div>
+ <div class="pol" style="left:720px;top:480px;width:300px;height:390px;transform:rotate(-2deg)"><img src="${R}sg-mini-belle-gold-01.jpg"><p>Mini Belle Gold</p><i class="fita"></i></div>
+ <div class="tag vm" style="left:50%;top:1000px;font-size:74px;transform:translateX(-50%) rotate(-2deg)">Chega na hora. ⌚</div>
+ <div class="txt abs" style="left:0;right:0;top:1140px;text-align:center;font-size:44px;color:#1d1b18">Comenta: onde você vai virar o ano? 👇</div>
+ <img class="abs" src="../logo-lu-ricos-grafite.png" style="left:50%;transform:translateX(-50%);top:1240px;width:260px">
+ <div class="mono abs" style="left:44px;bottom:28px;font-size:13px;color:#1d1b18;opacity:.7">fotos reais da loja</div><div class="grao"></div></div>`;
+document.getElementById('out').innerHTML=h;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>
