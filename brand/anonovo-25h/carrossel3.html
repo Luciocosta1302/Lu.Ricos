@@ -1,0 +1,269 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Carrossel "O país que apagou um dia" v3 — história</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Martian+Mono:wght@500;700&family=Caveat:wght@700&display=block">
+<style>
+/* v2 (30/12/2026): "passaporte da virada" em linguagem de correio aéreo — papel, borda par avion, carimbos postais, selos picotados,
+   meio-tom e mapas reais (mapa-múndi equiretangular do Wikimedia Commons; x = longitude, y = latitude, então as faixas de fuso de 15° ficam exatas).
+   Fusos conferidos: meia-noite de 1/1/2027 no horário de Marabá (UTC-3): Kiribati 31/12 07h … Samoa Americana 1/1 08h = 25 h. ?s=1..5 */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden}
+:root{--v:#cc2744;--vv:#8e1428;--p:#f1ebdd;--g:#1d1b18;--am:#f2c230;--n:#14203a}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden}
+.papel{background:
+  radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.5),transparent 45%),
+  radial-gradient(ellipse at 85% 90%,rgba(120,80,30,.13),transparent 50%),
+  repeating-linear-gradient(90deg,rgba(120,90,40,.035) 0 2px,transparent 2px 5px),#efe6d2}
+.noite{background:radial-gradient(circle,rgba(255,255,255,.06) 2.4px,transparent 3px) 0 0/12px 12px,radial-gradient(ellipse at 50% 30%,#1e2f55,#0b1224 75%)}
+.verm{background:radial-gradient(circle,rgba(110,10,25,.42) 2.6px,transparent 3.2px) 0 0/13px 13px,var(--v)}
+/* borda de correio aéreo */
+.avion{position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,var(--v) 0 26px,var(--p) 26px 40px,var(--n) 40px 66px,var(--p) 66px 80px);
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:22px}
+.dobra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49.6%,rgba(0,0,0,.06) 50%,rgba(255,255,255,.25) 50.4%,transparent 51%),linear-gradient(0deg,transparent 49.7%,rgba(0,0,0,.05) 50%,rgba(255,255,255,.22) 50.3%,transparent 50.8%)}
+.grao{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.28;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 1 -.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.abs{position:absolute}
+.tit{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;line-height:.86;text-transform:uppercase;white-space:nowrap}
+.txt{font-family:Archivo,sans-serif;font-weight:800;font-stretch:90%;line-height:1.06}
+.mono{font-family:'Martian Mono',monospace;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.mao{font-family:Caveat,cursive;font-weight:700}
+.tag{position:absolute;background:var(--am);color:var(--vv);font-family:Archivo,sans-serif;font-weight:900;font-stretch:82%;line-height:.92;padding:14px 26px 9px;text-transform:uppercase;white-space:nowrap;
+  box-shadow:7px 9px 0 rgba(0,0,0,.28);clip-path:polygon(0 5%,6% 0,40% 4%,70% 0,100% 3%,98% 50%,100% 96%,60% 100%,30% 96%,0 100%,2% 50%)}
+.tag.vm{background:var(--v);color:var(--p)}.tag.cr{background:var(--p);color:var(--g)}
+/* selo picotado */
+.selo{position:absolute;background:var(--p);padding:14px;outline:11px dotted #efe6d2;outline-offset:-5px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+.selo .in{width:100%;height:100%;border:3px solid var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;position:relative}
+.cal{position:absolute;width:300px;background:#fbf8f1;box-shadow:0 18px 36px rgba(0,0,0,.35);text-align:center;padding-bottom:22px}
+.cal .topo{background:#cc2744;color:#f1ebdd;font:900 38px/1 Archivo;font-stretch:80%;text-transform:uppercase;padding:16px 0 10px;letter-spacing:.04em}
+.cal .furos{height:18px;background:radial-gradient(circle 6px,#1d1b18 90%,transparent) 0 0/50px 18px repeat-x;margin-top:-9px}
+.cal .dia{font:900 190px/.9 Archivo;font-stretch:72%;color:#1d1b18;margin-top:14px}
+.cal .ano{font-family:"Martian Mono";font-weight:700;font-size:20px;letter-spacing:.2em;color:#6b5a44}
+.cal .x{position:absolute;inset:40px 10px 10px;pointer-events:none}
+.pol{position:absolute;background:#fbf8f1;padding:12px 12px 54px;box-shadow:0 22px 44px rgba(0,0,0,.4)}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol p{position:absolute;left:14px;right:14px;bottom:15px;font-family:'Martian Mono';font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.pol .fita{position:absolute;left:50%;top:-20px;width:130px;height:40px;margin-left:-65px;background:rgba(238,230,205,.85);transform:rotate(-3deg)}
+.adesivo{position:absolute;filter:drop-shadow(10px 0 0 #f1ebdd) drop-shadow(-10px 0 0 #f1ebdd) drop-shadow(0 10px 0 #f1ebdd) drop-shadow(0 -10px 0 #f1ebdd) drop-shadow(16px 24px 0 rgba(0,0,0,.3))}
+.pag{position:absolute;right:56px;top:52px;font-family:'Martian Mono';font-weight:700;font-size:20px;letter-spacing:.2em}
+.cred{position:absolute;right:52px;bottom:40px;font-family:'Martian Mono';font-size:12px;letter-spacing:.08em;opacity:.65}
+svg.mapa{position:absolute;overflow:hidden}
+</style></head><body>
+<svg width="0" height="0"><defs>
+ <filter id="pincel" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26"/></filter>
+ <filter id="tinta"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.3" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+</defs></svg>
+<div id="out"></div>
+<script src="mapa/mapa.js"></script>
+<script>
+const R='../../assets/img/relogios/';
+const s=+(new URLSearchParams(location.search).get('s')||1);
+/* mapa: recorte [lon0,lon1]×[lat0,lat1] desenhado em (x,y,w,h). Países em meio-tom; destaque por código ISO; faixas de fuso de 15°. */
+let NID=0;
+function mapa({x,y,w,h,lon0,lon1,lat0,lat1,terra='#1d1b18',ponto=1.1,dest={},faixas=false,faixaCor='rgba(204,39,68,.10)',extra=''}){
+ const id='m'+(NID++),vw=lon1-lon0,vh=lat1-lat0,esp=vw/w*5.2;
+ const css=Object.entries(dest).map(([k,c])=>`#${id} .${k}{fill:${c}!important}`).join('');
+ let fx='';if(faixas){for(let k=-12;k<=12;k++){const a=k*15-7.5;fx+=`<rect x="${a}" y="${-lat1}" width="15" height="${vh}" fill="${k%2?faixaCor:'transparent'}"/>`}}
+ return `<svg class="mapa" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" viewBox="${lon0} ${-lat1} ${vw} ${vh}" preserveAspectRatio="none">
+  <defs><pattern id="p${id}" width="${esp}" height="${esp}" patternUnits="userSpaceOnUse"><circle cx="${esp/2}" cy="${esp/2}" r="${esp*.36*ponto}" fill="${terra}"/></pattern>
+  <style>#${id} .c{fill:url(#p${id});stroke:${terra};stroke-width:${vw/w*1.1};stroke-opacity:.55}${css}</style></defs>
+  ${fx}<g transform="scale(1,-1)">${window.MAPA}</g>${extra}</svg>`}
+const P=(lon,lat)=>[lon,-lat]; // ponto no sistema do mapa
+function pino(m,lon,lat,{cor='#cc2744',r=1,txt='',dx=0,dy=0}){const px=m.x+(lon-m.lon0)/(m.lon1-m.lon0)*m.w, py=m.y+(m.lat1-lat)/(m.lat1-m.lat0)*m.h;return {px,py}}
+function carimbo(x,y,r,linha1,linha2,centro,cor='#8e1428',rot=-12){const id='c'+(NID++);return `<svg class="abs" width="${r*2+40}" height="${r*2+40}" style="left:${x-r-20}px;top:${y-r-20}px;transform:rotate(${rot}deg);opacity:.85" filter="url(#tinta)">
+ <defs><path id="${id}" d="M ${r+20-r*.78} ${r+20} a ${r*.78} ${r*.78} 0 1 1 ${r*1.56} 0"/><path id="${id}b" d="M ${r+20-r*.78} ${r+20} a ${r*.78} ${r*.78} 0 0 0 ${r*1.56} 0"/></defs>
+ <circle cx="${r+20}" cy="${r+20}" r="${r}" fill="none" stroke="${cor}" stroke-width="6"/><circle cx="${r+20}" cy="${r+20}" r="${r*.62}" fill="none" stroke="${cor}" stroke-width="3"/>
+ <text font-family="Martian Mono" font-weight="700" font-size="${r*.17}" fill="${cor}" letter-spacing="3"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${linha1}</textPath></text>
+ <text font-family="Martian Mono" font-weight="700" font-size="${r*.15}" fill="${cor}" letter-spacing="3" dy="${r*.13}"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${linha2}</textPath></text>
+ <text x="${r+20}" y="${r+20+r*.14}" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="${r*.42}" fill="${cor}">${centro}</text>
+ ${[0,1,2,3,4].map(k=>`<path d="M ${r*2+30} ${r+20-r*.5+k*r*.25} q 25 -14 50 0 t 50 0 t 50 0" fill="none" stroke="${cor}" stroke-width="4"/>`).join('')}</svg>`}
+function relogioG(cx,cy,r,h,m,fundo='#fbf8f1',dest='#cc2744'){const ah=((h%12)+m/60)*30-90,am=m*6-90,rd=Math.PI/180;let t='';for(let i=0;i<12;i++){const a=i*30*rd,r1=r*.8,r2=r*(i%3?.88:.93);t+=`<line x1="${cx+Math.cos(a)*r1}" y1="${cy+Math.sin(a)*r1}" x2="${cx+Math.cos(a)*r2}" y2="${cy+Math.sin(a)*r2}" stroke="#1d1b18" stroke-width="${i%3?r*.03:r*.06}" stroke-linecap="round"/>`}
+ return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fundo}" stroke="#1d1b18" stroke-width="${r*.08}"/>${t}<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ah*rd)*r*.5}" y2="${cy+Math.sin(ah*rd)*r*.5}" stroke="#1d1b18" stroke-width="${r*.08}" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(am*rd)*r*.74}" y2="${cy+Math.sin(am*rd)*r*.74}" stroke="${dest}" stroke-width="${r*.045}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="${r*.06}" fill="${dest}"/>`}
+function relogio(cx,cy,r,h,m,fundo,dest){return `<svg class="abs" width="1080" height="1350" style="left:0;top:0;overflow:visible">${relogioG(cx,cy,r,h,m,fundo,dest)}</svg>`}
+const pincel=(d,x,y,sc,cor='#cc2744',som='#8e1428')=>`<g transform="translate(${x},${y}) scale(${sc}) skewX(-12)"><path d="${d}" fill="none" stroke="${som}" stroke-width="190" stroke-linecap="round" stroke-linejoin="round" filter="url(#pincel)" transform="translate(26,26)"/><path d="${d}" fill="none" stroke="${cor}" stroke-width="190" stroke-linecap="round" stroke-linejoin="round" filter="url(#pincel)"/></g>`;
+const D2='M190 300 C210 110 640 80 650 300 C660 470 410 580 170 880 L720 880',D5='M680 130 L330 130 L280 450 C430 380 720 410 720 640 C720 880 370 930 190 800';
+const CID=[['Kiribati',-157.4,1.9,'07h','31/12'],['Nova Zelândia',174.8,-36.8,'08h','31/12'],['Sydney',151.2,-33.9,'10h','31/12'],['Tóquio',139.7,35.7,'12h','31/12'],['Paris',2.35,48.9,'20h','31/12'],['Lisboa',-9.14,38.7,'21h','31/12'],['Marabá',-49.1,-5.4,'00h','1/1'],['Nova York',-74,40.7,'02h','1/1'],['Los Angeles',-118.2,34.1,'05h','1/1'],['Samoa Americana',-170.7,-14.3,'08h','1/1']];
+
+/* mapa do Pacífico em 2 painéis (150°E–180° | 180°–150°W), com a linha de data na emenda */
+function pac(x,y,w,h,lat0,lat1,dest={KIR:'#cc2744'},terra='#1d1b18',ponto=1.4){const hw=w/2;
+ return mapa({x,y,w:hw,h,lon0:150,lon1:180,lat0,lat1,terra,ponto,dest})+mapa({x:x+hw,y,w:hw,h,lon0:-180,lon1:-150,lat0,lat1,terra,ponto,dest})}
+const lx=(x,w,lon)=>lon>=0?x+(lon-150)/30*(w/2):x+w/2+(lon+180)/30*(w/2);
+const ly=(y,h,lat0,lat1,lat)=>y+(lat1-lat)/(lat1-lat0)*h;
+const xis=`<svg class="x" viewBox="0 0 280 260" preserveAspectRatio="none"><path d="M20 20 L260 240 M260 20 L20 240" stroke="#cc2744" stroke-width="34" stroke-linecap="round" filter="url(#pincel)" opacity=".92"/></svg>`;
+const cal=(x,y,mes,dia,ano,rot,risca=true,w=300)=>`<div class="cal" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg)"><div class="topo">${mes}</div><div class="furos"></div><div class="dia" style="font-size:${w*.62}px">${dia}</div><div class="ano">${ano}</div>${risca?xis:''}</div>`;
+let h='';
+const PG=n=>`<div class="pag" style="color:${[1,3,6].includes(n)?'#f1ebdd':n===5||n===9?'#f1ebdd':'#1d1b18'}">${n}/10</div>`;
+if(s===1){const M={x:40,y:420,w:1000,h:500,lon0:-180,lon1:180,lat0:-60,lat1:80};
+ h=`<div class="s noite">
+ ${mapa({...M,terra:'rgba(241,235,221,.55)',ponto:.9,faixas:true,faixaCor:'rgba(242,194,48,.08)'})}
+ <div class="tag cr" style="left:70px;top:76px;font-size:48px;transform:rotate(-3deg)">História real</div>
+ <div class="tit abs" style="left:70px;top:170px;font-size:118px;color:#f1ebdd;text-shadow:7px 7px 0 #0a1222">Tem país que</div>
+ <div class="tit abs" style="left:70px;top:280px;font-size:134px;color:#cc2744;text-shadow:8px 8px 0 #5e0c1a">apagou um dia</div>
+ <div class="tit abs" style="left:70px;top:405px;font-size:118px;color:#f1ebdd;text-shadow:7px 7px 0 #0a1222">do calendário</div>
+ ${cal(640,640,'Dezembro','31','1994',8)}
+ <div class="txt abs" style="left:70px;top:1000px;width:560px;font-size:48px;color:#f1ebdd">só pra ser o primeiro<br>a ver o <span style="color:#f2c230">Ano Novo.</span></div>
+ ${carimbo(860,1130,80,'ANO NOVO','PRIMEIRO LUGAR','1º','#f2c230',10)}
+ <div class="mono abs" style="left:70px;bottom:70px;font-size:20px;color:#f1ebdd">arrasta →</div>
+ <img class="abs" src="../logo-lu-ricos-branca.png" style="left:70px;bottom:110px;width:200px">
+ <div class="avion"></div><div class="grao" style="mix-blend-mode:overlay;opacity:.35"></div><div class="cred" style="color:#f1ebdd;right:60px;bottom:34px">mapa: Wikimedia Commons</div></div>`}
+if(s===2){const M={x:40,y:560,w:1000,h:500,lon0:-180,lon1:180,lat0:-60,lat1:80};
+ h=`<div class="s papel">${PG(2)}
+ <div class="tag vm" style="left:70px;top:70px;font-size:46px;transform:rotate(-3deg)">Antes, um detalhe</div>
+ <div class="tit abs" style="left:70px;top:160px;font-size:104px;color:#1d1b18">O mundo não vira<br>o ano junto.</div>
+ <div class="txt abs" style="left:70px;right:70px;top:380px;font-size:40px;color:#1d1b18">A Terra gira. Quando é meia-noite aqui, do outro lado já é dia. Por isso o planeta foi fatiado em <span style="color:#cc2744">24 fusos de 15°</span>, uma hora cada.</div>
+ <div class="abs" style="left:40px;top:560px;width:1000px;height:500px;background:#14203a"></div>
+ ${mapa({...M,terra:'#f1ebdd',ponto:1,faixas:true,faixaCor:'rgba(242,194,48,.16)',dest:{BRA:'#f2c230'}})}
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0">${Array.from({length:25},(_,k)=>k-12).map(k=>`<text x="${40+(k*15+180)/360*1000}" y="1090" text-anchor="middle" font-family="Martian Mono" font-weight="700" font-size="13" fill="#1d1b18">${k>0?'+':''}${k}</text>`).join('')}</svg>
+ <div class="tag" style="left:560px;top:1140px;font-size:46px;transform:rotate(-3deg)">tipo fatias de pizza 🍕</div>
+ <div class="mono abs" style="left:70px;top:1260px;font-size:15px;color:#6b5a44">cada faixa = 1 fuso · números = horas em relação a Greenwich</div>
+ <div class="dobra"></div><div class="grao"></div><div class="cred" style="color:#1d1b18">mapa: Wikimedia Commons</div></div>`}
+if(s===3){const X=40,Y=430,W=1000,H=560,a0=-35,a1=45;
+ h=`<div class="s noite">${PG(3)}
+ <div class="tag" style="left:70px;top:70px;font-size:50px;transform:rotate(-3deg)">Porém</div>
+ <div class="tit abs" style="left:70px;top:160px;font-size:100px;color:#f1ebdd;text-shadow:6px 6px 0 #0a1222">em algum lugar<br>o dia tem que virar.</div>
+ <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;background:radial-gradient(circle,rgba(255,255,255,.07) 2px,transparent 2.6px) 0 0/10px 10px,#1b2c4f;box-shadow:inset 0 0 0 3px #f1ebdd"></div>
+ ${pac(X,Y,W,H,a0,a1,{},'#f1ebdd',1.3)}
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0"><line x1="${X+W/2}" y1="${Y}" x2="${X+W/2}" y2="${Y+H}" stroke="#f2c230" stroke-width="6" stroke-dasharray="18 12"/>
+  <path d="M ${X+W/2-40} ${Y+H/2} l -170 0 m 0 0 l 26 -18 m -26 18 l 26 18" stroke="#f1ebdd" stroke-width="6" fill="none"/><path d="M ${X+W/2+40} ${Y+H/2+90} l 170 0 m 0 0 l -26 -18 m 26 18 l -26 18" stroke="#f1ebdd" stroke-width="6" fill="none"/></svg>
+ <div class="tag vm" style="left:${X+70}px;top:${Y+H/2-110}px;font-size:44px">sexta-feira</div>
+ <div class="tag cr" style="left:${X+W/2+90}px;top:${Y+H/2+120}px;font-size:44px">quinta-feira</div>
+ <div class="mono abs" style="left:${X+W/2+16}px;top:${Y+20}px;font-size:16px;color:#f2c230">linha internacional de data · 180°</div>
+ <div class="txt abs" style="left:70px;right:70px;top:1030px;font-size:40px;color:#f1ebdd">No meio do Pacífico passa a <span style="color:#f2c230">Linha Internacional de Data.</span> Atravessou pra oeste, ganha um dia. Pra leste, perde. Tipo atravessar a rua e virar sexta-feira.</div>
+ <div class="avion"></div><div class="grao" style="mix-blend-mode:overlay;opacity:.35"></div><div class="cred" style="color:#f1ebdd;right:60px;bottom:34px">mapa: Wikimedia Commons</div></div>`}
+if(s===4){const X=40,Y=430,W=1000,H=520,a0=-15,a1=10;
+ h=`<div class="s papel">${PG(4)}
+ <div class="tag vm" style="left:70px;top:70px;font-size:48px;transform:rotate(-3deg)">O problema</div>
+ <div class="tit abs" style="left:70px;top:160px;font-size:150px;color:#1d1b18">Kiribati</div>
+ <div class="txt abs" style="left:70px;right:70px;top:310px;font-size:40px;color:#1d1b18">Um país de <span style="color:#cc2744">33 ilhas</span> espalhadas no Pacífico… e a linha passava <span style="color:#cc2744">bem no meio dele.</span></div>
+ <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;background:radial-gradient(circle,rgba(20,32,58,.16) 2px,transparent 2.6px) 0 0/10px 10px,#c9d6de;box-shadow:inset 0 0 0 3px #1d1b18"></div>
+ ${pac(X,Y,W,H,a0,a1)}
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0"><line x1="${X+W/2}" y1="${Y}" x2="${X+W/2}" y2="${Y+H}" stroke="#cc2744" stroke-width="6" stroke-dasharray="18 12"/>
+  ${[[173,1.4,'Tarawa (capital)'],[-171.7,-3.7,'Ilhas Phoenix'],[-157.4,1.9,'Kiritimati']].map(([lo,la,n])=>{const px=lx(X,W,lo),py=ly(Y,H,a0,a1,la);return `<circle cx="${px}" cy="${py}" r="14" fill="#cc2744" stroke="#f1ebdd" stroke-width="5"/><text x="${px}" y="${py-24}" text-anchor="middle" font-family="Martian Mono" font-weight="700" font-size="16" fill="#1d1b18">${n}</text>`}).join('')}</svg>
+ <div class="tag vm" style="left:${X+40}px;top:${Y+H-90}px;font-size:40px">aqui, sexta</div>
+ <div class="tag cr" style="left:${X+W-300}px;top:${Y+H-90}px;font-size:40px">aqui, quinta</div>
+ <div class="txt abs" style="left:70px;right:70px;top:1000px;font-size:42px;color:#1d1b18">Metade do país num dia, a outra metade no dia seguinte. Marcar reunião devia ser <span style="color:#cc2744">uma aventura.</span></div>
+ <div class="dobra"></div><div class="grao"></div><div class="cred" style="color:#1d1b18">mapa: Wikimedia Commons · posições aproximadas</div></div>`}
+if(s===5){const X=40,Y=470,W=620,H=520,a0=-15,a1=10;
+ const xd=X+W/2,xe=lx(X,W,-150.5),y1=ly(Y,H,a0,a1,6),y2=ly(Y,H,a0,a1,-11);
+ h=`<div class="s verm">${PG(5)}
+ <div class="tag" style="left:70px;top:70px;font-size:48px;transform:rotate(-3deg)">1994</div>
+ <div class="tit abs" style="left:70px;top:160px;font-size:104px;color:#f1ebdd;text-shadow:6px 6px 0 #5e0c1a">Aí o presidente<br>teve uma ideia</div>
+ <div class="txt abs" style="left:70px;right:70px;top:370px;font-size:38px;color:#f1ebdd">Teburoro Tito decidiu: <span style="color:#f2c230">a linha vai dar a volta no país.</span></div>
+ <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;background:#f1ebdd;box-shadow:12px 14px 0 #5e0c1a"></div>
+ ${pac(X,Y,W,H,a0,a1,{KIR:'#cc2744'},'rgba(29,27,24,.55)',1.3)}
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0">${[[173,1.4],[-171.7,-3.7],[-157.4,1.9]].map(([lo,la])=>`<circle cx="${lx(X,W,lo)}" cy="${ly(Y,H,a0,a1,la)}" r="12" fill="#cc2744" stroke="#1d1b18" stroke-width="4"/>`).join("")}<path d="M ${xd} ${Y} L ${xd} ${y1} L ${xe} ${y1} L ${xe} ${y2} L ${xd} ${y2} L ${xd} ${Y+H}" fill="none" stroke="#cc2744" stroke-width="7" stroke-dasharray="16 10"/></svg>
+ <div class="mono abs" style="left:${X+12}px;top:${Y+H+16}px;font-size:14px;color:#f1ebdd">a linha passou a contornar o país · traçado aproximado</div>
+ ${cal(700,520,'Dezembro','31','1994',7,true,300)}
+ ${carimbo(860,1010,78,'ILHAS DO LESTE','ESTE DIA NÃO EXISTIU','✕','#f1ebdd',-10)}
+ <div class="txt abs" style="left:70px;right:70px;top:1070px;font-size:40px;color:#f1ebdd">Pra isso funcionar, as ilhas do leste <span style="color:#f2c230">pularam um dia inteiro</span>: o 31/12/1994 não existiu lá. Quem fazia aniversário nesse dia, sinto muito.</div>
+ <div class="grao" style="mix-blend-mode:overlay;opacity:.3"></div><div class="cred" style="color:#f1ebdd">mapa: Wikimedia Commons</div></div>`}
+if(s===6){const X=40,Y=430,W=1000,H=520,a0=-15,a1=10;const k={px:lx(X,W,-157.4),py:ly(Y,H,a0,a1,1.9)},m={px:lx(X,W,-150.2),py:ly(Y,H,a0,a1,-9.9)};
+ h=`<div class="s noite">${PG(6)}
+ <div class="tag" style="left:70px;top:70px;font-size:48px;transform:rotate(-3deg)">O resultado</div>
+ <div class="tit abs" style="left:70px;top:160px;font-size:112px;color:#f1ebdd;text-shadow:6px 6px 0 #0a1222">1º lugar do planeta</div>
+ <div class="txt abs" style="left:70px;right:70px;top:300px;font-size:40px;color:#f1ebdd">As ilhas do leste de Kiribati passaram a ser as <span style="color:#f2c230">primeiras a ver o Ano Novo.</span></div>
+ <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;background:radial-gradient(circle,rgba(255,255,255,.07) 2px,transparent 2.6px) 0 0/10px 10px,#1b2c4f;box-shadow:inset 0 0 0 3px #f1ebdd"></div>
+ ${pac(X,Y,W,H,a0,a1,{KIR:'#f2c230'},'#f1ebdd',1.3)}
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0">${[1,2,3].map(r=>`<circle cx="${k.px}" cy="${k.py}" r="${r*46}" fill="none" stroke="#f2c230" stroke-width="${6-r*1.4}"/>`).join('')}
+  <circle cx="${k.px}" cy="${k.py}" r="15" fill="#f2c230" stroke="#1b2c4f" stroke-width="5"/><circle cx="${m.px}" cy="${m.py}" r="13" fill="#cc2744" stroke="#f1ebdd" stroke-width="5"/>
+  <text x="${k.px-30}" y="${k.py-160}" text-anchor="end" font-family="Martian Mono" font-weight="700" font-size="18" fill="#f2c230">KIRITIMATI · UTC+14</text>
+  <text x="${m.px-24}" y="${m.py+8}" text-anchor="end" font-family="Martian Mono" font-weight="700" font-size="18" fill="#f1ebdd">MILLENNIUM ISLAND</text></svg>
+ ${carimbo(240,1060,86,'MILLENNIUM ISLAND','ANO 2000','2000','#f2c230',-12)}
+ <div class="txt abs" style="left:380px;right:70px;top:990px;font-size:38px;color:#f1ebdd">Uma ilha até mudou de nome: virou <span style="color:#f2c230">Millennium Island</span>, pra receber o ano 2000. O turismo agradece.</div>
+ <div class="mono abs" style="left:380px;top:1210px;font-size:16px;color:#f1ebdd">hoje: 7h da manhã do dia 31 em Marabá</div>
+ <div class="avion"></div><div class="grao" style="mix-blend-mode:overlay;opacity:.35"></div><div class="cred" style="color:#f1ebdd;right:60px;bottom:34px">mapa: Wikimedia Commons</div></div>`}
+if(s===7){const M={x:440,y:620,w:600,h:440,lon0:-175,lon1:-167,lat0:-17,lat1:-11};const p1=pino(M,-171.8,-13.8,{}),p2=pino(M,-170.7,-14.3,{});
+ h=`<div class="s papel">${PG(7)}
+ <div class="tag vm" style="left:70px;top:70px;font-size:48px;transform:rotate(-3deg)">Porém, em 2011…</div>
+ <div class="tit abs" style="left:70px;top:160px;font-size:130px;color:#1d1b18">Samoa fez igual</div>
+ <div class="txt abs" style="left:70px;right:70px;top:300px;font-size:40px;color:#1d1b18">Pulou da quinta-feira 29 direto pro sábado 31 de dezembro. <span style="color:#cc2744">A sexta, 30/12/2011, não aconteceu.</span></div>
+ ${cal(60,470,'Quinta','29','2011',-6,false,200)}${cal(150,720,'Sexta','30','2011',4,true,220)}${cal(60,990,'Sábado','31','2011',-3,false,200)}
+ <div class="abs" style="left:440px;top:620px;width:600px;height:440px;background:radial-gradient(circle,rgba(20,32,58,.16) 2px,transparent 2.6px) 0 0/10px 10px,#c9d6de;box-shadow:inset 0 0 0 3px #1d1b18"></div>
+ ${mapa({...M,terra:'#1d1b18',ponto:1.6,dest:{WSM:'#cc2744'}})}
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0"><circle cx="${p1.px}" cy="${p1.py}" r="16" fill="#cc2744" stroke="#f1ebdd" stroke-width="5"/><circle cx="${p2.px}" cy="${p2.py}" r="16" fill="#1d1b18" stroke="#f1ebdd" stroke-width="5"/>
+  <path d="M ${p1.px+20} ${p1.py-10} C ${p1.px+80} ${p1.py-90}, ${p2.px+40} ${p2.py-120}, ${p2.px+8} ${p2.py-22}" fill="none" stroke="#1d1b18" stroke-width="4" stroke-dasharray="10 8"/></svg>
+ <div class="tag vm" style="left:${p1.px-170}px;top:${p1.py-130}px;font-size:34px">Samoa · 1º/1</div>
+ <div class="tag cr" style="left:${p2.px-330}px;top:${p2.py+40}px;font-size:34px">Samoa Americana · 31/12</div>
+ <div class="txt abs" style="left:440px;right:60px;top:1090px;font-size:38px;color:#1d1b18">A vizinha Samoa Americana não mudou. Hoje as duas ficam <span style="color:#cc2744">um dia inteiro de diferença</span>, quase dá pra ver da janela.</div>
+ <div class="dobra"></div><div class="grao"></div><div class="cred" style="color:#1d1b18">mapa: Wikimedia Commons · posições aproximadas</div></div>`}
+
+if(false){const M={x:40,y:330,w:1000,h:500,lon0:-180,lon1:180,lat0:-60,lat1:80};
+ h=`<div class="s noite">
+ ${mapa({...M,terra:'#f1ebdd',ponto:1,faixas:true,faixaCor:'rgba(242,194,48,.10)',dest:{}})}
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0">${pincel(D2,40,520,.72)}${pincel(D5,380,540,.72)}</svg>
+ <img class="adesivo" src="../recortes-png/retangular.png" style="left:760px;top:720px;height:420px;transform:rotate(14deg)">
+ <div class="tag cr" style="left:70px;top:80px;font-size:54px;transform:rotate(-3deg)">Você sabia?</div>
+ <div class="tit abs" style="left:70px;top:180px;font-size:118px;color:#f1ebdd;text-shadow:7px 7px 0 #0a1222">O Ano Novo dura</div>
+ <div class="tag" style="left:560px;top:1080px;font-size:104px;transform:rotate(-4deg)">horas</div>
+ ${carimbo(250,1160,95,'PRIMEIRA VIRADA','ÚLTIMA VIRADA','31.12','#f2c230',-14)}
+ <div class="mono abs" style="left:70px;bottom:70px;font-size:20px;color:#f1ebdd">arrasta →</div>
+ <img class="abs" src="../logo-lu-ricos-branca.png" style="right:70px;bottom:62px;width:220px">
+ <div class="avion"></div><div class="grao" style="mix-blend-mode:overlay;opacity:.35"></div><div class="cred" style="color:#f1ebdd;right:60px;bottom:34px">mapa: Wikimedia Commons</div></div>`}
+if(false&&s===2){const M={x:60,y:300,w:960,h:640,lon0:-180,lon1:-120,lat0:-20,lat1:20};const k=pino(M,-157.4,1.9,{});
+ h=`<div class="s papel"><div class="pag" style="color:#1d1b18">2/5</div>
+ <div class="tag vm" style="left:70px;top:70px;font-size:52px;transform:rotate(-3deg)">Começa aqui</div>
+ <div class="tit abs" style="left:70px;top:160px;font-size:128px;color:#1d1b18">Kiribati</div>
+ <div class="abs" style="left:60px;top:300px;width:960px;height:640px;background:radial-gradient(circle,rgba(20,32,58,.16) 2px,transparent 2.6px) 0 0/10px 10px,#c9d6de;box-shadow:inset 0 0 0 3px #1d1b18"></div>
+ ${mapa({...M,terra:'#1d1b18',ponto:1.4,dest:{KIR:'#cc2744'}})}
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0">${[1,2,3].map(r=>`<circle cx="${k.px}" cy="${k.py}" r="${r*55}" fill="none" stroke="#cc2744" stroke-width="${7-r*1.5}" stroke-dasharray="${r===3?'10 10':'none'}"/>`).join('')}
+  <circle cx="${k.px}" cy="${k.py}" r="16" fill="#cc2744" stroke="#f1ebdd" stroke-width="6"/>
+  <line x1="${60+960*7.5/60}" y1="300" x2="${60+960*7.5/60}" y2="940" stroke="#1d1b18" stroke-width="3" stroke-dasharray="14 10"/></svg>
+ <div class="mono abs" style="left:${60+960*7.5/60+12}px;top:316px;font-size:16px;color:#1d1b18">linha internacional de data*</div>
+ <div class="tit abs" style="left:90px;top:760px;font-size:120px;color:transparent;-webkit-text-stroke:3px rgba(20,32,58,.35)">Oceano Pacífico</div>
+ <div class="mono abs" style="left:${k.px+40}px;top:${k.py-150}px;font-size:22px;color:#8e1428">Kiritimati · UTC+14</div>
+ <div class="selo" style="left:700px;top:820px;width:300px;height:330px;transform:rotate(5deg)"><div class="in" style="background:#14203a">
+  <svg width="200" height="200" viewBox="-100 -100 200 200" style="position:relative">${relogioG(0,0,82,7,0)}</svg>
+  <div class="tit" style="font-size:54px;color:#f2c230;margin-top:6px">7h</div><div class="mono" style="font-size:13px;color:#f1ebdd">em Marabá</div></div></div>
+ ${carimbo(250,1050,100,'KIRITIMATI · KIRIBATI','ANO NOVO · 2027','1.1','#8e1428',-10)}
+ <div class="txt abs" style="left:70px;right:420px;top:1190px;font-size:40px;color:#1d1b18">Quando eles viram o ano, aqui ainda é <span style="color:#cc2744">31/12, 7h da manhã.</span></div>
+ <div class="mono abs" style="left:70px;bottom:40px;font-size:11px;color:#1d1b18;opacity:.6">*traçado aproximado</div>
+ <div class="dobra"></div><div class="grao"></div><div class="cred" style="color:#1d1b18">mapa: Wikimedia Commons</div></div>`}
+if(s===8){const M={x:30,y:210,w:1020,h:510,lon0:-180,lon1:180,lat0:-60,lat1:80};
+ const pts=CID.map(([c,lo,la])=>pino(M,lo,la,{}));
+ // rota: ordem da virada (leste -> oeste), com quebra na linha de data
+ const rota=pts.map((p,i)=>i?`${(i===1?'M':'L')}${p.px} ${p.py}`:'').join(' ');
+ h=`<div class="s papel"><div class="pag" style="color:#1d1b18;top:24px">8/10</div>
+ <div class="tit abs" style="left:56px;top:66px;font-size:92px;color:#1d1b18">Resultado: 25 horas</div>
+ <div class="mono abs" style="left:60px;top:160px;font-size:18px;color:#6b5a44">do 1º ao último lugar · horários de Marabá</div>
+ <div class="abs" style="left:30px;top:210px;width:1020px;height:510px;background:#14203a"></div>
+ ${mapa({...M,terra:'#f1ebdd',ponto:1,faixas:true,faixaCor:'rgba(242,194,48,.12)',dest:{BRA:'#f2c230'}})}
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0"><path d="${rota}" fill="none" stroke="#cc2744" stroke-width="4" stroke-dasharray="12 9"/>
+  ${pts.map((p,i)=>`<circle cx="${p.px}" cy="${p.py}" r="${CID[i][0]==='Marabá'?17:12}" fill="${CID[i][0]==='Marabá'?'#f2c230':'#cc2744'}" stroke="#f1ebdd" stroke-width="4"/><text x="${p.px}" y="${p.py+5}" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="14" fill="${CID[i][0]==='Marabá'?'#1d1b18':'#fff'}">${i+1}</text>`).join('')}</svg>
+ ${CID.map(([c,,, hh,d],i)=>{const col=i<5?0:1,row=i%5,x=50+col*500,y=760+row*92,eu=c==='Marabá';return `<div class="abs" style="left:${x}px;top:${y}px;width:470px;height:78px;display:flex;align-items:center;gap:16px;background:${eu?'#cc2744':'rgba(255,255,255,.45)'};border:2px dashed ${eu?'#8e1428':'rgba(29,27,24,.35)'};padding:0 16px">
+  <span style="width:40px;height:40px;border-radius:50%;background:${eu?'#f2c230':'#cc2744'};color:${eu?'#1d1b18':'#fff'};font:900 20px Archivo;display:flex;align-items:center;justify-content:center">${i+1}</span>
+  <span style="font:900 44px/1 Archivo;font-stretch:80%;color:${eu?'#f1ebdd':'#cc2744'};width:84px">${hh}</span>
+  <span style="font:800 32px/1 Archivo;font-stretch:85%;color:${eu?'#f1ebdd':'#1d1b18'};flex:1">${c}${eu?' 🎆':''}</span>
+  <span class="mono" style="font-size:14px;color:${eu?'#f1ebdd':'#6b5a44'}">${d}</span></div>`}).join('')}
+ <div class="tag" style="left:330px;top:1232px;font-size:48px;transform:rotate(-3deg)">= 25 horas de festa</div>
+ <div class="dobra"></div><div class="grao"></div><div class="cred" style="color:#1d1b18;bottom:20px">mapa: Wikimedia Commons</div></div>`}
+if(s===9){const M={x:40,y:300,w:700,h:700,lon0:-76,lon1:-30,lat0:-36,lat1:8};
+ const B=[['Noronha',-32.42,-3.85,'23h',23,-190,140],['Marabá',-49.12,-5.37,'00h',0,30,-150],['Manaus',-60.02,-3.12,'01h',1,-40,-170],['Rio Branco (AC)',-67.81,-9.97,'02h',2,-60,90]];
+ h=`<div class="s verm"><div class="pag" style="color:#f1ebdd">9/10</div>
+ <div class="tag" style="left:60px;top:60px;font-size:52px;transform:rotate(-3deg)">E no Brasil?</div>
+ <div class="tit abs" style="left:60px;top:150px;font-size:112px;color:#f1ebdd;text-shadow:7px 7px 0 #5e0c1a">Nem aqui é junto</div>
+ <div class="abs" style="left:40px;top:300px;width:700px;height:700px;background:#f1ebdd;box-shadow:12px 14px 0 #5e0c1a"></div>
+ ${mapa({...M,terra:'rgba(29,27,24,.35)',ponto:1.2,dest:{BRA:'#1d1b18'}})}
+ <svg class="abs" width="1080" height="1350" style="left:0;top:0">${B.map(([c,lo,la,hh,v,dx,dy])=>{const p=pino(M,lo,la,{});return `<line x1="${p.px}" y1="${p.py}" x2="${p.px+dx}" y2="${p.py+dy}" stroke="#cc2744" stroke-width="4"/><circle cx="${p.px}" cy="${p.py}" r="${c==='Marabá'?16:11}" fill="${c==='Marabá'?'#f2c230':'#cc2744'}" stroke="#f1ebdd" stroke-width="4"/>`}).join('')}</svg>
+ ${B.map(([c,lo,la,hh,v,dx,dy])=>{const p=pino(M,lo,la,{}),x=p.px+dx,y=p.py+dy,eu=c==='Marabá';return `<div class="abs" style="left:${x-20}px;top:${y-40}px;display:flex;align-items:center;gap:10px;background:${eu?'#f2c230':'#1d1b18'};padding:8px 16px 8px 8px;box-shadow:5px 6px 0 rgba(0,0,0,.3)">
+  <svg width="64" height="64" viewBox="-32 -32 64 64">${relogioG(0,0,26,v,0,'#fbf8f1')}</svg>
+  <div><div style="font:900 40px/1 Archivo;font-stretch:80%;color:${eu?'#8e1428':'#f2c230'}">${hh}</div><div class="mono" style="font-size:13px;color:${eu?'#1d1b18':'#f1ebdd'}">${c}</div></div></div>`}).join('')}
+ <div class="selo" style="left:770px;top:420px;width:260px;height:300px;transform:rotate(6deg)"><div class="in" style="background:#f1ebdd">
+  <div class="tit" style="font-size:96px;color:#cc2744">4</div><div class="mono" style="font-size:16px;color:#1d1b18;margin-top:8px">fusos no<br>Brasil</div></div></div>
+ ${carimbo(890,900,90,'MARABÁ · PARÁ','UTC-3','00:00','#f1ebdd',12)}
+ <div class="txt abs" style="left:60px;right:60px;top:1070px;font-size:44px;color:#f1ebdd">Noronha vira o ano <span style="color:#f2c230">1 hora antes</span> da gente. O Acre, <span style="color:#f2c230">2 horas depois.</span></div>
+ <div class="mono abs" style="left:60px;top:1230px;font-size:15px;color:#f1ebdd;opacity:.85">horários no fuso de Marabá</div>
+ <div class="grao" style="mix-blend-mode:overlay;opacity:.3"></div><div class="cred" style="color:#f1ebdd">mapa: Wikimedia Commons</div></div>`}
+if(s===10)h=`<div class="s papel"><div class="pag" style="color:#1d1b18">10/10</div>
+ <div class="txt abs" style="left:70px;top:70px;font-size:40px;color:#1d1b18">Teve país que apagou um dia pra chegar primeiro.</div><div class="tit abs" style="left:70px;top:130px;font-size:84px;color:#1d1b18">Em Marabá, basta</div>
+ <div class="tit abs" style="left:70px;top:215px;font-size:112px;color:#cc2744;text-shadow:8px 8px 0 #8e1428">chegar na hora.</div>
+ <div class="tag" style="left:560px;top:330px;font-size:44px;transform:rotate(4deg)">meia-noite em ponto</div>
+ <div class="pol" style="left:80px;top:450px;width:290px;height:380px;transform:rotate(-6deg)"><img src="${R}retangular-real-01.jpg"><p>Retangular</p><i class="fita"></i></div>
+ <div class="pol" style="left:395px;top:430px;width:290px;height:380px;transform:rotate(3deg)"><img src="${R}sg-houston-01.jpg"><p>Houston</p><i class="fita"></i></div>
+ <div class="pol" style="left:710px;top:460px;width:290px;height:380px;transform:rotate(-2deg)"><img src="${R}sg-mini-belle-gold-01.jpg"><p>Mini Belle Gold</p><i class="fita"></i></div>
+ ${carimbo(860,930,100,'MARABÁ · PA · BRASIL','01 · 01 · 2027','00:00','#8e1428',-8)}
+ <div class="tag vm" style="left:80px;top:960px;font-size:64px;transform:rotate(-2deg)">Feliz 2027 ⌚</div>
+ <div class="mao abs" style="left:90px;top:1080px;font-size:62px;color:#1d1b18;transform:rotate(-2deg)">você sabia dessa? comenta 👇</div>
+ <img class="abs" src="../logo-lu-ricos-grafite.png" style="left:80px;top:1190px;width:240px">
+ <div class="mono abs" style="right:70px;top:1210px;font-size:16px;color:#1d1b18">@lu.ricos · Marabá</div>
+ <div class="avion"></div><div class="dobra"></div><div class="grao"></div><div class="cred" style="color:#1d1b18;right:60px;bottom:34px">fotos reais da loja</div></div>`;
+document.getElementById('out').innerHTML=h;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>
