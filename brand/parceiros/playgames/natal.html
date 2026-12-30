@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Play Games — Feliz Natal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;1,800;1,900&display=block">
+<style>
+/* Mensagem de Natal da loja parceira Play Games, na identidade dela (fundo claro com ondas amarelas, linhas douradas, pontos,
+   título dourado em itálico como o "SIGA NOSSAS NOVIDADES" deles). Logo: o original deles, recortado do Reels (logo/logo-play-games.png).
+   natal.html?f=post (1080×1350) ou ?f=story (1080×1920). */
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden}
+#p{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#f3f3f3 50%,#e2e2e2 100%)}
+svg{position:absolute;left:0;top:0;overflow:visible}
+.t{position:absolute;left:0;right:0;text-align:center;font-family:'Exo 2',sans-serif}
+.ouro{font-weight:900;font-style:italic;text-transform:uppercase;line-height:.9;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#ffcf3a 0%,#f2a400 55%,#d98200 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #b86a00) drop-shadow(0 12px 14px rgba(120,70,0,.3))}
+.msg{font-weight:800;color:#2a2a2a;line-height:1.25}
+.msg b{color:#d8141c}
+.rodape{position:absolute;left:0;right:0;bottom:0;background:#141414;color:#fff;display:flex;align-items:center;justify-content:center;gap:34px;font-family:'Exo 2',sans-serif;font-weight:800;letter-spacing:.02em}
+.rodape b{color:#ffc400}
+</style></head><body><div id="p">
+<svg id="fundo"></svg>
+<img id="logo" src="logo/logo-play-games.png" style="position:absolute;left:50%;transform:translateX(-50%)">
+<div class="t ouro" id="tit">Feliz<br>Natal</div>
+<div class="t ouro" id="ano" style="filter:drop-shadow(0 2px 0 #b86a00)">e um feliz 2027!</div>
+<div class="t msg" id="msg">Obrigado por jogar com a gente em 2026.<br>Que o seu Natal tenha <b>família, alegria</b><br>e muita jogatina! 🎮</div>
+<svg id="enfeites"></svg>
+<div class="rodape" id="rod"><span>@playgamesdigital</span><span><b>WhatsApp</b> (94) 99114-9412</span></div>
+</div>
+<script>
+const story=new URLSearchParams(location.search).get('f')==='story', W=1080, H=story?1920:1350;
+const $=s=>document.querySelector(s); document.body.style.cssText=`width:${W}px;height:${H}px`; $('#p').style.cssText=`width:${W}px;height:${H}px`;
+['#fundo','#enfeites'].forEach(s=>{$(s).setAttribute('width',W);$(s).setAttribute('height',H)});
+// posições (post / story)
+const L=story?{logo:[250,620],tit:[760,250],ano:[1270,76],msg:[1420,44],rod:120}:{logo:[150,520],tit:[560,215],ano:[980,66],msg:[1080,36],rod:96};
+Object.assign($('#logo').style,{top:L.logo[0]+'px',width:L.logo[1]+'px'});
+Object.assign($('#tit').style,{top:L.tit[0]+'px',fontSize:L.tit[1]+'px'});
+Object.assign($('#ano').style,{top:L.ano[0]+'px',fontSize:L.ano[1]+'px'});
+Object.assign($('#msg').style,{top:L.msg[0]+'px',fontSize:L.msg[1]+'px'});
+Object.assign($('#rod').style,{height:L.rod+'px',fontSize:(story?34:30)+'px'});
+if(story)$('#rod').style.bottom='0';
+/* fundo: manchas amarelas nos cantos, linhas douradas finas, pontos */
+const B=H-L.rod;
+$('#fundo').innerHTML=`<defs><linearGradient id="am" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23a"/><stop offset="1" stop-color="#f2a100"/></linearGradient>
+ <linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e0e0e0"/></linearGradient>
+ <pattern id="pts" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.2" fill="#f2a100"/></pattern></defs>
+<path d="M-40 -40 H420 C360 40 290 30 220 100 C150 170 90 130 40 230 C10 290 -20 300 -40 330Z" fill="url(#am)"/>
+<path d="M820 -40 H1120 V420 C1070 370 1050 300 1000 260 C930 200 980 130 910 80 C870 55 840 20 820 -40Z" fill="url(#am)"/>
+<path d="M-40 ${B-300} C40 ${B-330} 90 ${B-250} 170 ${B-230} C260 ${B-210} 300 ${B-130} 380 ${B-90} C430 ${B-65} 470 ${B-30} 480 ${B+10} H-40Z" fill="url(#am)"/>
+<path d="M1120 ${B-380} C1040 ${B-350} 1010 ${B-270} 960 ${B-220} C900 ${B-160} 820 ${B-150} 780 ${B-80} C760 ${B-40} 760 ${B-10} 770 ${B+10} H1120Z" fill="url(#am)"/>
+<rect x="700" y="-30" width="110" height="380" rx="55" fill="url(#br)" transform="rotate(38 755 160)"/>
+<rect x="250" y="${B-170}" width="80" height="260" rx="40" fill="url(#br)" transform="rotate(40 290 ${B})"/>
+<rect x="860" y="${L.tit[0]+40}" width="170" height="120" fill="url(#pts)" opacity=".5"/>
+<rect x="40" y="${L.ano[0]-200}" width="150" height="110" fill="url(#pts)" opacity=".42"/>`;
+function feixe(x0,y0,x1,y1,cx,cy,n,abre){let s='';for(let i=0;i<n;i++){const d=(i-n/2)*abre;s+=`<path d="M${x0} ${y0+d} Q${cx+d*1.5} ${cy-d} ${x1} ${y1+d*.4}" fill="none" stroke="#d99a00" stroke-width="1.6" opacity="${.35+.4*(i/n)}"/>`}return s}
+$('#fundo').insertAdjacentHTML('beforeend',feixe(-60,300,480,-60,100,60,16,7)+feixe(520,B+30,1140,B-440,960,B-60,16,7));
+/* pisca-pisca, enfeites pendurados (bola e controle), estrelas, flocos */
+const E=$('#enfeites');let d='M-20 -6';const pts=[];for(let i=0;i<=12;i++){const x=i*92-10,y=-6+(i%2?44:0);d+=` Q${x-46} 54 ${x} ${y}`;pts.push([x,y])}
+let s=`<path d="${d}" fill="none" stroke="#2b2b2b" stroke-width="4"/>`+pts.map(([x,y],i)=>{const c=['#e01b1b','#ffc400','#22a84a','#2f7de1'][i%4];
+ return `<g transform="translate(${x} ${y+6}) rotate(${i%2?12:-12})"><rect x="-8" y="-4" width="16" height="12" rx="3" fill="#444"/><ellipse cx="0" cy="24" rx="15" ry="22" fill="${c}"/><ellipse cx="-5" cy="16" rx="4" ry="8" fill="#fff" opacity=".55"/><circle cx="0" cy="24" r="40" fill="${c}" opacity=".16"/></g>`}).join('');
+const fio=(x,len)=>`<line x1="${x}" y1="30" x2="${x}" y2="${len}" stroke="#b58a2a" stroke-width="3"/>`;
+const ly=story?470:380;
+s+=fio(120,ly)+`<g transform="translate(120 ${ly+46})"><rect x="-14" y="-52" width="28" height="16" rx="3" fill="#c9a23a"/><circle r="46" fill="#d8141c"/><path d="M-46 0 Q0 22 46 0" stroke="#ffc400" stroke-width="7" fill="none"/><circle cx="-16" cy="-18" r="10" fill="#fff" opacity=".45"/></g>`;
+s+=fio(960,ly-60)+`<g transform="translate(960 ${ly-10}) rotate(8)"><path d="M-70 -24 C-70 -40 -50 -44 -30 -40 H30 C50 -44 70 -40 70 -24 L84 26 C90 50 64 60 50 42 L34 22 H-34 L-50 42 C-64 60 -90 50 -84 26Z" fill="#d8141c" stroke="#7a0d0d" stroke-width="4"/>
+ <rect x="-48" y="-18" width="10" height="28" fill="#fff"/><rect x="-57" y="-9" width="28" height="10" fill="#fff"/><circle cx="40" cy="-14" r="6" fill="#ffc400"/><circle cx="52" cy="-2" r="6" fill="#22a84a"/><circle cx="28" cy="-2" r="6" fill="#2f7de1"/><circle cx="40" cy="10" r="6" fill="#fff"/></g>`;
+const est=(x,y,r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}return `<path d="${p}Z" fill="#ffc400" stroke="#b3101a" stroke-width="3"/>`};
+s+=[[90,L.tit[0]+90,40],[1000,L.tit[0]+320,46],[150,L.msg[0]-40,30],[960,L.ano[0]-40,28]].map(a=>est(...a)).join('');
+// flocos de neve discretos
+{let fl='';for(let k=0;k<26;k++){const x=(k*397)%1060+10,y=120+((k*733)%(B-200)),r=3+(k%4);fl+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#d9d9d9" stroke-width="1.5" opacity=".9"/>`}$('#fundo').insertAdjacentHTML('beforeend',fl)}
+E.innerHTML=s;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>

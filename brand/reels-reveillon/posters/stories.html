@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Stories pôsteres Réveillon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@500&display=block">
+<style>*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.logo{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:400px}
+.ilus{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:'Martian Mono';font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}</style></head>
+<body><img class="bg" id="bg"><img class="logo" id="logo"><div class="ilus" id="il">Imagem ilustrativa · relógio real da loja</div>
+<script>const n=new URLSearchParams(location.search).get('n');const escuro={branco:1,vermelho:1};
+document.getElementById('bg').src=n+'.jpg';document.getElementById('logo').src=escuro[n]?'../../logo-lu-ricos-branca.png':'../../logo-lu-ricos-grafite.png';
+document.getElementById('il').style.color=escuro[n]?'#f1ebdd':'#1d1b18';
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1)</script></body></html>

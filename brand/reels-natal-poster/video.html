@@ -1,0 +1,132 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Reels Natal pôster — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Martian+Mono:wght@500;700&display=block">
+<style>
+/* Reels de Natal na linguagem dos pôsteres esportivos (24/12/2026). 1080×1920, 30 fps, só música.
+   Cenas: gancho (cartazes entrando + FELIZ NATAL) → Boxy → Prata → Retangular → Barril (2027) → fecho que volta ao gancho.
+   Transições no próprio estilo: meio-tom, listras, blocos do grid suíço e flash. window.render(t) desenha o instante t. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111}
+:root{--v:#cc2744;--vv:#a3182f;--p:#f1ebdd;--g:#1d1b18;--am:#f2c230}
+#tela{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--v)}
+.cena{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.cena img.bg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.fundo-red{position:absolute;inset:0;background:
+  radial-gradient(circle,rgba(120,10,25,.55) 2.6px,transparent 3.2px) 0 0/13px 13px,
+  repeating-linear-gradient(0deg,var(--v) 0 150px,#d43a52 150px 300px)}
+.tit{font-family:Archivo,sans-serif;font-weight:900;font-stretch:74%;line-height:.82;letter-spacing:-.01em;text-transform:uppercase}
+.mono{font-family:'Martian Mono',monospace;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.card{position:absolute;width:430px;height:764px;border:14px solid var(--p);box-shadow:0 30px 60px rgba(40,0,8,.55);overflow:hidden;background:#000}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.grande{position:absolute;left:0;right:0;text-align:center;color:var(--p);text-shadow:10px 10px 0 var(--vv)}
+.tag{position:absolute;background:var(--am);color:var(--vv);font-family:Archivo,sans-serif;font-weight:900;font-stretch:80%;padding:10px 28px 6px;box-shadow:6px 8px 0 rgba(60,0,10,.35);clip-path:polygon(0 6%,4% 0,96% 4%,100% 0,99% 94%,95% 100%,3% 96%,0 100%)}
+#fx{position:absolute;inset:0;pointer-events:none}
+#ilus{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:15px;color:#fff;opacity:.8;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+#grao{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.22;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+</style></head><body>
+<div id="tela">
+ <!-- 0: gancho -->
+ <div class="cena" id="c0"><div class="fundo-red"></div>
+  <div id="cards"></div>
+  <div class="grande tit" id="g1" style="top:640px;font-size:330px">Feliz</div>
+  <div class="grande tit" id="g2" style="top:930px;font-size:330px">Natal</div>
+ </div>
+ <div class="cena" id="c1"><img class="bg" src="../posters-esporte/ia/natal-boxy-story.jpg"></div>
+ <div class="cena" id="c2"><img class="bg" src="../posters-esporte/ia/prata-story.jpg"></div>
+ <div class="cena" id="c3"><img class="bg" src="../posters-esporte/ia/retangular-story.jpg"></div>
+ <div class="cena" id="c4"><img class="bg" src="../posters-esporte/ia/barril-story.jpg"></div>
+ <!-- 5: fecho -->
+ <div class="cena" id="c5"><div class="fundo-red"></div>
+  <div class="mono" id="f0" style="position:absolute;left:0;right:0;top:520px;text-align:center;color:var(--p);font-size:34px">A LU.RICOS deseja</div>
+  <div class="grande tit" id="f1" style="top:640px;font-size:330px">Feliz</div>
+  <div class="grande tit" id="f2" style="top:930px;font-size:330px">Natal</div>
+  <div class="tag" id="f3" style="left:50%;top:1250px;font-size:120px;white-space:nowrap">& feliz 2027!</div>
+  <div id="f4" style="position:absolute;left:50%;top:1530px;transform:translateX(-50%);background:var(--g);padding:22px 40px 18px;box-shadow:0 10px 24px rgba(0,0,0,.35)"><img src="../logo-lu-ricos-branca.png" style="display:block;width:420px"></div>
+  <div class="mono" id="f5" style="position:absolute;left:0;right:0;top:1680px;text-align:center;color:var(--p);font-size:24px;opacity:.9">@lu.ricos · Marabá</div>
+ </div>
+ <canvas id="fx" width="1080" height="1920"></canvas>
+ <div class="mono" id="ilus">Imagem ilustrativa</div>
+ <div id="grao"></div>
+</div>
+<script>
+const DUR = 16.8; window.DUR_TOTAL = DUR;
+const BEAT = .5, OFF = .02;           // grade da música (ajustada pelo render)
+const $ = s => document.querySelector(s);
+const clamp = (x,a=0,b=1) => Math.min(b,Math.max(a,x));
+const eo = x => 1-Math.pow(1-clamp(x),3), eio = x => { x=clamp(x); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; };
+const back = x => { x=clamp(x); const c=1.9; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2); };
+const pulso = t => { const k=((t-OFF)%BEAT+BEAT)%BEAT; return Math.exp(-k*11); };   // tranco em cada batida
+// cenas: início, fim, centro do relógio na arte (fração da largura/altura)
+const C = [ {a:0,b:2}, {a:2,b:5,cx:.49,cy:.49}, {a:5,b:8,cx:.49,cy:.5}, {a:8,b:11,cx:.51,cy:.36}, {a:11,b:14,cx:.47,cy:.47}, {a:14,b:DUR} ];
+// cartazes do gancho
+const CARDS = [['natal-boxy-story',-10,60,330],['prata-story',9,600,250],['retangular-story',-6,90,860],['barril-story',11,580,980]];
+$('#cards').innerHTML = CARDS.map(([f,r,x,y],i)=>`<div class="card" id="k${i}" style="left:${x}px;top:${y}px"><img src="../posters-esporte/ia/${f}.jpg"></div>`).join('');
+const fx = $('#fx').getContext('2d');
+
+function camera(i, t){
+  const c = C[i], el = document.querySelector(`#c${i} img.bg`); if(!el) return;
+  const u = t - c.a, W=1080, H=1920;
+  let s=1, tx=0, ty=0;
+  const foco = (sc) => { tx = (.5-c.cx)*W*(sc-1); ty = (.5-c.cy)*H*(sc-1); };
+  if(i===1){ s = 1.9 - .9*eo((u-.15)/1.1) + .05*clamp((u-1.3)/1.7); foco(s); }
+  else if(i===2){ s = 1.0 + .1*eio((u-.4)/2.4); foco(s); }
+  else if(i===3){ s = 1.28 - .2*eio(u/2.6); tx=(.5-c.cx)*W*(s-1); ty = (.5-c.cy)*H*(s-1)*(1-eio(u/2.6)) ; }
+  else if(i===4){ s = 1.7 - .7*eo((u-.1)/1.2) + .04*clamp((u-1.3)/1.7); foco(s); }
+  s += .025*pulso(t);
+  el.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+}
+
+function gancho(t){
+  CARDS.forEach(([f,r,x,y],i)=>{ const k=$('#k'+i), t0=i*BEAT+OFF*0, p=back((t-t0)/.32);
+    k.style.opacity = t>=t0?1:0; k.style.transform = `translateY(${(1-p)*260}px) rotate(${r*(0.6+0.4*p)}deg) scale(${.7+.3*p})`; });
+  const sc = 1 + .06*pulso(t), drop = eo(t/.25);
+  $('#g1').style.transform = `scale(${sc*(1.18-.18*drop)})`; $('#g2').style.transform = `scale(${sc*(1.18-.18*drop)})`;
+}
+function fecho(t){
+  const u=t-C[5].a;
+  const ent=(el,t0,dy=60)=>{ const p=back((u-t0)/.3); el.style.opacity=u>=t0?1:0; el.style.transform=`translateY(${(1-clamp(p,0,1.2))*dy}px) scale(${.85+.15*p})`; };
+  ent($('#f0'),.15,30);
+  const p1=eo((u-.35)/.2), sc=1+.05*pulso(t);
+  [$('#f1'),$('#f2')].forEach(el=>{ el.style.opacity=u>=.35?1:0; el.style.transform=`scale(${sc*(1.5-.5*p1)})`; });
+  const p3=back((u-1.0)/.3); $('#f3').style.opacity=u>=1?1:0; $('#f3').style.transform=`translateX(-50%) rotate(-4deg) scale(${clamp(p3,0,1.3)})`;
+  const p4=eo((u-1.6)/.4); $('#f4').style.opacity=p4; $('#f4').style.transform=`translateX(-50%) translateY(${(1-p4)*40}px)`;
+  $('#f5').style.opacity=eo((u-1.9)/.4)*.9;
+  // volta ao gancho: no último meio segundo, os cartazes do começo reaparecem por um instante (loop)
+}
+// transições (desenhadas no canvas, por cima das cenas)
+function transicao(t){
+  fx.clearRect(0,0,1080,1920);
+  const meio=(a,d)=>{ const p=(t-a+d/2)/d; return p>=0&&p<=1?p:null; };
+  let p;
+  if((p=meio(2,.36))!==null || (p=meio(14,.36))!==null){       // meio-tom: pontos crescem, cobrem e somem
+    const r = 46*(1-Math.abs(2*p-1)), passo=52; fx.fillStyle = t<8? '#f1ebdd':'#cc2744';
+    for(let y=0;y<1920+passo;y+=passo) for(let x=(y/passo%2)*passo/2;x<1080+passo;x+=passo){ fx.beginPath(); fx.arc(x,y,r*(0.8+0.4*((x+y)%7)/7),0,6.29); fx.fill(); }
+  }
+  if((p=meio(5,.36))!==null){                                    // listras vermelhas e creme entrando e saindo
+    const n=12, h=1920/n;
+    for(let k=0;k<n;k++){ const dir=k%2?1:-1, q=eio(p<.5?p*2:(1-p)*2); const w=1080*q; fx.fillStyle=k%2?'#cc2744':'#f1ebdd';
+      fx.fillRect(dir>0?0:1080-w, k*h, w, h+1); }
+  }
+  if((p=meio(8,.4))!==null){                                     // blocos do grid suíço
+    const cols=3, rows=5, bw=1080/cols, bh=1920/rows, cores=['#cc2744','#1d1b18','#e3e3e3'];
+    for(let k=0;k<cols*rows;k++){ const cx=k%cols, cy=(k/cols|0), d=(cx+cy)*.045, q=clamp(p<.5?(p-d)*2.6:(1-p-d)*2.6);
+      fx.fillStyle=cores[(cx*2+cy)%3]; const ww=bw*q, hh=bh*q; fx.fillRect(cx*bw+(bw-ww)/2, cy*bh+(bh-hh)/2, ww+1, hh+1); }
+  }
+  if((p=meio(11,.24))!==null){ fx.fillStyle=`rgba(255,248,230,${1-Math.abs(2*p-1)})`; fx.fillRect(0,0,1080,1920); }
+  // brilhos na cena do Boxy e confete na do Barril
+  if(t>2.2&&t<5){ for(let k=0;k<7;k++){ const x=[150,920,860,120,980,240,700][k], y=[420,380,1500,1380,900,980,240][k], a=Math.max(0,Math.sin((t*3+k*1.3)))*.9;
+      if(a>.05) estrela(x,y,22+10*a,`rgba(255,226,120,${a})`); } }
+  if(t>11&&t<14){ const u=t-11; for(let k=0;k<60;k++){ const s=(k*9301+49297)%233280/233280, x=(s*1080 + Math.sin(u*2+k)*40)%1080, y=-60+((u*(420+s*380))+k*97)%2000;
+      fx.save(); fx.translate(x,y); fx.rotate(u*4+k); fx.fillStyle=['#cc2744','#f2c230','#f1ebdd','#1d1b18'][k%4]; fx.fillRect(-9,-4,18,8); fx.restore(); } }
+}
+function estrela(x,y,r,cor){ fx.fillStyle=cor; fx.beginPath(); for(let i=0;i<8;i++){ const a=i*Math.PI/4, rr=i%2?r*.28:r; fx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr);} fx.closePath(); fx.fill(); }
+
+window.render = t => {
+  const atual = C.findIndex(c=>t>=c.a && t<c.b); const i = atual<0?5:atual;
+  C.forEach((c,k)=>{ document.getElementById('c'+k).style.visibility = k===i?'visible':'hidden'; });
+  if(i===0) gancho(t); else if(i===5) fecho(t); else camera(i,t);
+  $('#ilus').style.opacity = (i>=1&&i<=4)?.8:0;
+  transicao(t);
+};
+Promise.all([document.fonts.ready,...[...document.images].map(im=>im.decode().catch(()=>{}))]).then(()=>{ window.render(0); document.body.dataset.ok=1; });
+</script></body></html>

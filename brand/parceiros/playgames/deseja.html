@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Play Games deseja — Natal e Ano Novo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,800;1,900&family=Press+Start+2P&display=block">
+<style>
+/* "A Play Games deseja…": ilustração por IA em tela cheia (ia/*2.jpg, com o topo livre), o logo original deles grande no topo
+   como adesivo (logo/logo-adesivo.png) e uma etiqueta "deseja a você um" ligando o logo ao título da arte.
+   deseja.html?a=noel2|pixel2|bola2|ano2, 1080×1350. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;background:#7a0d0d}
+#arte{position:absolute;left:0;top:0;width:1080px;height:1350px;-webkit-mask-image:linear-gradient(transparent 0,#000 90px)}
+#brilho{position:absolute;left:50%;top:0;width:1000px;height:560px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 45%,rgba(255,220,120,.45),transparent 65%)}
+#logo{position:absolute;left:50%;top:18px;width:650px;transform:translateX(-50%) rotate(-2deg);filter:drop-shadow(0 14px 18px rgba(40,0,0,.5)) drop-shadow(8px 10px 0 rgba(90,10,10,.35))}
+.tag{position:absolute;font-family:'Exo 2',sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;white-space:nowrap;line-height:1;padding:14px 26px 12px;
+  box-shadow:7px 9px 0 rgba(60,0,0,.35);clip-path:polygon(0 6%,7% 0,45% 5%,72% 0,100% 5%,98% 50%,100% 95%,62% 100%,28% 94%,0 100%,2% 52%)}
+.amarela{background:#ffc400;color:#7a0d0d}
+.vermelha{background:#d8141c;color:#fff}
+.pixel{font-family:'Press Start 2P',monospace;font-style:normal;font-size:24px!important;padding:16px 22px 14px;clip-path:none;border:5px solid #7a0d0d}
+#rod{position:absolute;left:0;right:0;bottom:0;height:74px;background:linear-gradient(transparent,rgba(20,4,4,.88) 38%);display:flex;align-items:flex-end;justify-content:center;gap:40px;padding-bottom:16px;
+  font-family:'Exo 2',sans-serif;font-weight:800;font-size:27px;color:#fff;letter-spacing:.02em}
+#rod b{color:#ffc400}
+</style></head><body><div id="p">
+<img id="arte">
+<div id="brilho"></div>
+<img id="logo" src="logo/logo-adesivo.png">
+<div class="tag" id="des">deseja a você um</div>
+<div id="rod"><span>@playgamesdigital</span><span><b>WhatsApp</b> (94) 99114-9412</span></div>
+</div>
+<script>
+const a=new URLSearchParams(location.search).get('a')||'noel2';
+const $=s=>document.querySelector(s); $('#arte').src='ia/'+a+'.jpg';
+// etiqueta "deseja": posição e estilo por arte (fica entre o logo e o título da ilustração)
+const C={noel2:{cls:'amarela',x:600,y:352,r:-4,f:40,sh:60},pixel2:{cls:'vermelha pixel',x:530,y:366,r:0,f:24,sh:140},bola2:{cls:'amarela',x:600,y:352,r:-4,f:40,sh:140},ano2:{cls:'amarela',x:600,y:352,r:-4,f:40,sh:150}}[a];
+$('#arte').style.top=C.sh+'px';
+const d=$('#des'); d.className='tag '+C.cls; Object.assign(d.style,{left:C.x+'px',top:C.y+'px',fontSize:C.f+'px',transform:`rotate(${C.r}deg)`});
+if(a==='pixel2'){$('#brilho').style.background='radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.35),transparent 65%)'}
+$('#p').style.background={noel2:'#3b0f0b',pixel2:'#f5be4a',bola2:'#75051d',ano2:'#2e0617'}[a];
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>

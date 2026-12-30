@@ -1,0 +1,145 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Reels — Qual relógio vai com o seu look de Réveillon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@500;700&display=block">
+<style>
+/* Reels 1080×1920. Voz: Nassif. Abertura rápida (cortes curtos entre os 4 looks), depois uma seção por cor:
+   cena do look (IA a partir da foto real) + cartão com a foto real do relógio quando ele é citado. window.render(t). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#tela{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0b0f;font-family:Archivo,sans-serif;color:#fff}
+.cena{position:absolute;inset:0;overflow:hidden}
+.cena img{position:absolute;left:-3%;top:-2%;width:106%;height:104%;object-fit:cover}
+.tira{position:absolute;top:0;bottom:0;overflow:hidden}
+.tira img{position:absolute;top:0;height:100%;width:auto}
+#veu{position:absolute;left:0;right:0;top:0;height:720px;background:linear-gradient(#000c,#0000);pointer-events:none}
+#veuB{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(#0000,#000d);pointer-events:none}
+#kt{position:absolute;left:40px;right:40px;top:300px;text-align:center;font-weight:900;font-stretch:112%;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;text-shadow:0 6px 30px #000a}
+#kt span{display:inline-block;margin:0 .12em}
+#kt b{color:#e9b53b}
+#cor{position:absolute;left:56px;top:190px;font-weight:900;font-stretch:100%;font-size:158px;line-height:.85;letter-spacing:-.02em;text-transform:uppercase}
+#sig{position:absolute;left:62px;top:350px;font-family:"Martian Mono";font-weight:700;font-size:48px;letter-spacing:.2em;text-transform:uppercase}
+#card{position:absolute;right:56px;top:560px;width:400px;height:520px;background:#fbf8f1;padding:14px 14px 70px;box-shadow:0 24px 50px #0008}
+#card img{width:100%;height:100%;object-fit:cover;display:block}
+#card p{position:absolute;left:16px;right:16px;bottom:16px;font-family:'Martian Mono';font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:#1d1b18}
+#card i{position:absolute;left:50%;top:-22px;width:150px;height:46px;margin-left:-75px;background:#eee6cdd0;transform:rotate(-3deg)}
+#card em{position:absolute;right:-10px;top:-16px;font-style:normal;font-family:'Martian Mono';font-weight:700;font-size:15px;letter-spacing:.1em;background:#cc2744;color:#fff;padding:6px 10px;transform:rotate(4deg)}
+#leg{position:absolute;left:60px;right:60px;top:1500px;text-align:center;font-weight:800;font-stretch:88%;font-size:66px;line-height:1.05;text-shadow:0 4px 20px #000d,0 2px 2px #000a}
+#leg b{color:#e9b53b;font-weight:900}
+#ilus{position:absolute;right:30px;bottom:26px;font-family:'Martian Mono';font-size:15px;color:#fffa;letter-spacing:.08em}
+#fim{position:absolute;inset:0;background:#f1ebdd;color:#1d1b18;opacity:0}
+#fim .g{position:absolute;left:70px;right:70px;top:520px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#fim .c{position:relative;height:440px;background:#fff;padding:12px 12px 56px;box-shadow:0 14px 30px #0002}
+#fim .c img{width:100%;height:100%;object-fit:cover;display:block}
+#fim .c p{position:absolute;left:14px;right:14px;bottom:14px;font-family:'Martian Mono';font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+#fim .c p span{width:22px;height:22px;border-radius:50%;border:2px solid #1d1b18}
+#fim .t{position:absolute;left:70px;right:70px;top:200px;font-weight:900;font-stretch:110%;font-size:104px;line-height:.92;text-transform:uppercase}
+#fim .t b{color:#cc2744}
+#fim .cta{position:absolute;left:70px;right:70px;top:1540px;font-weight:800;font-stretch:90%;font-size:54px}
+#fim .cta b{color:#cc2744}
+#fim .logo{position:absolute;left:70px;top:1680px;width:360px}
+#fim .ass{position:absolute;right:70px;top:1700px;font-family:'Martian Mono';font-weight:700;font-size:24px;color:#6b5a44;letter-spacing:.1em}
+#grao{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.22;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.4'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#fx{position:absolute;inset:0;pointer-events:none}
+</style></head><body>
+<div id="tela">
+ <div id="palco"></div>
+ <div id="veu"></div><div id="veuB"></div>
+ <div id="cor"></div><div id="sig"></div>
+ <div id="card"><img id="cardimg"><p id="cardnome"></p><i></i><em>foto real</em></div>
+ <div id="kt"></div>
+ <div id="leg"></div>
+ <div id="ilus">imagem ilustrativa · relógios reais da loja</div>
+ <div id="fim">
+  <div class="t">Qual vai ser<br>a sua <b>cor</b><br>em 2027?</div>
+  <div class="g">
+   <div class="c"><img src="fotos/prata-real-02.jpg"><p>Branco · Prata<span style="background:#fff"></span></p></div>
+   <div class="c"><img src="fotos/riviera-02.jpg"><p>Amarelo · Riviera<span style="background:#f2c230"></span></p></div>
+   <div class="c"><img src="fotos/sg-mini-belle-gold-02.jpg"><p>Vermelho · Mini Belle<span style="background:#cc2744"></span></p></div>
+   <div class="c"><img src="fotos/sg-houston-02.jpg"><p>Preto · Houston<span style="background:#111"></span></p></div></div>
+  <div class="cta">Comenta a sua cor 👇 <b>e chama no direct.</b></div>
+  <img class="logo" src="../logo-lu-ricos-grafite.png"><div class="ass">@lu.ricos · Marabá</div>
+ </div>
+ <canvas id="fx" width="1080" height="1920"></canvas>
+ <div id="grao"></div>
+</div>
+<script>
+const PAL=[["Vai", 0.125, 0.274], ["passar", 0.349, 0.499], ["a", 0.573, 0.611], ["virada", 0.648, 0.947], ["de", 1.022, 1.097], ["branco?", 1.134, 1.77], ["Então", 1.882, 2.069], ["espera,", 2.256, 2.742], ["porque", 2.816, 2.916], ["o", 2.941, 2.966], ["relógio", 3.041, 3.564], ["também", 3.688, 4.087], ["entra", 4.162, 4.386], ["na", 4.461, 4.536], ["tradição!", 4.573, 5.358], ["Cada", 5.552, 5.601], ["cor", 5.676, 5.826], ["do", 5.9, 5.975], ["Réveillon", 6.05, 6.424], ["tem", 6.499, 6.573], ["um", 6.648, 6.723], ["significado…", 6.835, 7.695], ["e", 7.77, 7.844], ["tem", 7.919, 7.994], ["um", 8.031, 8.069], ["relógio", 8.218, 8.517], ["pra", 8.592, 8.667], ["cada", 8.742, 8.891], ["uma.", 8.966, 9.489], ["Branco", 9.564, 10.087], ["é", 10.2, 10.312], ["paz.", 10.349, 11.134], ["Todo", 11.246, 11.358], ["de", 11.396, 11.433], ["branco", 11.508, 11.807], ["com", 11.882, 11.957], ["relógio", 12.031, 12.33], ["prata", 12.368, 12.704], ["é", 12.779, 12.816], ["o", 12.854, 13.003], ["clássico", 13.078, 13.527], ["que", 13.601, 13.676], ["nunca", 13.826, 14.125], ["erra:", 14.2, 14.723], ["o", 14.76, 14.798], ["Pablo", 14.947, 15.171], ["Raez", 15.246, 15.545], ["Prata", 15.583, 15.844], ["deixa", 15.919, 16.069], ["o", 16.106, 16.143], ["look", 16.293, 16.443], ["limpo", 16.517, 16.966], ["e", 17.003, 17.041], ["elegante.", 17.078, 18.013], ["Amarelo", 18.087, 18.686], ["é", 18.723, 18.76], ["dinheiro.", 18.835, 19.732], ["Um", 19.77, 19.807], ["detalhe", 19.919, 20.106], ["mostarda", 20.256, 20.629], ["no", 20.704, 20.779], ["look", 20.929, 21.078], ["pede", 21.153, 21.377], ["dourado", 21.414, 21.9], ["no", 21.975, 22.05], ["pulso:", 22.125, 22.648], ["o", 22.686, 22.723], ["Technos", 22.872, 23.171], ["Riviera,", 23.246, 23.77], ["de", 23.807, 23.844], ["mostrador", 23.919, 24.368], ["azul", 24.48, 24.667], ["e", 24.704, 24.742], ["luneta", 24.779, 25.115], ["dourada,", 25.19, 25.788], ["chama", 25.863, 26.162], ["a", 26.237, 26.312], ["prosperidade.", 26.386, 27.433], ["Vermelho", 27.471, 28.181], ["é", 28.218, 28.256], ["amor.", 28.33, 29.153], ["Vestido", 29.19, 29.527], ["vermelho", 29.639, 29.975], ["combina", 30.05, 30.349], ["com", 30.424, 30.499], ["delicadeza:", 30.573, 31.471], ["o", 31.545, 31.62], ["Mini", 31.732, 31.844], ["Belle", 31.919, 32.069], ["Gold", 32.143, 32.443], ["é", 32.517, 32.592], ["pequeno,", 32.667, 33.265], ["dourado,", 33.34, 33.863], ["e", 33.938, 34.013], ["completa", 34.125, 34.536], ["sem", 34.686, 34.835], ["pesar.", 34.91, 35.508], ["E", 35.636, 35.657], ["preto…", 35.732, 36.33], ["é", 36.405, 36.48], ["pra", 36.517, 36.555], ["quem", 36.629, 36.779], ["não", 36.854, 37.003], ["liga", 37.115, 37.228], ["pra", 37.302, 37.377], ["tradição", 37.414, 37.9], ["nenhuma!", 38.05, 38.872], ["Se", 38.947, 39.022], ["é", 39.059, 39.097], ["pra", 39.171, 39.246], ["ir", 39.284, 39.321], ["de", 39.358, 39.396], ["preto", 39.545, 39.77], ["no", 39.844, 39.919], ["meio", 39.957, 40.069], ["de", 40.181, 40.293], ["todo", 40.405, 40.517], ["mundo", 40.592, 40.742], ["de", 40.779, 40.816], ["branco,", 40.891, 41.414], ["vai", 41.452, 41.639], ["até", 41.751, 41.938], ["o", 41.975, 42.013], ["fim:", 42.087, 42.611], ["Saint", 42.686, 42.835], ["Germain", 42.91, 43.209], ["Houston,", 43.284, 43.882], ["preto,", 43.957, 44.33], ["com", 44.368, 44.405], ["pulseira", 44.48, 44.929], ["de", 45.003, 45.078], ["malha.", 45.19, 45.601], ["E", 45.666, 45.676], ["você,", 45.751, 46.2], ["vai", 46.274, 46.349], ["de", 46.424, 46.499], ["qual", 46.573, 46.723], ["cor", 46.798, 46.947], ["em", 47.022, 47.097], ["2027?", 47.134, 48.143], ["Comenta", 48.218, 48.443], ["aqui!", 48.517, 49.041], ["E", 49.078, 49.115], ["se", 49.19, 49.265], ["quiser", 49.34, 49.489], ["ajuda", 49.564, 49.863], ["pra", 49.9, 49.938], ["escolher", 50.013, 50.312], ["o", 50.337, 50.361], ["seu,", 50.386, 50.835], ["chama", 50.91, 51.134], ["a", 51.171, 51.209], ["LU.RICOS", 51.246, 51.657], ["no", 51.695, 51.732], ["direct.", 51.957, 52.405]];
+const VEL=/*VEL*/1;
+const $=s=>document.querySelector(s);
+const clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const eo=x=>1-Math.pow(1-clamp(x),3), back=(x,c=1.8)=>{x=clamp(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const norm=w=>w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+// tempo da n-ésima ocorrência de uma palavra (a partir de um tempo mínimo)
+function W(p,depois=0){const k=norm(p);const e=PAL.find(([w,s])=>s>=depois&&norm(w)===k);return e?e[1]:null}
+const fimVoz=PAL.length?PAL[PAL.length-1][2]:40;
+const DUR=fimVoz+2.2; window.DUR_TOTAL=DUR;
+const T={};
+T.cada=W('Cada');
+T.branco=W('Branco',T.cada+1);
+T.prata=W('Prata',T.branco);
+T.amarelo=W('Amarelo');
+T.riviera=W('Riviera',T.amarelo);
+T.vermelho=W('Vermelho',T.riviera);
+T.mini=W('Mini',T.vermelho);
+T.preto=W('preto',T.mini);
+T.houston=W('Houston',T.preto);
+T.voce=W('você',T.houston);
+const SEC=[
+ {t:T.branco,img:'branco-prata',cor:'Branco',corC:'#ffffff',sig:'= paz',card:'prata-real-02',nome:'Pablo Raez Prata',tc:T.prata},
+ {t:T.amarelo,img:'amarelo-riviera',cor:'Amarelo',corC:'#f2c230',sig:'= dinheiro',card:'riviera-02',nome:'Technos Riviera',tc:T.riviera},
+ {t:T.vermelho,img:'vermelho-minibelle',cor:'Vermelho',corC:'#ff3a55',sig:'= amor',card:'sg-mini-belle-gold-02',nome:'SG Mini Belle Gold',tc:T.mini},
+ {t:T.preto,img:'preto-houston',cor:'Preto',corC:'#111',sig:'= ousadia',card:'sg-houston-02',nome:'Saint Germain Houston',tc:T.houston},
+];
+const LOOKS=['branco-prata','amarelo-riviera','vermelho-minibelle','preto-houston'];
+const IMG={};LOOKS.forEach(n=>{const i=new Image();i.src=`cenas/${n}.jpg`;IMG[n]=i});
+// gancho: palavras grandes
+const GANCHO=[[0,'Vai passar'],[W('virada')||.6,'a virada'],[W('branco')||1,'de <b>branco?</b>'],[W('espera')||2,'Então espera…'],[W('relógio')||2.6,'o <b>relógio</b>'],[W('tradição')||3.3,'também entra<br>na <b>tradição!</b>']];
+const legOn=t=>t>=T.cada&&t<T.voce;
+const CHAVE=['paz.','dinheiro.','amor.','Prata','Riviera,','Gold','Houston,','prata','dourado','preto','branco,','vermelho','mostarda'];
+const BLOCOS=[];{let c=[];PAL.forEach(([w,s,e],i)=>{c.push([w,s,e]);if(c.length>=3||/[.,?!:…]$/.test(w)||i===PAL.length-1){BLOCOS.push(c);c=[]}})}
+function legenda(t){const el=$('#leg');if(!legOn(t)){el.innerHTML='';return}
+ let bl=null;for(const B of BLOCOS){if(B[0][1]<=t+.02)bl=B}
+ if(!bl||t>bl[bl.length-1][2]+.6){el.innerHTML='';return}
+ el.innerHTML=bl.filter(([w,s])=>s<=t+.02).map(([w])=>CHAVE.includes(w)?`<b>${w}</b>`:w).join(' ');
+ const u=eo((t-bl[0][1])/.16);el.style.transform=`translateY(${(1-u)*22}px)`;el.style.opacity=u}
+function cena(nome,u,zoom=1){return `<div class="cena"><img src="cenas/${nome}.jpg" style="transform:scale(${zoom})"></div>`}
+let ultimo='';
+window.render=t=>{
+ const fx=$('#fx').getContext('2d');fx.clearRect(0,0,1080,1920);
+ let html='',kt='',cor='',sig='',cardOn=false,sec=null;
+ const fimT=T.voce;
+ if(t<T.cada){ // gancho: corte a cada ~0,55 s entre os looks, com tranco de zoom
+  const k=Math.floor(t/.55)%4, u=(t%.55)/.55;
+  html=cena(LOOKS[k],u,1.18-.12*eo(u*1.5));
+  const g=GANCHO.filter(([s])=>t>=s).pop();
+  if(g){const u2=eo((t-g[0])/.2);kt=`<div style="font-size:150px;transform:scale(${lerp(1.35,1,u2)});opacity:${u2}">${g[1]}</div>`}
+  if(u<.12){fx.fillStyle=`rgba(255,255,255,${.35*(1-u/.12)})`;fx.fillRect(0,0,1080,1920)}
+ } else if(t<T.branco){ // "cada cor tem um significado": 4 tiras com os looks
+  const u=t-T.cada;
+  html=LOOKS.map((n,i)=>{const e=eo((u-i*.05)/.3);return `<div class="tira" style="left:${i*270}px;width:270px;transform:translateY(${(1-e)*(i%2?1:-1)*420}px)"><img src="cenas/${n}.jpg" style="left:50%;transform:translateX(-50%) scale(${1.05+u*.01})"></div>`}).join('');
+  const cores=['#fff','#f2c230','#ff3a55','#111'];
+  kt=`<div style="font-size:96px">Cada cor tem um<br><b>significado</b></div><div style="margin-top:30px;display:flex;gap:26px;justify-content:center">${cores.map((c,i)=>`<span style="width:80px;height:80px;border-radius:50%;background:${c};border:4px solid #fff;transform:scale(${back((u-.6-i*.1)/.3)})"></span>`).join('')}</div>`;
+ } else if(t<fimT){
+  sec=[...SEC].reverse().find(s=>t>=s.t);const u=t-sec.t;
+  html=cena(sec.img,u,1.12-Math.min(u,12)*.006);
+  const e=eo(u/.35);
+  cor=sec.cor;$('#cor').style.color=sec.corC;$('#cor').style.webkitTextStroke=sec.cor==='Preto'?'4px #fff':'0';
+  $('#cor').style.transform=`translateX(${(1-e)*-900}px)`;$('#cor').style.opacity=e;
+  sig=sec.sig;$('#sig').style.opacity=eo((u-.25)/.3);$('#sig').style.color=sec.cor==='Preto'?'#fff':sec.corC;
+  cardOn=sec.tc&&t>=sec.tc;
+  if(cardOn){const c=back((t-sec.tc)/.4,1.6);$('#card').style.transform=`translateY(${(1-clamp(c,0,1.1))*900}px) rotate(${lerp(14,4,clamp(c))}deg)`;
+   $('#cardimg').src=`fotos/${sec.card}.jpg`;$('#cardnome').textContent=sec.nome}
+  if(u<.18){fx.fillStyle=`rgba(255,255,255,${.5*(1-u/.18)})`;fx.fillRect(0,0,1080,1920)}
+ }
+ if(html!==ultimo){$('#palco').innerHTML=html;ultimo=html}else if(t<T.cada||t>=T.branco){const im=$('#palco img');if(im&&t<T.cada){const u=(t%.55)/.55;im.style.transform=`scale(${1.18-.12*eo(u*1.5)})`}else if(im&&sec){im.style.transform=`scale(${1.12-Math.min(t-sec.t,12)*.006})`}}
+ $('#kt').innerHTML=kt;$('#cor').textContent=cor;$('#sig').textContent=sig;$('#card').style.display=cardOn?'block':'none';
+ if(!cor){$('#cor').style.opacity=0;$('#sig').style.opacity=0}
+ // final
+ const f=eo((t-fimT)/.5);$('#fim').style.opacity=t>=fimT?f:0;
+ [...document.querySelectorAll('#fim .c')].forEach((c,i)=>{const q=back((t-fimT-.3-i*.15)/.45,1.5);c.style.transform=`translateY(${(1-clamp(q,0,1.1))*500}px) rotate(${[-2,2,2,-2][i]}deg)`});
+ $('#ilus').style.opacity=t<fimT?1:0;
+ legenda(t);
+ if(t>DUR-.4){fx.fillStyle=`rgba(0,0,0,${(t-(DUR-.4))/.4})`;fx.fillRect(0,0,1080,1920)}
+};
+Promise.all([document.fonts.ready,...Object.values(IMG).map(i=>i.decode().catch(()=>{})),...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{window.render(0);document.body.dataset.ok=1});
+</script></body></html>
