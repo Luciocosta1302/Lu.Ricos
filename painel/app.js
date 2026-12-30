@@ -199,6 +199,7 @@ const taxaVenda = v => r2(v.preco_venda * v.taxa_pct / 100);
 /* quando o dinheiro de cada venda cai na conta (para o fluxo de caixa) */
 function recebimentos(v) {
   const liq = v.preco_venda - taxaVenda(v);
+  if (v.recebido_na_hora) return [{ data: v.data, valor: liq }]; // antecipado: cai tudo no dia da venda
   if (v.forma === 'credito') return [{ data: addDias(v.data, 30), valor: liq }];
   if (v.forma === 'parcelado') { const n = v.parcelas || 1; return Array.from({ length: n }, (_, k) => ({ data: addDias(v.data, 30 * (k + 1)), valor: liq / n })); }
   return [{ data: v.data, valor: liq }];
@@ -392,9 +393,9 @@ function renderVendas() {
   const vs = S.vendas.filter(v => noPeriodo(v.data));
   const t = vs.reduce((a, v) => ({ venda: a.venda + Number(v.preco_venda), custo: a.custo + Number(v.custo), lucro: a.lucro + lucroVenda(v) }), { venda: 0, custo: 0, lucro: 0 });
   const larga = window.innerWidth >= 700;
-  const linhaTab = v => { const p = prodDe(v.produto_id); return `<tr data-id="${v.id}"><td>${esc(dataBR(v.data).slice(0, 5))}</td><td>${esc(v.codigo)}</td><td>${esc(v.nome)}</td><td>${esc(v.cor || p?.colors?.[0] || '')}</td><td>${FORMAS[v.forma]}</td><td class="n">${brl(v.custo)}</td><td class="n">${brl(v.preco_venda)}</td><td class="n ${lucroVenda(v) >= 0 ? 'pos' : 'neg'}">${brl(lucroVenda(v))}</td></tr>`; };
+  const linhaTab = v => { const p = prodDe(v.produto_id); return `<tr data-id="${v.id}"><td>${esc(dataBR(v.data).slice(0, 5))}</td><td>${esc(v.codigo)}</td><td>${esc(v.nome)}</td><td>${esc(v.cor || p?.colors?.[0] || '')}</td><td>${FORMAS[v.forma]}${v.recebido_na_hora ? ' · na hora' : ''}</td><td class="n">${brl(v.custo)}</td><td class="n">${brl(v.preco_venda)}</td><td class="n ${lucroVenda(v) >= 0 ? 'pos' : 'neg'}">${brl(lucroVenda(v))}</td></tr>`; };
   const cartao = v => `<div class="venda" data-id="${v.id}"><div class="t">${esc(v.codigo)} · ${esc(v.nome)}</div><div class="v">${brl(v.preco_venda)}</div>
-    <div class="s">${esc(dataBR(v.data))} · ${FORMAS[v.forma]}${v.forma === 'parcelado' ? ` ${v.parcelas}x` : ''} · custo ${brl(v.custo)}${v.cliente ? ' · ' + esc(v.cliente) : ''}</div><div class="l ${lucroVenda(v) >= 0 ? 'pos' : 'neg'}">${lucroVenda(v) >= 0 ? '+' : ''}${brl(lucroVenda(v))}</div></div>`;
+    <div class="s">${esc(dataBR(v.data))} · ${FORMAS[v.forma]}${v.forma === 'parcelado' ? ` ${v.parcelas}x` : ''}${v.recebido_na_hora ? ' (na hora)' : ''} · custo ${brl(v.custo)}${v.cliente ? ' · ' + esc(v.cliente) : ''}</div><div class="l ${lucroVenda(v) >= 0 ? 'pos' : 'neg'}">${lucroVenda(v) >= 0 ? '+' : ''}${brl(lucroVenda(v))}</div></div>`;
   $('#v-vendas').innerHTML = `
     <div class="grade2">
       <div class="kpi"><small>Vendas</small><b>${vs.length}</b><em>${S.periodo === 'tudo' ? 'desde o começo' : nomeMes(S.periodo)}</em></div>
@@ -413,8 +414,8 @@ function renderVendas() {
   $('#csv').onclick = () => baixarCSV(vs);
 }
 function baixarCSV(vs) {
-  const cab = ['data', 'codigo', 'relogio', 'cor', 'pagamento', 'parcelas', 'preco_site', 'preco_venda', 'custo', 'taxa_pct', 'taxa_rs', 'outros_custos', 'lucro', 'cliente', 'obs'];
-  const linhas = vs.map(v => [dataBR(v.data), v.codigo, v.nome, v.cor || '', FORMAS[v.forma], v.parcelas, v.preco_site ?? '', v.preco_venda, v.custo, v.taxa_pct, taxaVenda(v), v.outros_custos, lucroVenda(v), v.cliente || '', v.obs || '']);
+  const cab = ['data', 'codigo', 'relogio', 'cor', 'pagamento', 'parcelas', 'preco_site', 'preco_venda', 'custo', 'taxa_pct', 'taxa_rs', 'outros_custos', 'lucro', 'cliente', 'obs', 'recebido_na_hora'];
+  const linhas = vs.map(v => [dataBR(v.data), v.codigo, v.nome, v.cor || '', FORMAS[v.forma], v.parcelas, v.preco_site ?? '', v.preco_venda, v.custo, v.taxa_pct, taxaVenda(v), v.outros_custos, lucroVenda(v), v.cliente || '', v.obs || '', v.recebido_na_hora ? 'sim' : 'não']);
   const cel = x => typeof x === 'number' || /^-?\d+(\.\d+)?$/.test(String(x)) ? String(x).replace('.', ',') : `"${String(x).replace(/"/g, '""')}"`;
   const csv = [cab, ...linhas].map(l => l.map(cel).join(';')).join('\r\n');
   const a = document.createElement('a');
@@ -441,6 +442,7 @@ function abrirVenda(venda = null, produtoId = null) {
   f.cliente.value = venda?.cliente || ''; f.obs.value = venda?.obs || '';
   f.outros_custos.value = paraCampo(venda?.outros_custos ?? 0);
   f.parcelas.value = venda?.parcelas > 1 ? venda.parcelas : 2;
+  f.na_hora.checked = !!venda?.recebido_na_hora;
   f.baixar.checked = true;
   escolherForma(venda?.forma || 'pix', venda ? venda.taxa_pct : null);
   campoBaixa(); resumoVenda();
@@ -458,6 +460,7 @@ function escolherForma(fm, taxa = null) {
   formaAtual = fm;
   $$('#formas button').forEach(b => b.classList.toggle('on', b.dataset.f === fm));
   $('#campo-parcelas').hidden = fm !== 'parcelado';
+  $('#campo-na-hora').hidden = !(fm === 'credito' || fm === 'parcelado');
   $('#f-venda').taxa_pct.value = paraCampo(taxa ?? (S.cfg.taxas?.[fm] ?? 0));
   resumoVenda();
 }
@@ -473,6 +476,7 @@ function lerVenda() {
     produto_id: f.produto_id.value, codigo: p?.code || '', nome: p?.name || '', cor: p?.colors?.[0] || null,
     preco_site: p?.price ?? null, data: f.data.value, preco_venda: r2(num(f.preco_venda.value)), custo: vendaAtual?.produto_id === f.produto_id.value ? Number(vendaAtual.custo) : custoDe(f.produto_id.value),
     forma: formaAtual, parcelas: formaAtual === 'parcelado' ? Math.max(2, Math.min(24, parseInt(f.parcelas.value, 10) || 2)) : 1,
+    recebido_na_hora: (formaAtual === 'credito' || formaAtual === 'parcelado') && f.na_hora.checked,
     taxa_pct: r2(num(f.taxa_pct.value) || 0), outros_custos: r2(num(f.outros_custos.value) || 0), cliente: f.cliente.value.trim() || null, obs: f.obs.value.trim() || null,
   };
 }
@@ -488,11 +492,12 @@ function resumoVenda() {
     <div><span>Custo do relógio</span><b>${v.custo ? '− ' + brl(v.custo) : '<span class="neg">falta o custo</span>'}</b></div>
     <div><span>Taxa (${v.taxa_pct.toLocaleString('pt-BR')}%)</span><b>− ${brl(taxaVenda(v))}</b></div>
     ${v.outros_custos ? `<div><span>Outros custos</span><b>− ${brl(v.outros_custos)}</b></div>` : ''}
+    ${(v.forma === 'credito' || v.forma === 'parcelado') ? `<div><span>Dinheiro na conta</span><b>${v.recebido_na_hora ? 'hoje (antecipado)' : v.forma === 'credito' ? 'em ~30 dias' : `em ${v.parcelas}x, a cada 30 dias`}</b></div>` : ''}
     <div class="sep"><span>Lucro</span><b class="${l >= 0 ? 'pos' : 'neg'}">${brl(l)} · ${pct(v.preco_venda ? l / v.preco_venda * 100 : 0)}</b></div></div>`;
 }
 const descreverVenda = v => ({
   'Relógio': `${v.codigo} · ${v.nome}`, 'Data': dataBR(v.data), 'Preço de venda': brl(v.preco_venda),
-  'Pagamento': FORMAS[v.forma] + (v.forma === 'parcelado' ? ` ${v.parcelas}x` : ''), 'Taxa': `${String(v.taxa_pct).replace('.', ',')}%`,
+  'Pagamento': FORMAS[v.forma] + (v.forma === 'parcelado' ? ` ${v.parcelas}x` : '') + (v.recebido_na_hora ? ' · recebido na hora' : ''), 'Taxa': `${String(v.taxa_pct).replace('.', ',')}%`,
   'Outros custos': brl(v.outros_custos), 'Cliente': v.cliente || '—', 'Observação': v.obs || '—', 'Lucro': brl(lucroVenda(v)),
 });
 $('#f-venda').addEventListener('submit', async e => {
