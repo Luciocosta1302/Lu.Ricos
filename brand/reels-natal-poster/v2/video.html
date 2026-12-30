@@ -1,0 +1,252 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Reels Natal pôster v2 — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Martian+Mono:wght@500;700&display=block">
+<style>
+/* Reels de Natal v2 (24/12/2026): cada pôster é montado na tela, com motion graphics no estilo das referências do dono
+   (letras correndo e se encaixando, pincel desenhando os números, cursor clicando, o ponto da logo caindo no lugar),
+   mas com a identidade dos pôsteres (vermelho #cc2744, creme, grafite, amarelo dos adesivos, meio-tom).
+   Relógios: adesivos gerados a partir das fotos reais (Boxy, Barril; marcados "Imagem ilustrativa") e fotos reais (Prata, Retangular).
+   window.render(t) desenha o instante t; window.DUR_TOTAL é a duração. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111}
+:root{--v:#cc2744;--vv:#8e1428;--p:#f1ebdd;--g:#1d1b18;--am:#f2c230;--cinza:#e6e5e2}
+#tela{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--p)}
+.cena{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.creme{background:var(--p) repeating-linear-gradient(90deg,rgba(120,90,40,.035) 0 2px,transparent 2px 5px),var(--p)}
+.listras{background:radial-gradient(circle,rgba(110,10,25,.5) 2.6px,transparent 3.2px) 0 0/13px 13px,repeating-linear-gradient(0deg,var(--v) 0 170px,var(--p) 170px 340px)}
+.vermelho{background:radial-gradient(circle,rgba(110,10,25,.45) 2.6px,transparent 3.2px) 0 0/13px 13px,var(--v)}
+.cinza{background:var(--cinza)}
+.abs{position:absolute}
+.tit{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;line-height:.86;letter-spacing:-.005em;text-transform:uppercase}
+.mono{font-family:'Martian Mono',monospace;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tag{position:absolute;background:var(--am);color:var(--vv);font-family:Archivo,sans-serif;font-weight:900;font-stretch:82%;line-height:.92;padding:16px 30px 10px;
+  box-shadow:7px 9px 0 rgba(60,0,10,.3);clip-path:polygon(0 5%,6% 0,40% 4%,70% 0,100% 3%,98% 50%,100% 96%,60% 100%,30% 96%,0 100%,2% 50%);white-space:nowrap;transform-origin:0 50%}
+.tag span{display:inline-block}
+.adesivo{position:absolute;transform-origin:50% 50%;filter:drop-shadow(14px 22px 0 rgba(120,20,30,.25)) drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+.foto{position:absolute;overflow:hidden;background:#000}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+svg{position:absolute;left:0;top:0;overflow:visible}
+#cursor{position:absolute;left:0;top:0;width:64px;height:64px;pointer-events:none;z-index:50;transform-origin:8px 6px}
+#ilus{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:15px;color:var(--g);opacity:0;z-index:60}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
+#grao{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.25;z-index:70;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 1 -.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+</style></head><body>
+<svg width="0" height="0"><defs>
+ <filter id="pincel" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26"/></filter>
+ <filter id="borrao"><feGaussianBlur stdDeviation="18 0"/></filter>
+</defs></svg>
+<div id="tela">
+ <!-- 1: Boxy, 25 -->
+ <div class="cena creme" id="c1">
+  <svg id="n25" width="1080" height="1920"></svg>
+  <img class="adesivo" id="ad1" src="camadas/boxy-ia.png" style="height:1180px">
+  <div class="tag" id="t1a" style="left:56px;top:470px;font-size:118px">Feliz<br>Natal!</div>
+  <div class="tag" id="t1b" style="left:760px;top:1360px;font-size:76px;transform-origin:50% 50%">25.12</div>
+  <svg id="est1" width="1080" height="1920"></svg>
+ </div>
+ <!-- 2: Prata, capa de revista -->
+ <div class="cena listras" id="c2">
+  <div id="linhas2"></div>
+  <div class="abs" id="painel" style="left:165px;top:400px;width:750px;height:1000px">
+   <img src="camadas/prata-meiotom.png" style="position:absolute;inset:0;width:100%;height:100%">
+   <div id="janela" style="position:absolute;overflow:hidden"><img src="camadas/prata-cor.jpg" style="position:absolute;left:0;top:0;width:750px;height:1000px"></div>
+  </div>
+  <svg id="desenho2" width="1080" height="1920"></svg>
+  <div class="tit abs" id="boas" style="left:0;right:0;top:1480px;text-align:center;font-size:168px;white-space:nowrap;color:#e9b53b;text-shadow:8px 8px 0 var(--vv)"></div>
+ </div>
+ <!-- 3: Retangular, grid suíço -->
+ <div class="cena cinza" id="c3">
+  <svg id="linhas3" width="1080" height="1920"></svg>
+  <div class="foto" id="b1" style="left:90px;top:330px;width:600px;height:760px"><img src="camadas/ret-mostrador.jpg"></div>
+  <div class="foto" id="b2" style="left:720px;top:330px;width:270px;height:380px;background:var(--v)"><img src="camadas/ret-pulseira.jpg" style="mix-blend-mode:multiply;opacity:.9"></div>
+  <div class="foto" id="b3" style="left:720px;top:740px;width:270px;height:350px"><img src="camadas/ret-lado.jpg"></div>
+  <div class="foto" id="b4" style="left:90px;top:1120px;width:420px;height:360px"><img src="camadas/ret-angulo.jpg"></div>
+  <div class="abs" id="barra" style="left:540px;top:1120px;width:120px;height:370px;background:var(--v)"><div class="tit" id="barraTxt" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);color:var(--p);font-size:78px;white-space:nowrap"></div></div>
+  <div class="tit abs" id="g2" style="left:44px;top:150px;font-size:430px;color:var(--v)">2</div>
+  <div class="tit abs" id="g5" style="left:770px;top:1060px;font-size:430px;color:var(--v)">5</div>
+  <div class="mono abs" id="l25" style="left:92px;top:1500px;font-size:30px;color:var(--v)"></div>
+  <div class="tit abs" id="lin1" style="left:90px;top:1560px;font-size:104px;color:var(--v)">Boas festas</div>
+  <div class="tit abs" id="lin2" style="left:90px;top:1652px;font-size:104px;color:var(--g)">e um feliz <span style="color:var(--v)">2027</span></div>
+  <div id="quad3"></div>
+ </div>
+ <!-- 4: Barril, 31 -->
+ <div class="cena creme" id="c4">
+  <svg id="n31" width="1080" height="1920"></svg>
+  <img class="adesivo" id="ad2" src="camadas/barril-ia.png" style="height:1180px">
+  <div class="tag" id="t4a" style="left:56px;top:1330px;font-size:118px">Feliz<br>2027!</div>
+  <div class="tag" id="t4b" style="left:740px;top:430px;font-size:76px;transform-origin:50% 50%">31.12</div>
+ </div>
+ <!-- 5: logo montada -->
+ <div class="cena vermelho" id="c5">
+  <svg id="logo" width="1080" height="1920"></svg>
+  <div class="abs" id="fraseFim" style="left:0;right:0;top:1020px;text-align:center;font-family:Archivo,sans-serif;font-weight:800;font-stretch:90%;font-size:84px;color:var(--p)"></div>
+  <div class="mono abs" id="arroba" style="left:0;right:0;top:1150px;text-align:center;font-size:26px;color:var(--p);opacity:0">@lu.ricos · Marabá</div>
+ </div>
+ <canvas id="fx" width="1080" height="1920"></canvas>
+ <svg id="cursor" viewBox="0 0 64 64"><path d="M8 4 L8 50 L20 39 L28 58 L36 54 L28 36 L44 36 Z" fill="#fff" stroke="#1d1b18" stroke-width="3.5" stroke-linejoin="round"/></svg>
+ <div class="mono" id="ilus">Imagem ilustrativa</div>
+ <div id="grao"></div>
+</div>
+<script src="camadas/logo-letras.js"></script>
+<script>
+const DUR=16.8; window.DUR_TOTAL=DUR; const BEAT=.5, OFF=.02;
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3), ei=x=>Math.pow(clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=(x,c=1.8)=>{x=clamp(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const elast=x=>{x=clamp(x);return x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1};
+const pulso=t=>{const k=((t-OFF)%BEAT+BEAT)%BEAT;return Math.exp(-k*11)};
+const lerp=(a,b,u)=>a+(b-a)*u;
+const fx=$('#fx').getContext('2d');
+const CENAS=[{a:0,b:3},{a:3,b:6},{a:6,b:9},{a:9,b:12},{a:12,b:DUR}];
+
+/* ---------- números de pincel (25 e 31): traço central desenhado como pincelada ---------- */
+const DIG={'2':'M190 300 C210 110 640 80 650 300 C660 470 410 580 170 880 L720 880','5':'M680 130 L330 130 L280 450 C430 380 720 410 720 640 C720 880 370 930 190 800',
+  '3':'M200 230 C300 90 650 100 630 300 C620 430 490 470 380 480 C570 480 710 570 690 710 C670 910 300 940 170 790','1':'M300 300 L540 120 L540 900'};
+function numero(svg,ch,x,y,tam){
+  const g=document.createElementNS(NS,'g'); g.setAttribute('transform',`translate(${x},${y}) scale(${tam/1000}) skewX(-12)`);
+  const mk=(cor,dx,dy,w)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',DIG[ch]);p.setAttribute('fill','none');p.setAttribute('stroke',cor);p.setAttribute('stroke-width',w);
+    p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.setAttribute('filter','url(#pincel)');p.setAttribute('transform',`translate(${dx},${dy})`);g.appendChild(p);return p};
+  const sombra=mk('#8e1428',26,26,190), corpo=mk('#cc2744',0,0,190), brilho=mk('rgba(255,255,255,.18)',-18,-22,26);
+  svg.appendChild(g); const L=corpo.getTotalLength();
+  [sombra,corpo,brilho].forEach(p=>{p.style.strokeDasharray=L+' '+L});
+  return {g,set:(u,dx)=>{const o=L*(1-eo(u));[sombra,corpo,brilho].forEach(p=>p.style.strokeDashoffset=o);brilho.style.opacity=u>.9?1:0;
+    g.setAttribute('transform',`translate(${x+(dx||0)},${y}) scale(${tam/1000}) skewX(-12)`);}};
+}
+const N25=[numero($('#n25'),'2',40,520,900),numero($('#n25'),'5',430,560,900)];
+const N31=[numero($('#n31'),'3',30,520,900),numero($('#n31'),'1',470,500,900)];
+
+/* ---------- estrelas ---------- */
+function estrela5(svg,x,y,r){const p=document.createElementNS(NS,'path');let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}
+  p.setAttribute('d',d+'Z');p.setAttribute('fill','#f2c230');p.style.transformOrigin=`${x}px ${y}px`;p.style.transformBox='view-box';svg.appendChild(p);return p}
+const EST1=[[880,330,62,1.35],[150,1560,52,1.5],[930,1690,44,1.62],[200,330,34,1.7]].map(([x,y,r,t])=>({el:estrela5($('#est1'),x,y,r),t}));
+
+/* ---------- tags com letras que entram uma a uma ---------- */
+function letrasTag(el){const html=el.innerHTML.split('<br>').map(l=>[...l].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('')).join('<br>');el.innerHTML=html;return [...el.querySelectorAll('span')]}
+const T1A=letrasTag($('#t1a')), T4A=letrasTag($('#t4a'));
+function tagEntra(el,letras,u){ // desliza da esquerda inclinada, letras saltam em sequência
+  const p=back(u/.32); el.style.opacity=u>0?1:0; el.style.transform=`translateX(${(1-clamp(p,0,1.2))*-700}px) skewX(${(1-clamp(u/.3))*-18}deg) rotate(-4deg)`;
+  letras.forEach((s,i)=>{const q=back((u-.12-i*.035)/.25);s.style.transform=`translateY(${(1-clamp(q,0,1.3))*40}px)`;s.style.opacity=clamp((u-.1-i*.035)/.08)});
+}
+function pop(el,u,rot=0){const p=back(u/.28,2.4);el.style.opacity=u>0?1:0;el.style.transform=`scale(${clamp(p,0,1.4)}) rotate(${rot}deg)`}
+
+/* ---------- adesivo batendo na tela ---------- */
+function adesivo(el,cx,cy,rotFim,u,t){const w=el.naturalWidth/el.naturalHeight*1180, h=1180;const p=back(u/.34,1.4);
+  el.style.opacity=u>0?1:0; const s=lerp(1.55,1,clamp(p,0,1.15))+.012*pulso(t);
+  el.style.left=(cx-w/2)+'px'; el.style.top=(cy-h/2)+'px'; el.style.transform=`rotate(${lerp(rotFim-16,rotFim,eo(u/.34))}deg) scale(${s})`}
+
+/* ---------- cena 2: linhas FELIZ NATAL correndo, janela desenhada pelo cursor ---------- */
+$('#linhas2').innerHTML=[0,1,2,3].map(i=>`<div class="tit abs" id="ln${i}" style="left:0;top:${170+i*330}px;font-size:300px;color:#8e1428;white-space:nowrap;opacity:${[.95,.8,.6,.4][i]}">${'FELIZ NATAL · '.repeat(6)}</div>`).join('');
+const BOAS=[...'BOAS FESTAS'].map(c=>`<span style="display:inline-block">${c===' '?'&nbsp;':c}</span>`).join(''); $('#boas').innerHTML=BOAS; const BOASs=[...$('#boas').querySelectorAll('span')];
+const JAN={x:480*.78-205,y:700*.78-205,w:410,h:410}; // janela sobre o mostrador (coordenadas do painel)
+const d2=$('#desenho2'); const rect=document.createElementNS(NS,'rect'); rect.setAttribute('fill','none');rect.setAttribute('stroke','#cc2744');rect.setAttribute('stroke-width','9'); d2.appendChild(rect);
+const orbita=document.createElementNS(NS,'ellipse');orbita.setAttribute('cx',540);orbita.setAttribute('cy',900);orbita.setAttribute('rx',470);orbita.setAttribute('ry',170);orbita.setAttribute('fill','none');orbita.setAttribute('stroke','#1d1b18');orbita.setAttribute('stroke-width','6');orbita.setAttribute('transform','rotate(-14 540 900)');d2.appendChild(orbita);
+const LO=2*Math.PI*Math.sqrt((470*470+170*170)/2); orbita.style.strokeDasharray=LO+' '+LO;
+const estrelaOuro=document.createElementNS(NS,'path');{let d='';for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,rr=i%2?28:(i%4?70:110);d+=(i?'L':'M')+(540+Math.cos(a)*rr).toFixed(1)+' '+(330+Math.sin(a)*rr).toFixed(1)}estrelaOuro.setAttribute('d',d+'Z')}
+estrelaOuro.setAttribute('fill','#e9b53b');estrelaOuro.setAttribute('stroke','#8e1428');estrelaOuro.setAttribute('stroke-width','5');estrelaOuro.style.transformOrigin='540px 330px';estrelaOuro.style.transformBox='view-box';d2.appendChild(estrelaOuro);
+
+/* ---------- cena 3: grid ---------- */
+const L3=$('#linhas3'); const LINHAS=[[60,300,1020,300],[60,1100,1020,1100],[705,250,705,1900],[60,1505,520,1505]].map(([a,b,c,d])=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',a);l.setAttribute('y1',b);l.setAttribute('x2',c);l.setAttribute('y2',d);l.setAttribute('stroke','#1d1b18');l.setAttribute('stroke-width',2);L3.appendChild(l);const len=Math.hypot(c-a,d-b);l.style.strokeDasharray=len+' '+len;return {l,len}});
+$('#quad3').innerHTML=[[1000,250,'#1d1b18'],[64,1080,'#cc2744'],[680,1700,'#1d1b18'],[1010,1500,'#cc2744'],[540,300,'#2f6b46']].map(([x,y,c],i)=>`<div class="abs q3" style="left:${x}px;top:${y}px;width:30px;height:30px;background:${c}"></div>`).join('');
+const Q3=[...document.querySelectorAll('.q3')];
+
+/* ---------- cena 5: logo com letras andando e o ponto caindo ---------- */
+const LG=$('#logo'), VB=LOGO.viewBox.map(Number), ESC=940/VB[2], LX=(1080-940)/2, LY=820;
+const LETRAS=LOGO.letras.map((l,i)=>{const g=document.createElementNS(NS,'g');const p=document.createElementNS(NS,'path');p.setAttribute('d',l.d);p.setAttribute('fill','#f1ebdd');p.setAttribute('fill-rule','evenodd');g.appendChild(p);LG.appendChild(g);
+  return {g,cx:(l.x0+l.x1)/2}});
+const PT=(()=>{const g=document.createElementNS(NS,'g');const p=document.createElementNS(NS,'path');p.setAttribute('d',LOGO.ponto);p.setAttribute('fill','#1d1b18');g.appendChild(p);LG.appendChild(g);return {g,cx:(LOGO.pontoBox[0]+LOGO.pontoBox[1])/2,cy:(LOGO.pontoBox[2]+LOGO.pontoBox[3])/2}})();
+function letraPos(L,i,t){const t0=12+i*.2, u=clamp((t-t0)/.75); const passos=3;
+  const x=lerp(1500,0,eio(u)), hop=-Math.abs(Math.sin(u*passos*Math.PI))*70*(1-u), rot=Math.sin(u*passos*Math.PI*2)*8*(1-u);
+  const land=clamp((t-t0-.75)/.16), sq=land>0&&land<1?Math.sin(land*Math.PI):0;
+  const onda=(t>15.02&&t<15.6)?-Math.sin(clamp((t-15.02-i*.04)/.28)*Math.PI)*34:0;   // pulinho quando o ponto cai
+  const sy=1-.14*sq, sx=1+.1*sq;
+  L.g.setAttribute('transform',`translate(${LX+(x+0)},${LY+hop+onda}) scale(${ESC}) translate(${-VB[0]},${-VB[1]}) translate(${L.cx},${VB[1]+VB[3]}) rotate(${rot}) scale(${sx},${sy}) translate(${-L.cx},${-(VB[1]+VB[3])})`);
+  L.g.style.opacity=t>=t0?1:0;}
+function pontoPos(t){const t0=14.78,t1=15.0; let y=0,sx=1,sy=1,op=t>=t0?1:0;
+  if(t<t1){const u=clamp((t-t0)/(t1-t0)); y=-900*(1-u*u);}
+  else{const u=clamp((t-t1)/.4); y=-Math.abs(Math.sin(u*Math.PI*2))*60*(1-u)*(u<.5?1:.5); const sq=clamp((t-t1)/.1); if(t-t1<.12){sy=1-.35*Math.sin(sq*Math.PI);sx=1+.35*Math.sin(sq*Math.PI)}}
+  PT.g.setAttribute('transform',`translate(${LX},${LY}) scale(${ESC}) translate(${-VB[0]},${-VB[1]}) translate(0,${y/ESC}) translate(${PT.cx},${LOGO.pontoBox[3]}) scale(${sx},${sy}) translate(${-PT.cx},${-LOGO.pontoBox[3]})`);
+  PT.g.style.opacity=op;}
+const pontoTela={x:LX+(PT.cx-VB[0])*ESC,y:LY+(PT.cy-VB[1])*ESC};
+
+/* ---------- cursor: roteiro de posições e cliques ---------- */
+const CUR=[ // [t, x, y, clique]
+  [.9,1150,1700],[1.18,880,1420,1],[1.5,1150,1800],
+  [3.55,1150,1500],[3.8,165+JAN.x,400+JAN.y],[4.25,165+JAN.x+JAN.w,400+JAN.y+JAN.h,1],[4.6,1150,1600],
+  [7.0,1150,1800],[7.3,300,1700,1],[7.65,-100,1900],
+  [14.15,-80,1500],[14.62,pontoTela.x+30,pontoTela.y+170],[14.75,pontoTela.x+30,pontoTela.y+170,1],[15.2,-100,1600]];
+const CLIQUES=CUR.filter(c=>c[3]).map(c=>c[0]); window.SFX_CLIQUES=CLIQUES;
+function cursor(t){const el=$('#cursor');let i=CUR.findIndex((c,k)=>k<CUR.length-1&&t>=c[0]&&t<CUR[k+1][0]);
+  // só aparece dentro dos trechos com cursor
+  const trechos=[[.9,1.5],[3.55,4.6],[7.0,7.65],[14.15,15.2]]; const on=trechos.some(([a,b])=>t>=a&&t<=b);
+  if(!on||i<0){el.style.opacity=0;return}
+  const a=CUR[i],b=CUR[i+1]; const u=eio((t-a[0])/(b[0]-a[0])); const x=lerp(a[1],b[1],u), y=lerp(a[2],b[2],u);
+  const dc=Math.min(...CLIQUES.map(c=>Math.abs(t-c))), s=dc<.08?.82:1;
+  el.style.opacity=1; el.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  CLIQUES.forEach(c=>{const k=t-c; if(k>=0&&k<.35){const cx=CUR.find(q=>q[0]===c); fx.strokeStyle=`rgba(29,27,24,${1-k/.35})`;fx.lineWidth=5;fx.beginPath();fx.arc(cx[1]+8,cx[2]+6,20+k*160,0,6.29);fx.stroke()}});
+}
+
+/* ---------- transições ---------- */
+function transicoes(t){
+  const meio=(a,d)=>{const p=(t-a+d/2)/d;return p>=0&&p<=1?p:null};let p;
+  if((p=meio(3,.36))!==null){const n=12,h=1920/n;for(let k=0;k<n;k++){const dir=k%2?1:-1,q=eio(p<.5?p*2:(1-p)*2),w=1080*q;fx.fillStyle=k%2?'#cc2744':'#f1ebdd';fx.fillRect(dir>0?0:1080-w,k*h,w,h+1)}}
+  if((p=meio(6,.4))!==null){const cols=3,rows=5,bw=1080/cols,bh=1920/rows,cores=['#cc2744','#1d1b18','#e6e5e2'];for(let k=0;k<cols*rows;k++){const cx=k%cols,cy=(k/cols|0),d=(cx+cy)*.045,q=clamp(p<.5?(p-d)*2.6:(1-p-d)*2.6);fx.fillStyle=cores[(cx*2+cy)%3];const ww=bw*q,hh=bh*q;fx.fillRect(cx*bw+(bw-ww)/2,cy*bh+(bh-hh)/2,ww+1,hh+1)}}
+  if((p=meio(9,.36))!==null||(p=meio(12,.36))!==null){const r=46*(1-Math.abs(2*p-1)),passo=52;fx.fillStyle=t<10?'#f1ebdd':'#cc2744';for(let y=0;y<1920+passo;y+=passo)for(let x=(y/passo%2)*passo/2;x<1080+passo;x+=passo){fx.beginPath();fx.arc(x,y,r*(.8+.4*((x+y)%7)/7),0,6.29);fx.fill()}}
+}
+function fogos(t){[[10.45,850,330,'#cc2744'],[10.95,180,640,'#f2c230'],[11.45,880,1640,'#cc2744'],[11.7,200,1700,'#f2c230']].forEach(([t0,x,y,c])=>{const u=(t-t0)/.6;if(u<0||u>1)return;
+  for(let k=0;k<14;k++){const a=k/14*6.283,r0=30+u*40,r1=40+eo(u)*170;fx.strokeStyle=c;fx.globalAlpha=1-ei(u);fx.lineWidth=8;fx.lineCap='round';fx.beginPath();fx.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0);fx.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);fx.stroke()}fx.globalAlpha=1})}
+function confete(t,a){const u=t-a;for(let k=0;k<50;k++){const s=(k*9301+49297)%233280/233280,x=(s*1080+Math.sin(u*2+k)*40)%1080,y=-60+((u*(380+s*380))+k*101)%2000;fx.save();fx.translate(x,y);fx.rotate(u*4+k);fx.fillStyle=['#cc2744','#f2c230','#1d1b18'][k%3];fx.fillRect(-9,-4,18,8);fx.restore()}}
+
+/* ---------- render ---------- */
+window.render=t=>{
+  fx.clearRect(0,0,1080,1920);
+  const i=Math.max(0,CENAS.findIndex(c=>t>=c.a&&t<c.b)); const cena=i<0?4:i;
+  for(let k=0;k<5;k++)document.getElementById('c'+(k+1)).style.visibility=k===cena?'visible':'hidden';
+  $('#ilus').style.opacity=(cena===0&&t>.75)||(cena===3&&t>9.7)?.75:0;
+  const tela=$('#tela'); tela.style.transform=`scale(${1+.008*pulso(t)})`;
+  if(cena===0){ const u=t;
+    N25[0].set((u+.1)/.45,(1-eo((u+.1)/.45))*140); N25[1].set((u-.3)/.45,(1-eo((u-.3)/.45))*140);
+    tagEntra($('#t1a'),T1A,u+.22);
+    adesivo($('#ad1'),600,980,-6,u-.75,t);
+    pop($('#t1b'),u-1.2,6);
+    EST1.forEach(e=>{const q=back((u-e.t)/.3,2.6);e.el.style.transform=`scale(${clamp(q,0,1.4)}) rotate(${(1-clamp(q))*-90+Math.sin(t*3)*6}deg)`;e.el.style.opacity=u>=e.t?1:0});
+  }
+  if(cena===1){ const u=t-3;
+    [0,1,2,3].forEach(k=>{const el=$('#ln'+k);el.style.transform=`translateX(${(k%2?-1:1)*u*300-(k%2?0:1400)}px)`});
+    const pp=back((u-.1)/.4,1.3); $('#painel').style.transform=`translateY(${(1-clamp(pp,0,1.1))*1100}px) rotate(${(1-clamp(pp))*6}deg)`;
+    const dr=clamp((u-.8)/.45); const x0=165+JAN.x,y0=400+JAN.y; rect.setAttribute('x',x0);rect.setAttribute('y',y0);rect.setAttribute('width',JAN.w*eio(dr));rect.setAttribute('height',JAN.h*eio(dr));rect.style.opacity=u>.8?1:0;
+    const rv=eo((u-1.25)/.25); const j=$('#janela'); j.style.left=JAN.x+'px';j.style.top=JAN.y+'px';j.style.width=JAN.w+'px';j.style.height=JAN.h+'px';
+    j.style.clipPath=`inset(0 ${100-rv*100}% ${100-rv*100}% 0)`; j.firstElementChild.style.left=(-JAN.x)+'px'; j.firstElementChild.style.top=(-JAN.y)+'px';
+    orbita.style.strokeDashoffset=LO*(1-eio((u-1.3)/.6)); orbita.style.opacity=u>1.3?1:0;
+    const se=back((u-1.4)/.35,2.2); estrelaOuro.style.transform=`scale(${clamp(se,0,1.4)}) rotate(${(1-clamp(se))*-180+u*20}deg)`; estrelaOuro.style.opacity=u>1.4?1:0;
+    BOASs.forEach((s,k)=>{const q=back((u-1.6-k*.05)/.28,2);s.style.transform=`translateY(${(1-clamp(q,0,1.3))*-500}px) rotate(${(1-clamp(q))*(k%2?14:-14)}deg)`;s.style.opacity=u>1.6+k*.05?1:0});
+  }
+  if(cena===2){ const u=t-6;
+    LINHAS.forEach((o,k)=>{o.l.style.strokeDashoffset=o.len*(1-eo((u-k*.06)/.4))});
+    const ent=(id,t0,dx,dy)=>{const q=back((u-t0)/.38,1.2);const el=$(id);el.style.opacity=u>t0?1:0;el.style.transform=`translate(${(1-clamp(q,0,1.1))*dx}px,${(1-clamp(q,0,1.1))*dy}px)`};
+    ent('#b1',.1,-1100,0);ent('#b2',.22,0,-900);ent('#b3',.3,900,0);ent('#b4',.38,0,1000);
+    const bb=eo((u-.5)/.35);$('#barra').style.transform=`scaleY(${bb})`;$('#barra').style.transformOrigin='50% 100%';
+    const txt='FELIZ NATAL';$('#barraTxt').textContent=txt.slice(0,Math.round(clamp((u-.85)/.5)*txt.length));
+    const big=(id,t0,dx)=>{const q=back((u-t0)/.3,1.6);const el=$(id);el.style.opacity=u>t0?1:0;el.style.transform=`translateX(${(1-clamp(q,0,1.2))*dx}px) skewX(${(1-clamp((u-t0)/.3))*-20}deg)`;el.style.filter=u-t0<.15?'blur(6px)':'none'};
+    big('#g2',.6,-900);big('#g5',.72,900);
+    const lab='25.12 · RETANGULAR';$('#l25').textContent=lab.slice(0,Math.round(clamp((u-1.1)/.45)*lab.length))+(u>1.1&&u<2.2&&Math.floor(u*4)%2?'_':'');
+    ent('#lin1',1.3,-1000,0);ent('#lin2',1.42,-1000,0);
+    Q3.forEach((q,k)=>{const s=back((u-.9-k*.08)/.25,2.5);q.style.transform=`scale(${clamp(s,0,1.4)})`;q.style.opacity=u>.9+k*.08?1:0});
+    if(Math.abs(t-7.3)<.12){$('#lin2').style.transform+=' scale(1.04)'}
+  }
+  if(cena===3){ const u=t-9;
+    N31[0].set(u/.42,(1-eo(u/.42))*140); N31[1].set((u-.3)/.35,(1-eo((u-.3)/.35))*140);
+    adesivo($('#ad2'),600,960,-7,u-.7,t);
+    tagEntra($('#t4a'),T4A,u-1.0); pop($('#t4b'),u-1.3,-5);
+    fogos(t); if(u>1.4)confete(t,10.4);
+  }
+  if(cena===4){ LETRAS.forEach((L,k)=>letraPos(L,k,t)); pontoPos(t);
+    if(t>15&&t<15.45){const k=(t-15)/.45;fx.strokeStyle=`rgba(241,235,221,${1-k})`;fx.lineWidth=8;fx.beginPath();fx.arc(pontoTela.x,pontoTela.y+10,30+k*260,0,6.29);fx.stroke()}
+    const frase='Feliz Natal & feliz 2027';const nf=Math.round(clamp((t-15.4)/.65)*frase.length);$('#fraseFim').textContent=frase.slice(0,nf)+(t>15.4&&t<16.4&&Math.floor(t*4)%2?'|':'');
+    $('#arroba').style.opacity=eo((t-16.05)/.35)*.9;
+    const lp=1+.02*pulso(t); $('#logo').style.transform=t>15.4?`scale(${lp})`:'none'; $('#logo').style.transformOrigin='540px 880px';
+  }
+  transicoes(t); cursor(t);
+};
+Promise.all([document.fonts.ready,...[...document.images].map(im=>im.decode().catch(()=>{}))]).then(()=>{window.render(0);document.body.dataset.ok=1});
+</script></body></html>

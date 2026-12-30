@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@600&family=Martian+Mono:wght@500&display=swap">
+<style>
+/* Capa do Reels v6 — 1080 × 1920, no estilo da v6 (fundo do astronauta nas faixas de luz).
+   O que importa fica na faixa central de 1080 × 1350 (y 285 a 1635), a parte que aparece na grade. */
+html, body { margin: 0; }
+#c { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #050508; font-family: Archivo, sans-serif; color: #fff; }
+.a { position: absolute; }
+.bg { inset: -40px; background: url(img5/bg/v3/f0120.jpg) 60% 50%/cover; filter: brightness(.5) saturate(1.2); transform: scale(1.06); }
+.escurece { inset: 0; background: linear-gradient(180deg, rgba(5,5,8,.92) 0%, rgba(5,5,8,.55) 32%, rgba(5,5,8,.15) 55%, rgba(5,5,8,.55) 80%, rgba(5,5,8,.95) 100%); }
+.grain { inset: 0; opacity: .12; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.vinheta { inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.5) 100%); }
+.head { font-weight: 800; letter-spacing: -.03em; line-height: .98; text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+.mao { font-family: Caveat, cursive; font-weight: 600; color: #ff4a66; }
+.mono { font: 500 24px "Martian Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.recorte { filter: drop-shadow(0 26px 30px rgba(0,0,0,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
+.stamp { font-weight: 900; font-stretch: 112%; color: #cc2744; border: 8px solid #cc2744; border-radius: 14px; padding: 2px 20px; background: #efefed; }
+.logo { font-weight: 800; font-size: 46px; font-stretch: 125%; letter-spacing: -.01em; }
+.logo i { display: inline-block; width: 10px; height: 10px; background: #cc2744; margin: 0 4px; }
+.sol { border-radius: 50%; background: radial-gradient(circle, rgba(242,228,140,.95) 0%, rgba(242,228,140,.85) 55%, rgba(242,228,140,0) 72%); }
+</style>
+<div id="c">
+  <div class="a bg"></div><div class="a escurece"></div>
+  <div class="a logo" style="left:80px;top:330px">LU<i></i>RICOS</div>
+  <div class="a mono" style="right:80px;top:346px;color:#bbb">História</div>
+  <div class="a head" style="left:80px;top:420px;width:940px;font-size:88px">Por que tem um<br><span class="mao" style="font-size:128px;line-height:.95">cachorro de desenho</span><br>em relógio de astronauta?</div>
+  <div class="a sol" style="left:260px;top:930px;width:640px;height:640px"></div>
+  <img class="a recorte" src="img/broche-nasa.png" style="left:90px;top:1110px;height:400px;transform:rotate(-8deg)">
+  <img class="a recorte" src="../ref/omega.png" style="left:470px;top:925px;height:690px;transform:rotate(4deg)">
+  <div class="a stamp" style="left:84px;top:1520px;font-size:44px;transform:rotate(-5deg)">PRÊMIO DA NASA</div>
+  <div class="a grain"></div><div class="a vinheta"></div>
+</div>

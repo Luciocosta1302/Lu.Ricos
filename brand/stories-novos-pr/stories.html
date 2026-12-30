@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@500&display=block">
+<style>
+/* Sequência de stories dos novos Pablo Raez (LU.RICOS). ?s=1..6&t=segundos. Stories 1 e 4 são camadas
+   transparentes por cima dos vídeos do dono; 2, 3, 5 e 6 são imagens prontas.
+   Áreas livres para figurinhas: link (y 1430–1600) e enquete (y 1300–1560). Sem preço, sem urgência falsa. */
+:root { --ink:#1b1b1c; --red:#cc2744; --papel:#efefed; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:transparent; font-family:Archivo,sans-serif; }
+#s { position:relative; width:1080px; height:1920px; }
+.el { position:absolute; left:0; right:0; text-align:center; opacity:0; }
+.sh { text-shadow:0 4px 26px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.45); }
+.titulo { color:#fff; font-weight:900; font-stretch:115%; font-size:96px; line-height:.95; letter-spacing:-.02em; text-transform:uppercase; }
+.pill { display:inline-block; font:500 32px "Martian Mono",monospace; letter-spacing:.08em; text-transform:uppercase; padding:16px 30px; border-radius:999px; }
+.p-red { background:var(--red); color:#fff; } .p-ink { background:var(--ink); color:#f1f0ec; } .p-cl { background:#f6f5f1; color:var(--ink); }
+.marca { font-weight:900; font-stretch:125%; font-size:64px; color:#fff; } .marca i { display:inline-block; width:14px; height:14px; background:var(--red); margin:0 6px; }
+.marca.ink { color:var(--ink); }
+.foto { position:absolute; background:#fff; padding:12px; box-shadow:0 22px 40px rgba(0,0,0,.22); } .foto img { display:block; width:100%; height:100%; object-fit:cover; }
+.num { position:absolute; width:84px; height:84px; border-radius:50%; background:var(--red); color:#fff; font:900 52px/84px Archivo; text-align:center; box-shadow:0 8px 20px rgba(0,0,0,.25); }
+.fundo { position:absolute; inset:0; background:var(--papel) url(../animacao-snoopy/ref/papel.jpg) center/cover; }
+.grad { position:absolute; left:0; right:0; height:620px; }
+</style>
+<div id="s"></div>
+<script>
+const q = new URLSearchParams(location.search), S = q.get('s') || '1';
+const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+const back = t => { t = Math.min(1, Math.max(0, t)); const c = 1.8; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const marca = (cls = '') => `<span class="marca ${cls}">LU<i></i>RICOS</span>`;
+const topo = `<div class="grad" style="top:0;background:linear-gradient(rgba(0,0,0,.55),transparent)"></div>`;
+const base = `<div class="grad" style="bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.6))"></div>`;
+/* cada item: [html, top, entra, sai, efeito] */
+const H = {
+  '1': { fixo: topo + base, itens: [
+    [`<span class="pill p-red">📦 Chegou hoje</span>`, 250, .1, 99, 'pop'],
+    [`<div class="titulo sh">3 novos<br>Pablo Raez</div>`, 340, .35, 99, 'sobe'],
+    [`<span class="pill p-cl">Retangular</span>`, 1380, .8, 2.0, 'pop'],
+    [`<span class="pill p-cl">Serrilhado</span>`, 1380, 2.0, 3.4, 'pop'],
+    [`<span class="pill p-cl">Prata</span>`, 1380, 3.4, 5.0, 'pop'],
+    [`<span class="pill p-red">Fotos reais no site</span>`, 1380, 5.0, 99, 'pop'],
+    [marca(), 1500, 5.2, 99, 'sobe'] ] },
+  '2': { estatico: 'base/retangular.jpg', fixo: topo + base, itens: [
+    [`<span class="pill p-red">Novo · 1 de 3</span>`, 250, 0, 99],
+    [`<div class="titulo sh">Pablo Raez<br>Retangular</div>`, 340, 0, 99],
+    [`<span class="pill p-ink">algarismos romanos</span>`, 1180, 0, 99],
+    [`<span class="pill p-ink">ponteiros azuis · coroa com pedra azul</span>`, 1270, 0, 99],
+    [marca(), 1660, 0, 99] ] },
+  '3': { estatico: 'base/serrilhado.jpg', fixo: topo + base, itens: [
+    [`<span class="pill p-red">Novo · 2 de 3</span>`, 250, 0, 99],
+    [`<div class="titulo sh">Pablo Raez<br>Serrilhado</div>`, 340, 0, 99],
+    [`<span class="pill p-ink">luneta serrilhada · data às 3h</span>`, 1180, 0, 99],
+    [`<span class="pill p-ink">pulseira de aço com elos</span>`, 1270, 0, 99],
+    [marca(), 1660, 0, 99] ] },
+  '4': { fixo: topo + base, itens: [
+    [`<span class="pill p-red">Novo · 3 de 3</span>`, 250, .1, 99, 'pop'],
+    [`<div class="titulo sh">Pablo Raez<br>Prata</div>`, 340, .3, 99, 'sobe'],
+    [`<span class="pill p-ink">dia da semana + data</span>`, 1180, 1.0, 99, 'pop'],
+    [`<span class="pill p-ink">aço · pulseira integrada</span>`, 1270, 2.2, 99, 'pop'],
+    [marca(), 1660, 3.2, 99, 'sobe'] ] },
+  '5': { fundo: 1, itens: [
+    [`<span class="pill p-ink">Enquete</span>`, 250, 0, 99],
+    [`<div class="titulo" style="color:#1b1b1c;font-size:104px">Qual é a<br><span style="background:#cc2744;color:#fff;padding:0 16px">sua cara?</span></div>`, 330, 0, 99],
+    [`<div style="position:relative;height:560px">
+       ${[['m1.jpg', 70, -4], ['m2.jpg', 390, 2], ['m3.jpg', 710, -2]].map(([f, x, r], i) => `<div class="foto" style="left:${x}px;top:0;width:300px;height:400px;transform:rotate(${r}deg)"><img src="base/${f}"></div><div class="num" style="left:${x + 108}px;top:420px">${i + 1}</div>`).join('')}</div>`, 640, 0, 99],
+    [`<div class="pill" style="font-size:26px;color:#6b6b66">↓ figurinha de enquete aqui ↓</div>`, 1250, 0, 99, 'guia'],
+    [marca('ink'), 1660, 0, 99] ] },
+  '6': { fundo: 1, itens: [
+    [`<span class="pill p-red">🎬 Vídeo novo no perfil</span>`, 250, 0, 99],
+    [`<div class="foto" style="left:250px;top:0;width:580px;height:1031px;transform:rotate(-2deg)"><img src="base/capa.jpg"></div>`, 360, 0, 99],
+    [`<div class="titulo" style="color:#1b1b1c;font-size:58px">Toca no perfil pra assistir 👀</div>`, 1440, 0, 99],
+    [marca('ink'), 1660, 0, 99] ] },
+};
+const cfg = H[S], el = document.getElementById('s');
+el.innerHTML = (cfg.fundo ? '<div class="fundo"></div>' : '') + (cfg.estatico ? `<img src="${cfg.estatico}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : '') + (cfg.fixo || '') +
+  cfg.itens.map(([h, top], i) => `<div class="el" id="i${i}" style="top:${top}px">${h}</div>`).join('');
+window.quadro = t => cfg.itens.forEach(([h, top, a, b, fx], i) => {
+  const d = document.getElementById('i' + i), k = t - a;
+  if (fx === 'guia') { d.style.opacity = q.get('guia') ? 1 : 0; return; }
+  if (!fx) { d.style.opacity = 1; d.style.transform = ''; return; }
+  if (k < 0 || t > b + .15) { d.style.opacity = 0; return; }
+  d.style.opacity = Math.min(1, k / .12) * (t > b ? 1 - (t - b) / .15 : 1);
+  d.style.transform = fx === 'pop' ? `scale(${.4 + .6 * back(k / .3)})` : `translateY(${50 * (1 - ease(k / .4))}px)`;
+});
+quadro(+(q.get('t') || 99));
+</script>

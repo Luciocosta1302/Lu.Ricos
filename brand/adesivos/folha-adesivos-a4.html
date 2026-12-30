@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adesivos LU.RICOS — folha A4</title>
+<style>
+/* Folha A4 para papel adesivo, fundo preto (para sacolas pretas).
+   Medidas em milímetros: imprima em "Tamanho real / 100%", sem "ajustar à página".
+   Linha fina cinza = linha de corte. */
+@page { size: A4; margin: 0; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.folha { width: 210mm; height: 297mm; background: #111214; box-sizing: border-box; padding: 9mm 8mm; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.linha { display: flex; justify-content: space-evenly; align-items: center; }
+.ad { position: relative; flex: none; overflow: hidden; outline: .25mm solid #4a4b50; background: #111214; }
+.ad img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.circ { border-radius: 50%; }
+.ret { border-radius: 2.5mm; }
+.ret img { object-fit: contain; padding: 0 4mm; box-sizing: border-box; }
+.c40 { width: 40mm; height: 40mm; } .c35 { width: 35mm; height: 35mm; }
+.q30 { width: 30mm; height: 30mm; } .r50 { width: 50mm; height: 22mm; }
+.zoom img { transform: scale(1.28); }
+.nome img { transform: scale(1.12); }
+.rodape { text-align: center; font: 7pt/1 Helvetica, Arial, sans-serif; letter-spacing: .12em; color: #55565b; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="folha">
+  <div class="linha">
+    <div class="ad circ c40"><img src="../avatar-lu-ricos-mostrador.png" alt=""></div>
+    <div class="ad circ c40 nome"><img src="../C-nome-1x1.png" alt=""></div>
+    <div class="ad circ c40"><img src="../avatar-lu-ricos-mostrador.png" alt=""></div>
+    <div class="ad circ c40 nome"><img src="../C-nome-1x1.png" alt=""></div>
+  </div>
+  <div class="linha">
+    <div class="ad ret r50"><img src="../logo-lu-ricos-claro.png" alt=""></div>
+    <div class="ad ret r50"><img src="../serifa/nome-claro-com-cidade.png" alt=""></div>
+    <div class="ad ret r50"><img src="../logo-lu-ricos-claro.png" alt=""></div>
+  </div>
+  <div class="linha">
+    <div class="ad ret q30 zoom"><img src="../avatar-lu-ricos.png" alt=""></div>
+    <div class="ad ret q30 zoom"><img src="../simbolos/perfil-etiqueta.png" alt=""></div>
+    <div class="ad ret q30 zoom"><img src="../serifa/perfil-lr.png" alt=""></div>
+    <div class="ad ret q30 zoom"><img src="../simbolos/perfil-monograma.png" alt=""></div>
+    <div class="ad ret q30 zoom"><img src="../avatar-lu-ricos.png" alt=""></div>
+  </div>
+  <div class="linha">
+    <div class="ad circ c35 nome"><img src="../C-nome-1x1.png" alt=""></div>
+    <div class="ad circ c35"><img src="../avatar-lu-ricos-mostrador.png" alt=""></div>
+    <div class="ad circ c35 nome"><img src="../C-nome-1x1.png" alt=""></div>
+    <div class="ad circ c35"><img src="../avatar-lu-ricos-mostrador.png" alt=""></div>
+  </div>
+  <div class="linha">
+    <div class="ad ret r50"><img src="../serifa/nome-claro-com-cidade.png" alt=""></div>
+    <div class="ad ret r50"><img src="../logo-lu-ricos-claro.png" alt=""></div>
+    <div class="ad ret r50"><img src="../serifa/nome-claro-com-cidade.png" alt=""></div>
+  </div>
+  <div class="linha">
+    <div class="ad ret q30 zoom"><img src="../serifa/perfil-lr.png" alt=""></div>
+    <div class="ad ret q30 zoom"><img src="../avatar-lu-ricos.png" alt=""></div>
+    <div class="ad ret q30 zoom"><img src="../simbolos/perfil-monograma.png" alt=""></div>
+    <div class="ad ret q30 zoom"><img src="../simbolos/perfil-etiqueta.png" alt=""></div>
+    <div class="ad ret q30 zoom"><img src="../serifa/perfil-lr.png" alt=""></div>
+  </div>
+  <div class="linha">
+    <div class="ad circ c40 nome"><img src="../C-nome-1x1.png" alt=""></div>
+    <div class="ad circ c40"><img src="../avatar-lu-ricos-mostrador.png" alt=""></div>
+    <div class="ad circ c40 nome"><img src="../C-nome-1x1.png" alt=""></div>
+    <div class="ad circ c40"><img src="../avatar-lu-ricos-mostrador.png" alt=""></div>
+  </div>
+  <p class="rodape">LU.RICOS · adesivos 3 a 5 cm · imprimir em tamanho real (100%) · cortar na linha cinza</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Martian+Mono:wght@400;500&family=Caveat:wght@600;700&family=Special+Elite&display=block">
+<style>
+/* Teste v3 a partir do Pinterest do dono (11/12/2026). ?s=1 capa em pôster de cinema · ?s=2 colagem (scrapbook) */
+html,body { margin:0; width:1080px; height:1350px; overflow:hidden; }
+#s { position:relative; width:1080px; height:1350px; overflow:hidden; font-family:Archivo,sans-serif; }
+.a { position:absolute; }
+.mono { font:400 22px "Martian Mono",monospace; letter-spacing:.14em; text-transform:uppercase; }
+.cond { font-family:Archivo; font-stretch:62%; font-weight:900; line-height:.84; letter-spacing:-.01em; text-transform:uppercase; }
+.mao { font-family:Caveat,cursive; font-weight:700; color:#c8102e; }
+.grao::after { content:""; position:absolute; inset:0; z-index:60; pointer-events:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .33 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode:multiply; }
+.escuro.grao::after { background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode:screen; }
+/* colagem */
+.polaroid { position:absolute; background:#fbfaf6; padding:22px 22px 90px; box-shadow:0 18px 30px rgba(40,30,20,.25), 0 2px 4px rgba(40,30,20,.2); }
+.polaroid img { display:block; width:100%; height:100%; object-fit:cover; }
+.fita { position:absolute; height:54px; background:rgba(236,226,200,.72); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+.corte { display:inline-block; padding:4px 14px 8px; margin:0 3px; box-shadow:2px 3px 6px rgba(0,0,0,.22); }
+.recorte { position:absolute; filter:drop-shadow(3px 5px 6px rgba(0,0,0,.25)); }
+</style>
+<div id="s" class="grao"></div>
+<script>
+const S = +(new URLSearchParams(location.search).get('s') || 1), C = '../recortes-png/', R = '../../assets/img/relogios/';
+const s = document.getElementById('s');
+const T = {
+// 1 · CAPA EM PÔSTER DE CINEMA: preto e vermelho, contraluz, meio-tom, créditos
+1: () => { s.className = 'grao escuro'; s.style.background = '#070708'; return `
+  <div class="a" style="left:-100px;top:260px;width:1280px;height:900px;background:radial-gradient(ellipse at 50% 45%, #b3122e 0%, #6d0a1c 35%, transparent 68%)"></div>
+  <div class="a" style="inset:0;background-image:radial-gradient(circle, rgba(0,0,0,.55) 2.2px, transparent 2.6px);background-size:11px 11px;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse at 50% 48%, transparent 25%, #000 70%);mask-image:radial-gradient(ellipse at 50% 48%, transparent 25%, #000 70%)"></div>
+  <div class="a mono" style="left:0;right:0;top:76px;text-align:center;font-size:20px;color:#e9e2d4;letter-spacing:.5em">Lu.Ricos apresenta</div>
+  <div class="a" style="left:0;right:0;top:128px;text-align:center;font:italic 500 44px 'Bodoni Moda';color:#e9e2d4">Uma história sobre tempo.</div>
+  <img class="a" src="${C}romano.png" style="left:190px;top:300px;width:700px;filter:contrast(1.15) brightness(.95) drop-shadow(0 0 60px rgba(204,39,68,.55)) drop-shadow(0 40px 40px rgba(0,0,0,.8))">
+  <div class="a cond" style="left:0;right:0;top:905px;text-align:center;white-space:nowrap;font-size:205px;color:#e01a3c;text-shadow:0 10px 40px rgba(0,0,0,.6)">O presente</div>
+  <div class="a" style="left:0;right:0;top:1105px;text-align:center;font:700 34px Archivo;font-stretch:100%;letter-spacing:.42em;color:#e9e2d4">25 · DEZEMBRO</div>
+  <div class="a" style="left:0;right:0;top:1150px;text-align:center;font:400 22px 'Martian Mono';letter-spacing:.3em;color:#e9e2d4;opacity:.8">EM MARABÁ · ARRASTA →</div>
+  <div class="a" style="left:110px;right:110px;bottom:62px;text-align:center;font:500 15px/1.5 Archivo;font-stretch:62%;letter-spacing:.06em;color:#e9e2d4;opacity:.6;text-transform:uppercase">
+    Lu.Ricos apresenta um presente de Natal &nbsp;<b>Pablo Raez</b>&nbsp; Romano · Retangular · Esmeralda · Serrilhado &nbsp;<b>Technos</b>&nbsp; Riviera
+    &nbsp; Entrega em Marabá em até 2 dias úteis &nbsp; Pix ou cartão com opção de parcelar &nbsp; Fotos reais de cada peça &nbsp; @lu.ricos</div>`; },
+
+// 2 · PRO NAMORADO EM COLAGEM: polaroid, fita, letras recortadas, caneta vermelha, ingresso
+2: () => { s.style.background = `linear-gradient(rgba(120,100,70,.06) 1px, transparent 1px) 0 0/100% 46px, #f1ebdd`; return `
+  <div class="a mono" style="left:80px;top:70px;font-size:20px;color:#2b2620">Guia de presente · 03 / 07</div>
+  <div class="a" style="right:80px;top:62px;font:800 27px Archivo;font-stretch:125%;color:#2b2620">LU<i style="display:inline-block;width:8px;height:8px;background:#cc2744;margin:0 4px 3px"></i>RICOS</div>
+
+  <div class="a" style="left:70px;top:150px;transform:rotate(-3deg);font-size:96px;line-height:1">
+    <span class="corte" style="background:#111;color:#f1ebdd;font:900 96px Archivo;font-stretch:62%">PRO</span><span class="corte" style="background:#fff;color:#c8102e;font:italic 700 92px 'Bodoni Moda'">meu</span></div>
+  <div class="a" style="left:120px;top:282px;transform:rotate(2deg);z-index:5">
+    <span class="corte" style="background:#c8102e;color:#fff;font:900 118px Archivo;font-stretch:125%">AMOR</span></div>
+
+  <div class="polaroid" style="left:470px;top:300px;width:480px;height:600px;transform:rotate(4deg)"><img src="${R}retangular-real-01.jpg"></div>
+  <div class="fita" style="left:620px;top:276px;width:200px;transform:rotate(-6deg)"></div>
+  <div class="a mao" style="left:520px;top:928px;font-size:56px;color:#2b2620;transform:rotate(4deg)">Pablo Raez Retangular</div>
+
+  <div class="a mao" style="left:86px;top:470px;font-size:66px;line-height:1.02;width:380px;transform:rotate(-4deg)">o formato mais elegante que existe</div>
+  <svg class="a" style="left:300px;top:640px" width="200" height="160" viewBox="0 0 200 160"><path d="M10 20 C 60 140, 120 140, 170 90" fill="none" stroke="#c8102e" stroke-width="6" stroke-linecap="round"/><path d="M150 70 L172 88 L146 104" fill="none" stroke="#c8102e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+  <div class="a" style="left:80px;top:820px;width:360px;height:150px;background:#fffaf0;transform:rotate(-5deg);box-shadow:3px 6px 10px rgba(0,0,0,.18);border:2px dashed #c9b994;display:flex;align-items:center">
+    <div style="width:250px;padding-left:26px;font:400 22px/1.35 'Special Elite';color:#2b2620">ADMIT ONE<br>NATAL · 25.12<br><span style="color:#c8102e">válido em Marabá</span></div>
+    <div style="width:84px;height:100%;border-left:2px dashed #c9b994;display:grid;place-items:center;font:400 18px 'Special Elite';writing-mode:vertical-rl;color:#2b2620">Nº 0003</div></div>
+
+  <svg class="a" style="left:880px;top:880px" width="130" height="120" viewBox="0 0 130 120"><path d="M65 108 C 10 70, 0 35, 25 18 C 45 5, 62 22, 65 34 C 68 22, 85 5, 105 18 C 130 35, 120 70, 65 108 Z" fill="none" stroke="#c8102e" stroke-width="5" stroke-linejoin="round"/></svg>
+
+  <div class="a" style="left:80px;right:80px;top:1078px;height:2px;background:#2b2620;opacity:.2"></div>
+  <div class="a mono" style="left:80px;top:1106px;font-size:20px;color:#2b2620">Ponteiros azuis · coroa com pedra azul</div>
+  <div class="a mao" style="left:80px;top:1150px;font-size:52px;transform:rotate(-1.5deg)">comenta PRESENTE que eu te mando as fotos ♡</div>
+  <div class="a mono" style="left:80px;bottom:60px;font-size:16px;color:#2b2620;opacity:.55">Foto real da peça · entrega em Marabá em 2 dias úteis</div>`; },
+};
+s.innerHTML = T[S]();
+</script>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Ano Novo 30/12 — simpatias LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@500;700&family=Caveat:wght@600;700&display=block">
+<style>
+/* Duas piadas de Ano Novo com cena (IA a partir da foto real, mostrador conferido).
+   ?p=ondas|meta  &f=feed (1080×1350) | story (1080×1920) */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+.s{position:relative;width:1080px;overflow:hidden;font-family:Archivo,sans-serif;color:#fff;background:#0d0d12}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veu{position:absolute;left:0;right:0;top:0;background:linear-gradient(#000c 0%,#0006 55%,#0000 100%)}
+.veuB{position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(#0000,#0009)}
+.topo{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{width:420px;filter:drop-shadow(0 3px 10px #0007)}
+.kick{margin-top:30px;font-family:'Martian Mono';font-weight:700;font-size:26px;letter-spacing:.24em;text-transform:uppercase;color:#ffd36a}
+.t1{margin-top:14px;font-weight:900;font-stretch:115%;font-size:104px;line-height:.92;letter-spacing:-.015em;text-transform:uppercase;text-shadow:0 4px 30px #0008}
+.t1 b{color:#e9b53b}
+.t2{margin-top:22px;font-weight:700;font-stretch:85%;font-size:46px;line-height:1.1;text-shadow:0 2px 14px #000b;max-width:900px}
+.t2 b{color:#ffd36a}
+.peca{position:absolute;left:56px;bottom:52px;font-family:'Martian Mono',monospace;font-weight:700;font-size:22px;letter-spacing:.16em;text-transform:uppercase;background:#cc2744;padding:10px 16px}
+.ilus{position:absolute;right:40px;bottom:24px;font-family:'Martian Mono';font-size:15px;color:#fffa;letter-spacing:.08em}
+/* lista de metas escrita à mão na página do caderno */
+.lista{position:absolute;font-family:Caveat,cursive;font-weight:700;color:#1d2a4a;transform-origin:0 0}
+.lista h3{font-size:54px;line-height:1;margin-bottom:14px;color:#1d1b18}
+.lista li{list-style:none;font-size:40px;line-height:1.15;position:relative}
+.lista li.um{color:#b3122e}
+.lista li s{text-decoration-thickness:4px}
+.lista .circ{position:absolute;left:-18px;top:-6px;width:112%;height:62px;border:5px solid #b3122e;border-radius:50%;transform:rotate(-2deg)}
+</style></head>
+<body><div id="out"></div>
+<script>
+const q=new URLSearchParams(location.search),p=q.get('p')||'ondas',f=q.get('f')||'feed';
+const H=f==='feed'?1350:1920, story=f!=='feed';
+const ilus='<div class="ilus">imagem ilustrativa · relógio real da loja</div>';
+let h='';
+if(p==='ondas'){
+ h=`<div class="s" style="height:${H}px"><img class="foto" src="cenas/ondas.jpg" style="object-position:50% ${story?50:12}%">
+ <div class="veu" style="height:${story?760:640}px"></div><div class="veuB"></div>
+ <div class="topo" style="top:${story?90:44}px"><img class="logo" src="../logo-lu-ricos-branca.png" style="width:${story?520:360}px">
+  <div class="kick">simpatia de ano novo nº 1</div>
+  <div class="t1">Pular 7<br><b>ondinhas</b></div>
+  <div class="t2">Mas antes, confere se o seu relógio<br><b>também vai querer pular.</b> 🌊</div></div>
+ <div class="peca">Technos Riviera</div>${ilus}</div>`;
+}
+if(p==='meta'){
+ h=`<div class="s" style="height:${H}px"><img class="foto" src="cenas/meta.jpg" style="object-position:50% ${story?50:40}%">
+ <div class="lista" id="lista"><h3>Metas 2027</h3><ul>
+  <li class="um">1. Chegar no horário<i class="circ"></i></li>
+  <li><s>2. Academia todo dia</s></li>
+  <li>3. Juntar dinheiro</li>
+  <li>4. Responder o direct</li></ul></div>
+ ${story?'<div class="veuB" style="height:520px"></div>':'<div class="veu" style="height:300px"></div><div class="veuB" style="height:200px"></div>'}
+ <div style="position:absolute;left:56px;right:56px;${story?'bottom:250px':'top:40px'};font-weight:900;font-stretch:110%;font-size:${story?68:66}px;line-height:.95;text-transform:uppercase;text-shadow:0 3px 20px #000c">Meta nº 1 de 2027:<br><span style="color:#e9b53b">começa pelo pulso.</span></div>
+ ${story?'<img class="logo" src="../logo-lu-ricos-branca.png" style="position:absolute;left:50%;transform:translateX(-50%);top:110px;width:420px">':''}
+ <div class="peca">Pablo Raez Retangular</div>${ilus}</div>`;
+}
+document.getElementById('out').innerHTML=h;
+// posição da lista: ajustada à página do caderno da cena (POS vem da url ou padrão)
+const L=document.getElementById('lista');
+if(L){const pos=(q.get('pos')||'62,560,4,1').split(',').map(Number);L.style.left=pos[0]+'px';L.style.top=(pos[1]-(story?0:228))+'px';L.style.transform=`rotate(${pos[2]}deg) scale(${pos[3]})`}
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>

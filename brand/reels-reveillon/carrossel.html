@@ -1,0 +1,72 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Carrossel Réveillon — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Martian+Mono:wght@700&display=block">
+<style>
+/* Carrossel 4:5 (1080×1350) na linguagem do Reels de Réveillon: pôster da cor + polaroide do look + polaroide da foto real + tags.
+   ?s=1 capa · 2–5 cores · 6 fecho com fotos reais. Nenhuma imagem nova: usa pôsteres, cenas e fotos já feitas. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden}
+.creme{background:#f1ebdd repeating-linear-gradient(90deg,rgba(120,90,40,.035) 0 2px,transparent 2px 5px)}
+.navy{background:radial-gradient(circle,rgba(255,255,255,.08) 2.6px,transparent 3.2px) 0 0/13px 13px,#14203a}
+.amarela{background:radial-gradient(circle,rgba(150,100,0,.16) 2.6px,transparent 3.2px) 0 0/13px 13px,repeating-linear-gradient(0deg,#f2c230 0 150px,#f1ebdd 150px 300px)}
+.vermelho{background:radial-gradient(circle,rgba(110,10,25,.45) 2.6px,transparent 3.2px) 0 0/13px 13px,#cc2744}
+.cinza{background:#e6e5e2}
+.abs{position:absolute}
+.tit{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;line-height:.86;text-transform:uppercase;white-space:nowrap}
+.tag{position:absolute;background:#f2c230;color:#8e1428;font-family:Archivo,sans-serif;font-weight:900;font-stretch:82%;line-height:.92;padding:14px 26px 9px;text-transform:uppercase;white-space:nowrap;
+  box-shadow:7px 9px 0 rgba(0,0,0,.28);clip-path:polygon(0 5%,6% 0,40% 4%,70% 0,100% 3%,98% 50%,100% 96%,60% 100%,30% 96%,0 100%,2% 50%)}
+.tag.vm{background:#cc2744;color:#f1ebdd}.tag.cr{background:#f1ebdd;color:#1d1b18}
+.poster{position:absolute;background:#fff;padding:10px;box-shadow:0 26px 50px rgba(0,0,0,.4)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.pol{position:absolute;background:#fbf8f1;padding:12px 12px 56px;box-shadow:0 22px 44px rgba(0,0,0,.4)}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol p{position:absolute;left:14px;right:14px;bottom:16px;font-family:'Martian Mono';font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:#1d1b18}
+.pol .fita{position:absolute;left:50%;top:-20px;width:130px;height:40px;margin-left:-65px;background:rgba(238,230,205,.85);transform:rotate(-3deg)}
+.pol em{position:absolute;right:-10px;top:-14px;font-style:normal;font-family:'Martian Mono';font-weight:700;font-size:14px;letter-spacing:.1em;background:#cc2744;color:#fff;padding:6px 10px;transform:rotate(4deg)}
+.mono{font-family:'Martian Mono',monospace;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.pag{position:absolute;right:40px;top:40px;font-family:'Martian Mono';font-weight:700;font-size:20px;letter-spacing:.2em}
+.ilus{position:absolute;left:40px;bottom:22px;font-family:'Martian Mono';font-size:13px;letter-spacing:.08em;opacity:.75}
+.dot{position:absolute;width:56px;height:56px;border-radius:50%;border:5px solid #1d1b18}
+.grao{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.2;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 1 -.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+</style></head><body>
+<svg width="0" height="0"><defs><filter id="pincel" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26"/></filter></defs></svg>
+<div id="out"></div>
+<script>
+const s=+(new URLSearchParams(location.search).get('s')||1);
+const C=[
+ {cls:'navy',pal:'Branco',sig:'= Paz',tc:'#f1ebdd',sh:'#0a1222',post:'branco',img:'branco-prata',foto:'prata-real-02',nome:'Pablo Raez Prata',frase:'O clássico<br>que nunca erra',fs:'',il:'#f1ebdd'},
+ {cls:'amarela',pal:'Amarelo',sig:'= Dinheiro',tc:'#cc2744',sh:'#8e1428',post:'amarelo',img:'amarelo-riviera',foto:'riviera-02',nome:'Technos Riviera',frase:'Mostrador azul,<br>luneta dourada',fs:'vm',il:'#1d1b18'},
+ {cls:'vermelho',pal:'Vermelho',sig:'= Amor',tc:'#f1ebdd',sh:'#5e0c1a',post:'vermelho',img:'vermelho-minibelle',foto:'sg-mini-belle-gold-02',nome:'Mini Belle Gold',frase:'Pequeno, dourado,<br>completa sem pesar',fs:'cr',il:'#f1ebdd'},
+ {cls:'cinza',pal:'Preto',sig:'= Ousadia',tc:'#1d1b18',sh:'#cc2744',post:'preto',img:'preto-houston',foto:'sg-houston-02',nome:'Saint Germain Houston',frase:'Pra quem não liga<br>pra tradição 😎',fs:'vm',il:'#1d1b18'}];
+const n31=`<svg class="abs" width="1080" height="1350" style="left:0;top:0">
+ <g transform="translate(30,420) scale(.8) skewX(-12)"><path d="M200 230 C300 90 650 100 630 300 C620 430 490 470 380 480 C570 480 710 570 690 710 C670 910 300 940 170 790" fill="none" stroke="#8e1428" stroke-width="190" stroke-linecap="round" filter="url(#pincel)" transform="translate(26,26)"/><path d="M200 230 C300 90 650 100 630 300 C620 430 490 470 380 480 C570 480 710 570 690 710 C670 910 300 940 170 790" fill="none" stroke="#cc2744" stroke-width="190" stroke-linecap="round" filter="url(#pincel)"/></g>
+ <g transform="translate(470,400) scale(.8) skewX(-12)"><path d="M300 300 L540 120 L540 900" fill="none" stroke="#8e1428" stroke-width="190" stroke-linecap="round" filter="url(#pincel)" transform="translate(26,26)"/><path d="M300 300 L540 120 L540 900" fill="none" stroke="#cc2744" stroke-width="190" stroke-linecap="round" filter="url(#pincel)"/></g></svg>`;
+let h='';
+if(s===1)h=`<div class="s creme">${n31}
+ ${['branco','amarelo','vermelho','preto'].map((p,i)=>`<div class="poster" style="left:${50+i*230}px;top:${[560,520,520,560][i]}px;width:300px;height:533px;transform:rotate(${[-12,-4,5,12][i]}deg)"><img src="posters/${p}.jpg"></div>`).join('')}
+ <div class="tag" style="left:50px;top:70px;font-size:74px;transform:rotate(-4deg)">Qual relógio</div>
+ <div class="tag vm" style="left:740px;top:56px;font-size:48px;transform:rotate(6deg)">Réveillon<br>2027</div>
+ <div class="tit abs" style="left:0;right:0;top:200px;text-align:center;font-size:138px;color:#1d1b18">combina com</div>
+ <div class="tit abs" style="left:0;right:0;top:318px;text-align:center;font-size:156px;color:#cc2744;text-shadow:8px 8px 0 #8e1428">a sua cor?</div>
+ <div class="mono abs" style="right:44px;bottom:44px;font-size:22px;color:#1d1b18">arrasta →</div>
+ <img class="abs" src="../logo-lu-ricos-grafite.png" style="left:44px;bottom:40px;width:240px"><div class="grao"></div></div>`;
+if(s>=2&&s<=5){const c=C[s-2];h=`<div class="s ${c.cls}">
+ <div class="tit abs" style="left:46px;top:50px;font-size:170px;color:${c.tc};text-shadow:8px 8px 0 ${c.sh}">${c.pal}</div>
+ <div class="tag" style="left:50px;top:220px;font-size:62px;transform:rotate(-4deg);z-index:3">${c.sig}</div>
+ <div class="pag" style="color:${c.il}">${s}/6</div>
+ <div class="poster" style="left:46px;top:300px;width:540px;height:960px;transform:rotate(-3deg)"><img src="posters/${c.post}.jpg"></div>
+ <div class="pol" style="left:640px;top:250px;width:380px;height:470px;transform:rotate(4deg)"><img src="cenas/${c.img}.jpg"><p>o look</p><i class="fita"></i></div>
+ <div class="pol" style="left:650px;top:770px;width:380px;height:420px;transform:rotate(-3deg)"><img src="fotos/${c.foto}.jpg"><p>${c.nome}</p><i class="fita"></i><em>foto real</em></div>
+ <div class="tag ${c.fs}" style="left:600px;top:1215px;font-size:40px;transform:rotate(-2deg)">${c.frase}</div>
+ <div class="ilus" style="color:${c.il}">imagem ilustrativa · relógio real da loja</div><div class="grao"></div></div>`}
+if(s===6)h=`<div class="s vermelho">
+ <div class="abs" style="left:60px;right:60px;top:90px;text-align:center;font-family:Archivo;font-weight:900;font-stretch:90%;font-size:100px;line-height:.98;color:#f1ebdd">Qual vai ser<br>a sua cor<br>em <span style="color:#f2c230">2027?</span></div>
+ ${C.map((c,i)=>`<div class="pol" style="left:${40+i*253}px;top:520px;width:235px;height:310px;transform:rotate(${[-6,4,-3,6][i]}deg)"><img src="fotos/${c.foto}.jpg"><p>${c.pal}</p><i class="fita"></i></div>`).join('')}
+ ${['#f1ebdd','#f2c230','#cc2744','#1d1b18'].map((cor,i)=>`<div class="dot" style="left:${130+i*253}px;top:930px;background:${cor};border-color:#f1ebdd"></div>`).join('')}
+ <div class="tag" style="left:50%;top:1050px;font-size:66px;transform:translateX(-50%) rotate(-3deg)">Comenta a sua cor 👇</div>
+ <div class="mono abs" style="left:0;right:0;top:1190px;text-align:center;font-size:24px;color:#f1ebdd">chama no direct · @lu.ricos · Marabá</div>
+ <img class="abs" src="logo-lu-ricos-branca.png" style="left:50%;transform:translateX(-50%);top:1250px;width:250px"><div class="grao"></div></div>`;
+document.getElementById('out').innerHTML=h;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>

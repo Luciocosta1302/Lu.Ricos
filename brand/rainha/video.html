@@ -1,0 +1,456 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@600&family=Martian+Mono:wght@500&display=swap">
+<style>
+/* "Por que tem um cachorro de desenho em relógio de astronauta?" — LU.RICOS, versão 5: estilos variados (TV retrô, fundo cinematográfico, glitch, colagem psicodélica) e memes enviados pelo dono.
+   Base: versão 4 (regras da skill edicao-reels-retencao).
+   v4: uma camada de texto por vez (a legenda some quando entra título/número), cada palavra forte ganha imagem,
+   7 emojis só nos picos, ~60 s (sem a Apollo 10 e a lista de marcas narrada), fim com flash que emenda no começo.
+   Base da v3:
+   Em cima da v2: abertura relâmpago (1,1 s), legendas palavra por palavra, tranco de câmera em cada corte e batida,
+   emojis, barra de progresso, flash e zoom nas transições, narração a 1,25x.
+   1080 × 1920, 30 fps. Cada elemento entra no momento exato da palavra falada (tempos da ElevenLabs).
+   window.render(t) desenha o quadro; window.SFX lista os efeitos sonoros que o sfx.py sintetiza. */
+:root { --ink: #1b1b1c; --red: #cc2744; --yellow: #f2e48c; --sage: #a9c7b4; }
+html, body { margin: 0; }
+#v { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #efefed url(../animacao-snoopy/ref/papel.jpg) center/cover; font-family: Archivo, sans-serif; color: var(--ink); }
+.a { position: absolute; }
+.cena { position: absolute; inset: 0; opacity: 0; z-index: 1; }
+.el { position: absolute; transform-origin: 50% 50%; }
+.grain { inset: 0; z-index: 90; opacity: .07; mix-blend-mode: multiply; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .4  0 0 0 0 .4  0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.recorte { filter: drop-shadow(0 20px 24px rgba(0,0,0,.18)) drop-shadow(0 3px 4px rgba(0,0,0,.12)); }
+.foto { background: #fff; padding: 13px; box-shadow: 0 22px 34px rgba(0,0,0,.18), 0 3px 6px rgba(0,0,0,.12); overflow: hidden; box-sizing: border-box; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pb img { filter: grayscale(1) contrast(1.12); }
+.sol { border-radius: 50%; background: var(--yellow); }
+.head { font-weight: 800; letter-spacing: -.025em; line-height: .98; }
+.mao { font-family: Caveat, cursive; font-weight: 600; color: var(--red); line-height: .95; }
+.mono { font: 500 24px "Martian Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.out { color: transparent; -webkit-text-stroke: 5px var(--ink); font-weight: 800; letter-spacing: -.04em; line-height: .8; }
+.stamp { font-weight: 900; font-stretch: 112%; color: var(--red); border: 9px solid var(--red); border-radius: 16px; padding: 4px 26px; letter-spacing: -.01em; }
+.tag { background: var(--ink); color: #f1f0ec; padding: 10px 20px; border-radius: 999px; font: 500 22px "Martian Mono", monospace; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.legenda { left: 50%; top: 1480px; transform: translateX(-50%); z-index: 80; padding: 16px 28px; border-radius: 14px; background: rgba(60,60,62,.9); color: #fff; font: 600 40px/1.25 Archivo, sans-serif; text-align: center; max-width: 920px; width: max-content; }
+.credito { right: 64px; top: 150px; font: 500 18px "Martian Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #777; z-index: 70; }
+.w { display: inline-block; }
+#cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+.cap { position: absolute; left: 0; right: 0; top: 1470px; z-index: 85; text-align: center; transform-origin: 50% 50%; }
+.cap .box { display: inline-block; background: #111214; color: #fff; padding: 10px 28px 14px; border-radius: 20px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 70px; line-height: 1.05; font-stretch: 105%; text-transform: uppercase; letter-spacing: -.01em; box-shadow: 0 12px 26px rgba(0,0,0,.22); }
+.cap .wd { display: inline-block; margin: 0 .08em; transform-origin: 50% 80%; }
+.cap .kw { color: #ffd93b; }
+.emo { position: absolute; z-index: 84; font-family: "Noto Color Emoji", sans-serif; line-height: 1; filter: drop-shadow(0 10px 12px rgba(0,0,0,.25)); }
+#prog { position: absolute; left: 0; top: 0; height: 12px; width: 0; background: #cc2744; z-index: 95; }
+#flash { position: absolute; inset: 0; background: #fff; z-index: 92; opacity: 0; pointer-events: none; }
+#open { position: absolute; inset: 0; z-index: 60; opacity: 0; }
+#open .fr { position: absolute; inset: 0; opacity: 0; }
+</style>
+<body>
+<div id="v"></div>
+<script>
+/* ---------- tempo ---------- */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eBack = x => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+
+/* falas: duração depois de acelerar 10% e as cenas em sequência (cada fala começa LEAD s após a cena) */
+const DUR = [5.127, 6.919, 6.467, 6.02, 7.872, 8.836, 5.455, 7.103, 6.093, 2.375];
+const LEAD = .1, GAP = .12, FIM = .9, SPEED = 1.25, OPEN = 1.1;
+const INI = []; { let t = OPEN; DUR.forEach((d, i) => { INI.push(t); t += LEAD + d + (i === DUR.length - 1 ? FIM : GAP); }); window.TOTAL = t; }
+const W = w => LEAD + w / SPEED;   // tempo da palavra (do áudio original) → segundo dentro da cena
+
+/* ---------- desenhos próprios ---------- */
+const DEFS = `<svg width="0" height="0" style="position:absolute"><defs>
+  <pattern id="ret" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.7" fill="rgba(0,0,0,.28)"/></pattern>
+  <linearGradient id="aco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#a9a9a9"/><stop offset=".6" stop-color="#e6e6e6"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+</defs></svg>`;
+function cronografo() {
+  let ticks = '';
+  for (let i = 0; i < 60; i++) { const a = i * 6 * Math.PI / 180, r1 = i % 5 ? 176 : 168; ticks += `<line x1="${200 + Math.sin(a) * r1}" y1="${200 - Math.cos(a) * r1}" x2="${200 + Math.sin(a) * 182}" y2="${200 - Math.cos(a) * 182}" stroke="#eee" stroke-width="${i % 5 ? 1.2 : 2.6}"/>`; }
+  const sub = (x, y) => `<circle cx="${x}" cy="${y}" r="36" fill="#262628" stroke="#9a9a9a" stroke-width="1.5"/>`;
+  return `<svg viewBox="0 0 400 400" width="100%" height="100%"><circle cx="200" cy="200" r="198" fill="url(#aco)"/><circle cx="200" cy="200" r="186" fill="#1e1e20"/>${ticks}
+    <circle cx="200" cy="200" r="160" fill="#2b2b2d"/>${sub(200, 120)}${sub(280, 200)}${sub(200, 280)}${sub(120, 200)}
+    <g class="crono"><line x1="200" y1="228" x2="200" y2="44" stroke="#fff" stroke-width="3"/><circle cx="200" cy="200" r="7" fill="#fff"/></g></svg>`;
+}
+const lua = `<img src="img/lua.png" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.15))">`;
+const terra = `<img src="img/terra.png" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.15))">`;
+const explosao = `<svg viewBox="0 0 300 300" width="100%" height="100%"><path d="M150 0 L172 92 L262 40 L208 122 L300 150 L208 178 L262 260 L172 208 L150 300 L128 208 L38 260 L92 178 L0 150 L92 122 L38 40 L128 92 Z" fill="#f2e48c"/><circle cx="150" cy="150" r="46" fill="#fffbe6"/></svg>`;
+const energia = `<svg viewBox="0 0 200 200" width="100%" height="100%"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#1b1b1c" stroke-width="10"/><path d="M100 40 V100" stroke="#1b1b1c" stroke-width="14" stroke-linecap="round"/><path d="M62 66 A 50 50 0 1 0 138 66" fill="none" stroke="#1b1b1c" stroke-width="14" stroke-linecap="round"/><line class="corte" x1="30" y1="170" x2="170" y2="30" stroke="#cc2744" stroke-width="16" stroke-linecap="round"/></svg>`;
+const explosaoAnim = `<div style="position:relative;width:100%;height:100%">${Array.from({ length: 10 }, (_, i) => `<img class="qd" src="img/expl-${String(i).padStart(2, '0')}.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0">`).join('')}</div>`;
+const tanque = `<svg viewBox="0 0 240 160" width="100%" height="100%"><path d="M20 140 A 100 100 0 0 1 220 140" fill="#fff" stroke="#1b1b1c" stroke-width="10"/><path d="M40 140 A 80 80 0 0 1 72 82" fill="none" stroke="#cc2744" stroke-width="16"/><text x="34" y="128" font-family="Archivo" font-weight="800" font-size="26" fill="#cc2744">E</text><text x="190" y="128" font-family="Archivo" font-weight="800" font-size="26">F</text><g class="agulha"><line x1="120" y1="140" x2="120" y2="54" stroke="#1b1b1c" stroke-width="8" stroke-linecap="round"/></g><circle cx="120" cy="140" r="12" fill="#1b1b1c"/></svg>`;
+const termometro = `<svg viewBox="0 0 120 300" width="100%" height="100%"><rect x="38" y="10" width="44" height="220" rx="22" fill="#fff" stroke="#1b1b1c" stroke-width="8"/><circle cx="60" cy="250" r="38" fill="#4aa3d8" stroke="#1b1b1c" stroke-width="8"/><rect class="nivel" x="50" y="40" width="20" height="200" rx="10" fill="#4aa3d8"/></svg>`;
+const floco = `<svg viewBox="-12 -12 24 24" width="100%" height="100%"><g stroke="#7fb6d8" stroke-width="1.8" stroke-linecap="round">${[0, 60, 120].map(a => `<g transform="rotate(${a})"><line x1="0" y1="-11" x2="0" y2="11"/><path d="M-3 -8 L0 -5 L3 -8 M-3 8 L0 5 L3 8" fill="none"/></g>`).join('')}</g></svg>`;
+const calendario = `<svg viewBox="0 0 220 240" width="100%" height="100%"><rect x="8" y="20" width="204" height="210" rx="18" fill="#fff" stroke="#1b1b1c" stroke-width="8"/><path d="M8 38 A 18 18 0 0 1 26 20 H194 A 18 18 0 0 1 212 38 V80 H8 Z" fill="#cc2744"/><text x="110" y="66" text-anchor="middle" font-family="Martian Mono" font-size="30" fill="#fff">ABRIL</text><text x="110" y="196" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="120">13</text></svg>`;
+const bateria = `<svg viewBox="0 0 200 110" width="100%" height="100%"><rect x="6" y="10" width="170" height="90" rx="14" fill="#fff" stroke="#1b1b1c" stroke-width="10"/><rect x="178" y="38" width="16" height="34" rx="4" fill="#1b1b1c"/><rect class="carga" x="20" y="24" width="142" height="62" rx="6" fill="#3fbf5f"/></svg>`;
+const computador = `<svg viewBox="0 0 240 230" width="100%" height="100%"><rect x="20" y="10" width="200" height="150" rx="16" fill="#e9e6dc" stroke="#1b1b1c" stroke-width="8"/><rect x="42" y="30" width="156" height="108" rx="8" fill="#111"/><rect class="tela" x="42" y="30" width="156" height="108" rx="8" fill="#5fd38a"/><text class="txt" x="120" y="96" text-anchor="middle" font-family="Martian Mono" font-size="26" fill="#0b3">ON</text><rect x="70" y="160" width="100" height="26" fill="#d8d3c6" stroke="#1b1b1c" stroke-width="8"/><rect x="30" y="186" width="180" height="34" rx="8" fill="#e9e6dc" stroke="#1b1b1c" stroke-width="8"/></svg>`;
+const geladeira = `<svg viewBox="0 0 160 260" width="100%" height="100%"><rect x="10" y="6" width="140" height="248" rx="16" fill="#f4f8fb" stroke="#1b1b1c" stroke-width="8"/><line x1="10" y1="96" x2="150" y2="96" stroke="#1b1b1c" stroke-width="8"/><rect x="118" y="30" width="10" height="44" rx="5" fill="#1b1b1c"/><rect x="118" y="116" width="10" height="70" rx="5" fill="#1b1b1c"/><path d="M30 30 l14 14 M44 30 l-14 14" stroke="#7fb6d8" stroke-width="5"/></svg>`;
+const xis = `<svg viewBox="0 0 100 100" width="100%" height="100%" preserveAspectRatio="none"><path class="traco" d="M8 8 L92 92" stroke="#cc2744" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none"/><path class="traco" d="M92 8 L8 92" stroke="#cc2744" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none"/></svg>`;
+const I5 = '../animacao-snoopy/v2/img5/';
+/* fundo animado: sequência de quadros (dir, n quadros, fps, primeiro índice, css extra) */
+const seq = (dir, n, fps, first, css = '') => `<img class="seqimg" data-dir="${I5}bg/${dir}/" data-n="${n}" data-fps="${fps}" data-first="${first}" src="${I5}bg/${dir}/f${String(first).padStart(4, '0')}.jpg" style="width:100%;height:100%;object-fit:cover;${css}">`;
+const fundo = (src, css = '') => `<div style="width:100%;height:100%;background:url(${src}) center/cover;${css}"></div>`;
+const telaImg = (src, pos = '50% 50%') => `<img src="${src}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">`;
+const scan = `<div style="width:100%;height:100%;background:repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 2px, transparent 2px 5px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%)"></div>`;
+const preto = '<div style="width:100%;height:100%;background:#050506"></div>';
+/* rachaduras de vidro geradas: raios irregulares saindo do ponto de impacto + dois anéis */
+function racha(cx, cy) {
+  let p = '', seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 16; i++) { let a = i / 16 * Math.PI * 2 + rnd() * .3, x = cx, y = cy, d = `M${cx} ${cy}`; for (let k = 0; k < 6; k++) { const L = 60 + rnd() * 140; a += (rnd() - .5) * .5; x += Math.cos(a) * L; y += Math.sin(a) * L; d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; } p += `<path class="traco" d="${d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`; }
+  for (const R of [90, 210]) { let d = ''; for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI * 2, r = R * (.85 + rnd() * .3); d += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * r).toFixed(0)} ${(cy + Math.sin(a) * r).toFixed(0)} `; } p += `<path class="traco" d="${d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`; }
+  return `<svg viewBox="0 0 1080 1920" width="100%" height="100%" style="filter:drop-shadow(0 0 2px rgba(0,0,0,.8))"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".92">${p}</g></svg>`;
+}
+/* cacos das listras psicodélicas, para a colagem com profundidade */
+const caco = (pts, pos) => `<div style="width:100%;height:100%;background:url(img5/cidade-vidro.jpg) ${pos}/260% auto;clip-path:polygon(${pts});filter:drop-shadow(0 18px 20px rgba(0,0,0,.45))"></div>`;
+const brilho = `<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21 14 26 19 40 20 C26 21 21 26 20 40 C19 26 14 21 0 20 C14 19 19 14 20 0Z" fill="#f2e48c"/></svg>`;
+const seta = (rot = 0) => `<svg viewBox="0 0 220 140" width="100%" height="100%" style="transform:rotate(${rot}deg)"><path class="traco" d="M10 120 C 70 120 120 90 170 30" fill="none" stroke="#cc2744" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="ponta" d="M140 34 L172 26 L170 60" fill="none" stroke="#cc2744" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg>`;
+const circulo = `<svg viewBox="0 0 300 300" width="100%" height="100%"><ellipse class="traco" cx="150" cy="150" rx="135" ry="128" fill="none" stroke="#cc2744" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-8 150 150)"/></svg>`;
+const pontos = () => { let s = ''; for (let i = 0; i < 100; i++) s += `<circle class="pt" cx="${20 + (i % 10) * 40}" cy="${20 + Math.floor(i / 10) * 40}" r="13" fill="${i === 99 ? '#cc2744' : '#1b1b1c'}" opacity="0"/>`; return `<svg viewBox="0 0 400 400" width="100%" height="100%">${s}</svg>`; };
+
+/* ---------- elementos ---------- */
+const R = '../../assets/img/relogios/', K = '../recortes-png/', H = 'img/', I = '../animacao-snoopy/v2/img/', DT = '../feed-femininos/detalhes/';
+const foto = (src, pb = true, pos = '50% 50%') => `<div class="foto ${pb ? 'pb' : ''}" style="width:100%;height:100%"><img src="${src}" style="object-position:${pos}"></div>`;
+const img = src => `<img class="recorte" src="${src}" style="width:100%;height:100%;object-fit:contain">`;
+const txt = (cls, html, css = '') => `<div class="${cls}" style="${css}">${html}</div>`;
+const palavras = s => s.split(' ').map(w => `<span class="w">${w}&nbsp;</span>`).join('');
+
+/* cada cena: lista de elementos { x, y, w, h, at, out, anim, html, z, r, sfx, fn } e legendas [[tempo, texto]] */
+
+const oval = `<svg viewBox="0 0 300 380" width="100%" height="100%"><ellipse class="traco" cx="150" cy="190" rx="120" ry="165" fill="none" stroke="#b8924f" stroke-width="10" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><ellipse class="traco" cx="150" cy="190" rx="98" ry="140" fill="none" stroke="#b8924f" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`;
+const interroga = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:900 520px/1 Archivo, sans-serif;color:#cc2744;text-shadow:0 20px 60px rgba(204,39,68,.45)">?</div>`;
+const sepia = (src, pos = '50% 30%') => `<div class="foto" style="width:100%;height:100%"><img src="${src}" style="object-position:${pos};filter:sepia(.35) contrast(1.05)"></div>`;
+const logoLR = txt('head', 'LU<span style="display:inline-block;width:24px;height:24px;background:#cc2744;margin:0 8px"></span>RICOS', 'font-size:130px;font-stretch:125%;letter-spacing:-.02em;text-align:center');
+const C = [
+ /* 0 · O relógio de pulso foi inventado pra uma mulher. E, por quase cem anos, homem tinha vergonha de usar. */
+ { els: [
+   { x: 290, y: 560, w: 500, h: 500, at: 0, anim: 'grow', html: '<div class="sol" style="width:100%;height:100%"></div>', out: W(3.7), z: 1 },
+   { x: 300, y: 420, w: 480, h: 900, at: 0, anim: 'pop', html: img(K + 'sg-vintage-amber.png'), r: 4, out: W(3.7), sfx: 'pop' },
+   { x: 40, y: 380, w: 380, h: 500, at: W(2.16), anim: 'left', html: sepia(H + 'rainha-ingres.jpg', '50% 22%'), r: -7, out: W(3.7), z: 3, sfx: 'papel' },
+   { x: 0, y: 560, w: 1080, h: 420, at: W(3.8), anim: 'stamp', html: txt('head', '100<span style="font-size:130px;letter-spacing:0"> anos</span>', 'font-size:330px;letter-spacing:-.05em;color:#cc2744;text-align:center'), out: W(4.55), tit: 1, sfx: 'stamp' },
+   { x: 170, y: 420, w: 740, h: 900, at: W(4.6), anim: 'pop', html: foto(H + 'bolso.jpg', false, '50% 50%'), r: -3, sfx: 'papel' },
+   { x: 0, y: 0, w: 1080, h: 200, at: 0, html: '<div class="credito">Imagens: Saint Germain · Ingres · domínio público</div>' },
+ ]},
+ /* 1 · Em 1810, a rainha de Nápoles, irmã caçula do Napoleão, encomendou um relógio ao relojoeiro mais famoso da época: Breguet. */
+ { els: [
+   { x: 0, y: 600, w: 1080, h: 420, at: 0, anim: 'slam', html: txt('head', '1810', 'font-size:380px;letter-spacing:-.05em;text-align:center'), out: W(1.62), tit: 1, sfx: 'stamp' },
+   { x: 190, y: 330, w: 700, h: 1000, at: W(1.76), anim: 'up', html: sepia(H + 'rainha-ingres.jpg', '50% 20%'), r: -2, fn: 'aproximar', out: W(8.05), sfx: 'papel' },
+   { x: 210, y: 1150, w: 660, h: 90, at: W(2.16), anim: 'pop', html: `<div style="text-align:center">${txt('tag', 'Carolina Murat · rainha de Nápoles', 'display:inline-block')}</div>`, out: W(8.05), z: 4 },
+   { x: 690, y: 300, w: 330, h: 470, at: W(3.813), anim: 'right', html: sepia(H + 'napoleao.jpg', '50% 25%'), r: 7, out: W(8.05), z: 5, sfx: 'papel' },
+   { x: 700, y: 760, w: 320, h: 80, at: W(3.9), anim: 'pop', html: txt('tag', 'o irmão', 'display:inline-block'), out: W(8.05), z: 6 },
+   { x: 240, y: 380, w: 600, h: 800, at: W(8.12), anim: 'stamp', html: sepia(H + 'breguet.jpg', '50% 30%'), r: 4, z: 7, sfx: 'stamp' },
+   { x: 0, y: 1230, w: 1080, h: 120, at: W(8.3), anim: 'pop', html: `<div style="text-align:center">${txt('mao', 'Breguet, o relojoeiro', 'font-size:96px')}</div>`, z: 8 },
+   { x: 0, y: 0, w: 1080, h: 200, at: 0, html: '<div class="credito">Pinturas: Ingres · David · domínio público</div>' },
+ ]},
+ /* 2 · Só que ela não queria no bolso. Queria no pulso. Oval, fininho, feito sob medida. Levou dois anos pra ficar pronto. */
+ { els: [
+   { x: 190, y: 420, w: 700, h: 880, at: 0, anim: 'pop', html: foto(H + 'bolso.jpg', false, '50% 50%'), r: 3, out: W(2.25), sfx: 'papel' },
+   { x: 200, y: 460, w: 680, h: 800, at: W(1.04), anim: 'fade', html: xis, fn: 'tracar', out: W(2.25), z: 4, sfx: 'crack' },
+   { x: 290, y: 520, w: 500, h: 500, at: W(2.32), anim: 'grow', html: '<div class="sol" style="width:100%;height:100%"></div>', out: W(6.3), z: 1 },
+   { x: 330, y: 380, w: 420, h: 820, at: W(2.32), anim: 'pop', html: img(K + 'sg-vintage-amber.png'), r: -4, out: W(6.3), sfx: 'pop' },
+   { x: 300, y: 500, w: 480, h: 610, at: W(3.12), anim: 'fade', html: oval, fn: 'tracar', out: W(6.3), z: 4, sfx: 'brilho' },
+   { x: 0, y: 1210, w: 1080, h: 150, at: W(3.12), anim: 'pop', html: `<div style="text-align:center">${txt('mao', 'oval · fininho · sob medida', 'font-size:92px')}</div>`, out: W(6.3), z: 5 },
+   { x: 0, y: 720, w: 1080, h: 140, at: W(6.4), anim: 'pop', html: txt('mono', '1810 → 1812', 'font-size:64px;text-align:center;letter-spacing:.08em'), out: W(8.1), z: 3, sfx: 'pop' },
+   { x: 0, y: 940, w: 1080, h: 330, at: W(6.4), anim: 'stamp', html: txt('head', '2 anos', 'font-size:240px;letter-spacing:-.04em;color:#cc2744;text-align:center'), tit: 1, z: 6, sfx: 'stamp' },
+ ]},
+ /* 3 · Porém, por quase um século, relógio de pulso foi coisa de mulher. Homem de respeito usava relógio de bolso, na corrente. */
+ { els: [
+   { x: 160, y: 640, w: 760, h: 240, at: 0, anim: 'stamp', html: txt('stamp', 'PORÉM', 'font-size:190px;display:inline-block;background:#efefed'), out: W(.62), tit: 1, sfx: 'stamp' },
+   { x: 60, y: 360, w: 440, h: 620, at: W(.66), anim: 'left', html: sepia(H + 'rainha-2.jpg', '50% 25%'), r: -6, z: 3, sfx: 'papel' },
+   { x: 80, y: 1000, w: 420, h: 90, at: W(3.04), anim: 'pop', html: txt('tag', 'coisa de mulher', 'display:inline-block'), z: 4 },
+   { x: 560, y: 520, w: 460, h: 700, at: W(4.24), anim: 'right', html: sepia(H + 'napoleao.jpg', '50% 25%'), r: 5, z: 5, sfx: 'papel' },
+   { x: 570, y: 1240, w: 440, h: 90, at: W(4.4), anim: 'pop', html: txt('tag', 'homem de respeito', 'display:inline-block'), z: 6 },
+   { x: 220, y: 900, w: 640, h: 560, at: W(6.16), anim: 'down', html: foto(H + 'bolso.jpg', false, '50% 50%'), r: -4, fn: 'flutuar', z: 8, sfx: 'pop' },
+   { x: 0, y: 0, w: 1080, h: 200, at: 0, html: '<div class="credito">Pinturas: domínio público</div>' },
+ ]},
+ /* 4 · Até que veio a Primeira Guerra. No meio da trincheira... Os soldados prenderam o relógio no pulso... e nunca mais tiraram. */
+ { els: [
+   { x: -60, y: -60, w: 1200, h: 2040, at: 0, anim: 'fade', html: fundo(H + 'trincheira.jpg', 'filter:grayscale(1) brightness(.55) contrast(1.2)'), fn: 'lento', z: 0 },
+   { x: 0, y: 640, w: 1080, h: 360, at: W(.8), anim: 'slam', html: txt('head', '1914', 'font-size:330px;letter-spacing:-.05em;color:#fff;text-align:center;text-shadow:0 10px 40px rgba(0,0,0,.6)'), fn: 'tremer', out: W(2.25), tit: 1, sfx: 'explosao' },
+   { x: 120, y: 400, w: 840, h: 640, at: W(2.32), anim: 'pop', html: foto(H + 'trincheira.jpg', true, '50% 50%'), r: -2, out: W(5.7), sfx: 'papel' },
+   { x: 600, y: 980, w: 380, h: 300, at: W(5.08), anim: 'pop', html: foto(H + 'bolso.jpg', false, '50% 50%'), r: 6, out: W(7.45), z: 4, sfx: 'pop' },
+   { x: 610, y: 990, w: 360, h: 280, at: W(5.3), anim: 'fade', html: xis, fn: 'tracar', out: W(7.45), z: 5 },
+   { x: 160, y: 420, w: 760, h: 620, at: W(7.52), anim: 'stamp', html: foto(H + 'trench-watch.jpg', false, '50% 50%'), r: 3, z: 6, sfx: 'stamp' },
+   { x: 600, y: 1000, w: 400, h: 520, at: W(8.56), anim: 'right', html: foto(H + 'anuncio-1918.jpg', true, '50% 40%'), r: -5, z: 7, sfx: 'papel' },
+   { x: 0, y: 0, w: 1080, h: 200, at: 0, html: '<div class="credito" style="color:#ccc">Fotos: Imperial War Museum · domínio público</div>' },
+ ]},
+ /* 5 · E tem um detalhe que pouca gente sabe: o relógio da rainha sumiu. A última vez... 1855. Até hoje, ninguém sabe onde ele está. */
+ { els: [
+   { x: -60, y: -60, w: 1200, h: 2040, at: 0, anim: 'fade', html: preto, z: 0 },
+   { x: 190, y: 360, w: 700, h: 1000, at: 0, anim: 'fade', html: sepia(H + 'rainha-ingres.jpg', '50% 20%') + '<div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, transparent 35%, #050506 80%)"></div>', fn: 'escuro', out: W(3.8), z: 2, sfx: 'terror' },
+   { x: 300, y: 450, w: 480, h: 610, at: W(3.84), anim: 'fade', html: oval, fn: 'tracar', out: W(6.5), z: 3, sfx: 'creepy' },
+   { x: 0, y: 1120, w: 1080, h: 200, at: W(3.84), anim: 'stamp', html: txt('stamp', 'SUMIU', 'font-size:150px;display:inline-block;background:#111;color:#fff;border-color:#fff'), r: -4, out: W(6.5), tit: 1, z: 5 },
+   { x: 0, y: 640, w: 1080, h: 420, at: W(6.56), anim: 'slam', html: txt('head', '1855', 'font-size:380px;letter-spacing:-.05em;color:#fff;text-align:center'), fn: 'glitch', out: W(9.6), tit: 1, z: 6, sfx: 'hit' },
+   { x: -60, y: -60, w: 1200, h: 2040, at: W(6.6), anim: 'fade', html: seq('g2', 24, 25, 0, 'mix-blend-mode:screen'), fn: 'seqPiscar', out: W(9.6), z: 7 },
+   { x: 240, y: 480, w: 600, h: 700, at: W(9.68), anim: 'stamp', html: interroga, z: 8, sfx: 'stamp' },
+ ]},
+ /* 6 · Hoje, o relógio feminino voltou a ser o que era no começo: pequeno, delicado, uma joia no pulso. */
+ { whip: 1, els: [
+   { x: -60, y: -60, w: 1200, h: 2040, at: 0, anim: 'fade', html: seq('g1', 12, 20, 0, 'filter:saturate(1.2)'), fn: 'seqLento', out: W(1.6), z: 0 },
+   { x: 0, y: 700, w: 1080, h: 300, at: 0, anim: 'slam', html: txt('head', 'Hoje', 'font-size:260px;letter-spacing:-.05em;color:#fff;text-align:center;text-shadow:0 10px 40px rgba(0,0,0,.4)'), out: W(1.6), tit: 1, z: 3, sfx: 'whoosh' },
+   { x: 60, y: 560, w: 300, h: 600, at: W(3.72), anim: 'up', html: img(K + 'sg-mini-belle-gold.png'), r: -8, sfx: 'pop' },
+   { x: 390, y: 500, w: 300, h: 640, at: W(4.48), anim: 'up', html: img(K + 'sg-boxy-bicolor.png'), r: 0, sfx: 'pop' },
+   { x: 720, y: 560, w: 300, h: 600, at: W(5.48), anim: 'up', html: img(K + 'sg-mini-belle-silver.png'), r: 8, sfx: 'pop' },
+   { x: 0, y: 1220, w: 1080, h: 150, at: W(5.76), anim: 'pop', html: `<div style="text-align:center">${txt('mao', 'uma joia no pulso', 'font-size:110px')}</div>`, z: 5 },
+   { x: 0, y: 0, w: 1080, h: 200, at: W(3.7), html: '<div class="credito">Saint Germain · na LU.RICOS</div>' },
+ ]},
+ /* 7 · Igual esse aqui: Saint Germain Vintage Amber. Algarismos romanos, mostrador creme e pulseira croco. Parece saído de outra época. */
+ { whip: 1, els: [
+   { x: 240, y: 460, w: 600, h: 600, at: 0, anim: 'grow', html: '<div class="sol" style="width:100%;height:100%"></div>', out: W(3.2), z: 1 },
+   { x: 290, y: 330, w: 500, h: 960, at: 0, anim: 'pop', html: img(K + 'sg-vintage-amber.png'), r: 3, out: W(3.2), sfx: 'pop' },
+   { x: 120, y: 1260, w: 840, h: 90, at: W(1.2), anim: 'pop', html: `<div style="text-align:center">${txt('tag', 'Saint Germain Vintage Amber', 'display:inline-block')}</div>`, out: W(3.2), z: 4 },
+   { x: 60, y: 380, w: 960, h: 764, at: W(3.28), anim: 'pop', html: foto(DT + 'amber.jpg', false, '50% 50%'), r: -2, fn: 'aproximar', out: W(5.8), sfx: 'papel' },
+   { x: 330, y: 520, w: 420, h: 420, at: W(4.56), anim: 'fade', html: circulo, fn: 'tracar', out: W(5.8), z: 4, sfx: 'pop' },
+   { x: 160, y: 360, w: 760, h: 1013, at: W(5.84), anim: 'right', html: foto(R + 'sg-vintage-amber-02.jpg', false, '50% 50%'), r: 2, sfx: 'papel' },
+   { x: 40, y: 1180, w: 330, h: 440, at: W(8.0), anim: 'left', html: sepia(H + 'rainha-ingres.jpg', '50% 20%'), r: -8, z: 5, sfx: 'papel' },
+   { x: 0, y: 0, w: 1080, h: 200, at: 0, html: '<div class="credito">Fotos reais da peça · LU.RICOS</div>' },
+ ]},
+ /* 8 · Se você gostou dessa história, e desse relógio, ele tá disponível agora na Lu Ricos, pra você comprar hoje. É peça única. */
+ { els: [
+   { x: 160, y: 300, w: 760, h: 1013, at: 0, anim: 'pop', html: foto(R + 'sg-vintage-amber-01.jpg', false, '50% 45%'), r: -2, sfx: 'papel' },
+   { x: 0, y: 110, w: 1080, h: 170, at: W(4.4), anim: 'pop', html: logoLR, z: 4, sfx: 'ding' },
+   { x: 180, y: 560, w: 720, h: 230, at: W(6.56), anim: 'stamp', html: `<div style="text-align:center">${txt('stamp', 'PEÇA ÚNICA', 'font-size:120px;display:inline-block;background:#efefed')}</div>`, r: -6, z: 6, tit: 1, sfx: 'stamp' },
+   { x: 0, y: 1540, w: 1080, h: 80, at: W(5.0), anim: 'fade', html: `<div style="text-align:center">${txt('tag', 'Entrega em Marabá · chama no direct', 'display:inline-block')}</div>`, z: 5 },
+ ]},
+ /* 9 · E pensar que tudo começou com uma rainha. (volta ao começo) */
+ { els: [
+   { x: 190, y: 380, w: 700, h: 1000, at: 0, anim: 'fade', html: sepia(H + 'rainha-ingres.jpg', '50% 20%'), fn: 'aproximar' },
+   { x: 0, y: 0, w: 1080, h: 200, at: 0, html: '<div class="credito">Pintura: Ingres · domínio público</div>' },
+ ]},
+];
+
+/* ---------- monta o DOM ---------- */
+const V = document.getElementById('v');
+let html = DEFS + `<div id="cam"><div class="a" id="fog" style="left:0;top:0;width:260px;height:278px;z-index:0;opacity:0"></div>`;
+C.forEach((c, k) => {
+  html += `<div class="cena" id="s${k}">` + c.els.map((e, j) => `<div class="el" id="s${k}e${j}" style="left:${e.x}px;top:${e.y}px;width:${e.w}px;height:${e.h}px;z-index:${e.z ?? 2};opacity:0">${e.html}</div>`).join('') + `</div>`;
+});
+html += `</div>
+  <div id="open">
+    <div class="fr" id="op0"><div class="foto" style="position:absolute;left:190px;top:330px;width:700px;height:1000px"><img src="img/rainha-ingres.jpg" style="object-position:50% 20%;filter:sepia(.35)"></div><div class="stamp" style="position:absolute;left:200px;top:1240px;font-size:150px;background:#efefed;transform:rotate(-6deg)">RAINHA</div></div>
+    <div class="fr" id="op1"><div class="head" style="position:absolute;left:0;width:1080px;text-align:center;top:620px;font-size:400px;letter-spacing:-.06em;color:#cc2744">1810</div></div>
+    <div class="fr" id="op2"><div class="sol" style="position:absolute;left:240px;top:560px;width:600px;height:600px"></div><img class="recorte" src="../recortes-png/sg-vintage-amber.png" style="position:absolute;left:340px;top:380px;height:1000px"></div>
+  </div>
+  <div class="a legenda" id="leg" style="opacity:0;display:none"></div>
+  <div id="emos"></div><div class="cap" id="cap"></div><div id="flash"></div><div id="prog"></div><div class="a grain"></div>`;
+V.innerHTML = html;
+const $ = id => document.getElementById(id);
+
+/* ---------- animações de entrada ---------- */
+function entrada(el, e, lt) {
+  const k = seg(lt, e.at, e.at + .45), o = seg(lt, e.at, e.at + .15);
+  const sai = e.out !== undefined ? seg(lt, e.out, e.out + .3) : 0;
+  let x = 0, y = 0, s = 1, r = e.r || 0, op = o * (1 - sai);
+  switch (e.anim) {
+    case 'pop': s = lerp(.3, 1, eBack(k)); break;
+    case 'grow': s = eOut(k); op = 1 - sai; if (lt < e.at) op = 0; break;
+    case 'up': y = (1 - eOut(k)) * 120; break;
+    case 'down': y = (1 - eOut(k)) * -900; break;
+    case 'left': x = (1 - eOut(k)) * -700; break;
+    case 'right': x = (1 - eOut(k)) * 900; break;
+    case 'fade': break;
+    case 'stamp': s = lerp(2.2, 1, eOut(seg(lt, e.at, e.at + .22))); r = (e.r || -5); op = seg(lt, e.at, e.at + .08) * (1 - sai); break;
+    case 'slam': s = lerp(1.6, 1, eOut(seg(lt, e.at, e.at + .25))); break;
+    case 'boom': s = eBack(k) * (1 + Math.sin(lt * 9) * .03); r = lt * 14; op = o * (1 - seg(lt, e.at + 2.5, e.at + 3.5) * .6) * (1 - sai); break;
+    case 'spin': s = lerp(.2, 1, eBack(k)); r = (1 - eOut(k)) * -200; break;
+    case 'flip': { const f = eBack(seg(lt, e.at, e.at + .9)); el.style.transform = `scale(${Math.cos((1 - f) * Math.PI * 1.5) * f}, ${lerp(.5, 1, f)})`; el.style.opacity = op; return; }
+    case 'twinkle': s = Math.max(0, Math.sin((lt - e.at) * 3.4)) * 1.1; r = lt * 60; break;
+    case 'swipe': { const kin = eOut(seg(lt, e.at, e.at + .3)), kout = eInOut(sai); x = (1 - kin) * 700 - kout * 900; op = seg(lt, e.at, e.at + .1) * (1 - seg(lt, e.out + .2, e.out + .3)); r = (1 - kin) * 10; break; }
+    case 'words': op = 1; el.querySelectorAll('.w').forEach((w, i) => { const q = eOut(seg(lt, e.at + i * .16, e.at + i * .16 + .35)); w.style.opacity = q; w.style.transform = `translateY(${(1 - q) * 40}px)`; }); break;
+  }
+  if (lt < e.at) op = 0;
+  el.style.opacity = op;
+  el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`;
+}
+/* ---------- comportamentos especiais ---------- */
+const FN = {
+  riscar(el, e, lt) { el.querySelectorAll('.traco').forEach(p => p.style.strokeDashoffset = 1 - eOut(seg(lt, e.at + .35, e.at + .7))); },
+  tracar(el, e, lt) { el.querySelectorAll('.traco').forEach(p => p.style.strokeDashoffset = 1 - eOut(seg(lt, e.at, e.at + .5))); const pt = el.querySelector('.ponta'); if (pt) pt.setAttribute('opacity', seg(lt, e.at + .45, e.at + .55)); },
+  descer(el, e, lt) { const d = eInOut(seg(lt, e.at, e.at + 1.6)), sobe = eInOut(seg(lt, W(9.0), W(10.2))); el.style.transform = `translate(${sobe * 80}px, ${lerp(0, 360, d) - sobe * 260}px) rotate(${sobe * 25}deg)`; },
+  contarKm(el, e, lt) { const n = Math.round(lerp(100, 15, eOut(seg(lt, e.at, e.at + 1.4)))); const s = el.querySelector('.kmnum'); if (s && s.textContent != n) s.textContent = n; },
+  viajar(el, e, lt) { const u = eInOut(seg(lt, e.at, W(3.7))); el.style.transform = `translate(${lerp(0, 400, u)}px, ${-Math.sin(u * Math.PI) * 120}px) rotate(${lerp(-10, 10, u)}deg)`; },
+  tremer(el, e, lt) { const k = seg(lt, e.at, e.at + .8); if (k > 0 && k < 1) el.style.transform += ` translate(${Math.sin(lt * 90) * 16 * (1 - k)}px, ${Math.cos(lt * 70) * 8 * (1 - k)}px)`; },
+  cortar(el, e, lt) { const c = el.querySelector('.corte'); if (c) c.setAttribute('opacity', seg(lt, W(1.9), W(2.0))); },
+  voltar(el, e, lt) { const u = eInOut(seg(lt, e.at, e.at + 2.4)); el.style.transform = `translate(${lerp(0, -170, u)}px, ${lerp(0, -280, u)}px) rotate(${lerp(30, -150, u)}deg) scale(${lerp(1, .6, u)})`; },
+  cronometro(el, e, lt) { const secs = 14 * eInOut(seg(lt, W(.32), W(2.9))); el.querySelectorAll('.crono').forEach(g => g.setAttribute('transform', `rotate(${secs * 6} 200 200)`)); },
+  contador(el, e, lt) { const secs = Math.floor(14 * eInOut(seg(lt, W(.32), W(2.9)))); const s = el.querySelector('.cnt'); const v = `00:${String(secs).padStart(2, '0')}`; if (s.textContent !== v) s.textContent = v; },
+  pontos(el, e, lt) { el.querySelectorAll('.pt').forEach((p, i) => { const q = seg(lt, e.at + i * .006, e.at + i * .006 + .2); p.setAttribute('opacity', i === 99 ? q : q * (1 - seg(lt, W(7.64), W(8.0)) * .75)); if (i === 99) p.setAttribute('r', 13 + seg(lt, W(7.64), W(7.9)) * 7); }); },
+  sprite(el, e, lt) { const qd = el.querySelectorAll('.qd'), k = seg(lt, e.at, e.at + 1.2), i = Math.min(9, Math.floor(k * 10)); qd.forEach((q, j) => q.style.opacity = j === i ? 1 : 0); el.style.transform = `scale(${1 + k * .15})`; },
+  glitch(el, e, lt) {
+    const u = lt - e.at; if (u < 0 || u > 1.9) { el.style.textShadow = ''; return; }
+    const f = Math.floor(lt * 30), r = n => ((Math.sin(f * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;   // pseudo-aleatório estável por quadro
+    const forte = (u < .25 || (u > .9 && u < 1.05) || (u > 1.6 && u < 1.72)) ? 1 : .25;
+    const dx = (r(1) - .5) * 26 * forte, dy = (r(2) - .5) * 8 * forte;
+    el.style.transform += ` translate(${dx}px, ${dy}px)`;
+    el.style.textShadow = `${-6 * forte}px 0 rgba(204,39,68,.75), ${6 * forte}px 0 rgba(40,170,200,.6)`;
+    el.style.clipPath = forte === 1 && r(3) > .5 ? `inset(${Math.floor(r(4) * 60)}% 0 ${Math.floor(r(5) * 30)}% 0)` : 'none';
+  },
+  esvaziar(el, e, lt) { const g = el.querySelector('.agulha'); if (g) g.setAttribute('transform', `rotate(${lerp(40, -62, eOut(seg(lt, e.at + .2, e.at + 1.4)))} 120 140)`); },
+  esfriar(el, e, lt) { const n = el.querySelector('.nivel'), h = lerp(200, 40, eOut(seg(lt, e.at + .2, e.at + 1.6))); n.setAttribute('height', h); n.setAttribute('y', 240 - h); },
+  nevar(el, e, lt) { const u = lt - e.at, i = parseInt(el.id.split('e').pop()); el.style.transform += ` translate(${Math.sin(u * 2 + i) * 30}px, ${u * (260 + (i % 4) * 60)}px) rotate(${u * 90}deg)`; },
+  afastar(el, e, lt) { const u = eInOut(seg(lt, e.at, W(6.8))); el.style.transform = `translate(${lerp(0, 560, u)}px, ${-Math.sin(u * Math.PI) * 140}px) rotate(${lerp(-10, 10, u)}deg)`; },
+  contarCasa(el, e, lt) { const n = Math.round(lerp(0, 300000, eOut(seg(lt, e.at, e.at + 1.6)))); const s = el.querySelector('.kmnum2'); const v = n.toLocaleString('pt-BR'); if (s && s.textContent !== v) s.textContent = v; },
+  flash(el, e, lt) { el.style.opacity = 1 - seg(lt, e.at + .04, e.at + .3); },
+  descarregar(el, e, lt) { const c = el.querySelector('.carga'), k = eInOut(seg(lt, W(1.56), W(2.9))); c.setAttribute('width', lerp(142, 8, k)); c.setAttribute('fill', k > .65 ? '#cc2744' : k > .35 ? '#f2b53a' : '#3fbf5f'); },
+  desligar(el, e, lt) { const k = seg(lt, W(3.3), W(3.6)), tl = el.querySelector('.tela'); tl.setAttribute('transform', `translate(0 ${84 * k}) scale(1 ${1 - k * .98})`); tl.style.transformOrigin = '120px 84px'; el.querySelector('.txt').setAttribute('opacity', 1 - k); },
+  cronometro2(el, e, lt) { const secs = 14 * eInOut(seg(lt, e.at, W(5.6))); el.querySelectorAll('.crono').forEach(g => g.setAttribute('transform', `rotate(${secs * 6} 200 200)`)); },
+  tvflicker(el, e, lt) { const f = Math.floor(lt * 30); el.style.filter = `brightness(${.85 + (((Math.sin(f * 7.3) * 43758.5) % 1 + 1) % 1) * .3}) contrast(1.1)`; if (lt - e.at < .18) el.style.transform += ` scaleY(${lerp(.02, 1, eOut(seg(lt, e.at, e.at + .18)))})`; },
+  quadro(el, e, lt) {
+    const im = el.querySelector('.seqimg'); if (!im) return;
+    const n = +im.dataset.n, i = Math.floor(Math.max(0, lt - e.at) * +im.dataset.fps) % n + +im.dataset.first;
+    const s = `${im.dataset.dir}f${String(i).padStart(4, '0')}.jpg`;
+    if (!im.src.endsWith(s)) { im.src = s; (window._pend = window._pend || []).push(im.decode().catch(() => 0)); }
+  },
+  seqLento(el, e, lt) { FN.quadro(el, e, lt); FN.lento(el, e, lt); },
+  seqPiscar(el, e, lt) { FN.quadro(el, e, lt); const f = Math.floor(lt * 30), r = ((Math.sin(f * 12.9898) * 43758.5) % 1 + 1) % 1; el.style.opacity = (r > .7 ? .85 : r > .45 ? .5 : .25) * seg(lt, e.at, e.at + .2); },
+  kenBurns(el, e, lt) { const u = eInOut(seg(lt, e.at, e.at + 3)); el.style.transform += ` translate(${lerp(0, -30, u)}px, ${lerp(0, -18, u)}px) scale(${lerp(1, 1.1, u)})`; },
+  lento(el, e, lt) { el.style.transform += ` scale(${1 + .06 * seg(lt, e.at, e.at + 6)})`; },
+  assombrar(el, e, lt) { const u = lt - e.at; el.style.transform += ` rotate(${Math.sin(u * 23) * 2.5 * Math.exp(-u * 1.5)}deg) translate(${Math.sin(u * 41) * 6 * Math.exp(-u * 2)}px, 0)`; el.style.filter = `saturate(${1.2 + .3 * Math.sin(u * 9)})`; },
+  tremerTanque(el, e, lt) { const u = lt - e.at; el.style.transform += ` translate(${Math.sin(u * 70) * 10 * Math.max(0, 1 - u * .6)}px, ${Math.cos(u * 53) * 6 * Math.max(0, 1 - u * .6)}px)`; },
+  escuro(el, e, lt) { const k = seg(lt, e.at, e.at + 1.5); el.style.filter = `brightness(${eInOut(k) * 1.05}) contrast(1.25)`; el.style.transform += ` scale(${lerp(1.18, 1, eOut(k))})`; },
+  piscar(el, e, lt) { const f = Math.floor(lt * 30), r = ((Math.sin(f * 12.9898) * 43758.5) % 1 + 1) % 1; el.style.opacity = r > .78 ? .35 : r > .6 ? .12 : 0; },
+  aproximar(el, e, lt) { el.style.transform += ` scale(${1 + .12 * eInOut(seg(lt, e.at, W(1.1)))})`; },
+  flutuar(el, e, lt) { const i = parseInt(el.id.split('e').pop()), u = lt - e.at, z = el.style.zIndex > 3 ? 1.8 : .9; el.style.transform += ` translate(${Math.sin(u * 1.3 + i) * 22 * z}px, ${Math.cos(u * 1.1 + i) * 30 * z - u * 30 * z}px) rotate(${Math.sin(u * .9 + i) * 8}deg)`; },
+  apagar(el, e, lt) { el.style.opacity = parseFloat(el.style.opacity) * (1 - seg(lt, W(2.72), W(3.2)) * .8); },
+};
+
+/* ---------- foguete do Snoopy: 3 aparições suaves nos cantos ---------- */
+const VOOS = [];
+const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return .5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); };
+function noVoo(v, u) { const P = v.pts, n = P.length - 1, x = clamp(u) * n, i = Math.min(n - 1, Math.floor(x)), f = x - i, g = k => P[Math.max(0, Math.min(n, k))]; const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2); return { x: cr(p0[0], p1[0], p2[0], p3[0], f), y: cr(p0[1], p1[1], p2[1], p3[1], f) + Math.sin(u * Math.PI * 5) * v.onda }; }
+function voo(t) {
+  const el = $('fog'); const v = VOOS.find(v => { const a = INI[v.cena] + v.a; return t >= a && t <= a + v.d; });
+  if (!v) { el.style.opacity = 0; return; }
+  const a = INI[v.cena] + v.a, u = eInOut(seg(t, a, a + v.d)), p = noVoo(v, u), q = noVoo(v, Math.min(1, u + .004)), esq = q.x < p.x;
+  const ang = clamp(Math.atan2(q.y - p.y, Math.abs(q.x - p.x)) * 180 / Math.PI * .6, -25, 25);
+  el.style.opacity = Math.min(seg(t, a, a + .4), 1 - seg(t, a + v.d - .4, a + v.d)) * .95;
+  el.style.transform = `translate(${p.x - 130}px, ${p.y - 139}px) scale(${esq ? -.75 : .75}, .75) rotate(${ang}deg)`;
+}
+
+/* ---------- legendas palavra por palavra (tempos de cada palavra vindos da ElevenLabs) ---------- */
+const TX_ALL = [
+  'O relógio de pulso foi inventado pra uma mulher. E, por quase cem anos, homem tinha vergonha de usar.',
+  'Em 1810, a rainha de Nápoles, irmã caçula do Napoleão, encomendou um relógio ao relojoeiro mais famoso da época: Breguet.',
+  'Só que ela não queria no bolso. Queria no pulso. Oval, fininho, feito sob medida. Levou dois anos pra ficar pronto.',
+  'Porém, por quase um século, relógio de pulso foi coisa de mulher. Homem de respeito usava relógio de bolso, na corrente.',
+  'Até que veio a Primeira Guerra. No meio da trincheira, ninguém tinha tempo de tirar relógio do bolso. Os soldados prenderam o relógio no pulso... e nunca mais tiraram.',
+  'E tem um detalhe que pouca gente sabe: o relógio da rainha sumiu. A última vez que alguém viu foi em 1855. Até hoje, ninguém sabe onde ele está.',
+  'Hoje, o relógio feminino voltou a ser o que era no começo: pequeno, delicado, uma joia no pulso.',
+  'Igual esse aqui: Saint Germain Vintage Amber. Algarismos romanos, mostrador creme e pulseira croco. Parece saído de outra época.',
+  'Se você gostou dessa história, e desse relógio, ele tá disponível agora na Lu Ricos, pra você comprar hoje. É peça única.',
+  'E pensar que tudo começou com uma rainha.',
+];
+const WT_ALL = [
+  [0, 0.2, 0.52, 0.72, 1.16, 1.28, 1.88, 2, 2.16, 3, 3.12, 3.413, 3.8, 4, 4.6, 4.96, 5.28, 5.8, 5.92],
+  [0, 0.24, 1.64, 1.76, 2.04, 2.16, 2.92, 3.24, 3.72, 3.813, 4.56, 5.08, 5.2, 5.68, 5.84, 6.56, 6.84, 7.36, 7.52, 8.12],
+  [0, 0.16, 0.32, 0.453, 0.64, 0.88, 1.04, 1.76, 2.12, 2.32, 3.12, 3.84, 4.68, 4.88, 5.12, 5.92, 6.4, 6.8, 7.12, 7.28, 7.6],
+  [0, 0.64, 0.76, 1.16, 1.32, 1.96, 2.28, 2.48, 2.84, 3.04, 3.32, 3.44, 4.24, 4.52, 4.68, 5.28, 5.64, 6, 6.16, 6.76, 6.88],
+  [0, 0.32, 0.48, 0.68, 0.8, 1.2, 1.88, 2, 2.2, 2.32, 3.16, 3.573, 3.84, 4.12, 4.24, 4.56, 4.88, 5.08, 5.72, 5.92, 6.4, 6.84, 6.96, 7.32, 7.52, 8.36, 8.56, 8.96, 9.253],
+  [0, 0.16, 0.28, 0.48, 0.96, 1.2, 1.52, 1.84, 2.6, 2.8, 3.24, 3.44, 3.84, 4.773, 4.88, 5.2, 5.4, 5.48, 5.84, 6.16, 6.4, 6.56, 8.84, 9.04, 9.68, 10.16, 10.4, 10.52, 10.64],
+  [0, 0.6, 0.72, 1.04, 1.72, 1.96, 2.08, 2.28, 2.4, 2.56, 2.68, 2.8, 3.72, 4.48, 5.48, 5.76, 6.08, 6.32],
+  [0, 0.32, 0.52, 1.2, 1.44, 2, 2.48, 3.28, 3.84, 4.56, 5.12, 5.64, 5.84, 6.4, 7.173, 7.52, 7.92, 8, 8.4],
+  [0, 0.16, 0.4, 0.693, 0.88, 1.68, 1.84, 2.08, 2.88, 3.04, 3.2, 3.68, 4.24, 4.4, 4.52, 5.04, 5.2, 5.44, 5.92, 6.56, 6.68, 7.04],
+  [0, 0.24, 0.64, 0.92, 1.36, 1.84, 2, 2.24],
+];
+const KEEP = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+const TX = KEEP.map(i => TX_ALL[i]), WT = KEEP.map(i => WT_ALL[i]);
+const KW = /^(MULHER|CEM|ANOS|VERGONHA|1810|RAINHA|NÁPOLES|NAPOLEÃO|BREGUET|PULSO|OVAL|DOIS|PORÉM|SÉCULO|BOLSO|CORRENTE|GUERRA|TRINCHEIRA|NUNCA|SUMIU|1855|NINGUÉM|HOJE|JOIA|SAINT|GERMAIN|VINTAGE|AMBER|ROMANOS|CROCO|LU|RICOS|ÚNICA)$/;
+const limpa = w => w.toUpperCase().replace(/^["“]|["”]$/g, '').replace(/[,.:;]+$/, '').replace(/^(.*)\.\.\.$/, '$1…');
+const CHUNKS = [];
+TX.forEach((txt, i) => {
+  const ws = txt.split(' '), ts = WT[i]; if (ws.length !== ts.length) console.error('palavras ≠ tempos na fala', i + 1, ws.length, ts.length);
+  let cur = null;
+  ws.forEach((w, j) => {
+    const t = INI[i] + LEAD + ts[j] / SPEED, d = limpa(w), kw = KW.test(d.replace('…', ''));
+    const solo = /^(1810|1855)$/.test(d.replace('…', ''));
+    if (!cur || cur.ws.length >= 3 || cur.len + d.length > 15 || solo || cur.solo || /[.,:?!…]$/.test(cur.last)) { cur = { a: t, ws: [], len: 0, solo, linha: i }; CHUNKS.push(cur); }
+    cur.ws.push({ t, d, kw }); cur.len += d.length + 1; cur.last = w;
+  });
+});
+CHUNKS.forEach((c, k) => { const fimFala = INI[c.linha] + LEAD + DUR[c.linha]; c.b = k < CHUNKS.length - 1 && CHUNKS[k + 1].linha === c.linha ? CHUNKS[k + 1].a : fimFala + .05; });
+let capAtual = -1, TIT = false;
+function legenda(t) {
+  const el = $('cap'), k = CHUNKS.findIndex(c => t >= c.a && t < c.b);
+  if (k !== capAtual) { capAtual = k; el.innerHTML = k < 0 ? '' : '<span class="box">' + CHUNKS[k].ws.map(w => `<span class="wd${w.kw ? ' kw' : ''}">${w.d}</span>`).join(' ') + '</span>'; }
+  el.style.opacity = k < 0 || TIT ? 0 : 1;
+  if (k < 0) return;
+  const c = CHUNKS[k], p = eBack(seg(t, c.a, c.a + .14));
+  let gx = 0, sombra = '';
+  if (c.linha === 4 && c.ws[0].d.startsWith('HOUSTON') || (c.linha === 4 && /PROBLEMA|TIVEMOS/.test(c.ws[0].d))) { const f = Math.floor(t * 30); gx = (((Math.sin(f * 12.9898) * 43758.5) % 1 + 1) % 1 - .5) * 18; sombra = '-5px 0 rgba(204,39,68,.9), 5px 0 rgba(40,170,200,.8)'; }
+  el.style.transform = `translateX(${gx}px) scale(${lerp(.8, 1, p)})`;
+  el.querySelectorAll('.wd').forEach((s, i) => {
+    const w = c.ws[i], dt = t - w.t;
+    s.style.display = dt >= -.02 ? 'inline-block' : 'none';
+    s.style.textShadow = sombra;
+    s.style.transform = `scale(${dt >= 0 ? 1 + .14 * (1 - eOut(seg(dt, 0, .14))) : .7})`;
+  });
+}
+/* ---------- emojis que pulam (linha, palavra, emoji, x, y, tamanho) ---------- */
+const EMO = [
+  [0, 8, '👑', 820, 330, 150], [0, 16, '😳', 820, 1150, 140], [4, 5, '💣', 820, 380, 150],
+  [5, 12, '🕵️', 70, 300, 140], [6, 14, '💎', 820, 1100, 130], [8, 18, '🔥', 820, 420, 140],
+].map(([l, w, e, x, y, z]) => ({ t: INI[l] + LEAD + WT[l][w] / SPEED, e, x, y, z }));
+$('emos').innerHTML = EMO.map((m, i) => `<div class="emo" id="em${i}" style="left:${m.x}px;top:${m.y}px;font-size:${m.z}px;opacity:0">${m.e}</div>`).join('');
+function emojis(t) {
+  EMO.forEach((m, i) => {
+    const el = $('em' + i), dt = t - m.t, vis = dt >= 0 && dt < 1.5;
+    if (!vis) { el.style.opacity = 0; return; }
+    const pin = eBack(seg(dt, 0, .25)), out = seg(dt, 1.3, 1.5);
+    el.style.opacity = 1 - out;
+    el.style.transform = `scale(${pin * (1 - out * .6)}) rotate(${Math.sin(dt * 9) * 10 * (1 - seg(dt, 0, 1))}deg) translateY(${Math.sin(dt * 4) * 8}px)`;
+  });
+}
+/* ---------- câmera: tranco em cada corte e batida, zoom lento contínuo, tremor na explosão ---------- */
+const PUNCH = [];
+C.forEach((c, k) => { PUNCH.push({ t: INI[k], f: .07 }); c.els.forEach(e => { if (e.sfx === 'stamp') PUNCH.push({ t: INI[k] + e.at, f: .06 }); if (e.sfx === 'explosao') PUNCH.push({ t: INI[k] + e.at, f: .12, sh: 1 }); }); });
+function camera(t) {
+  let z = 0, sh = 0;
+  PUNCH.forEach(p => { const d = t - p.t; if (d >= 0 && d < .6) { z += p.f * Math.exp(-d * 9); if (p.sh) sh += Math.exp(-d * 3.5); } });
+  const k = INI.findIndex((a, i) => t >= a && (i === INI.length - 1 || t < INI[i + 1])), a = k < 0 ? 0 : INI[k], b = k < INI.length - 1 && k >= 0 ? INI[k + 1] : TOTAL;
+  const drift = .03 * seg(t, a, b), rot = (k % 2 ? 1 : -1) * .35 * seg(t, a, b);
+  $('cam').style.transform = `translate(${Math.sin(t * 61) * 22 * sh}px, ${Math.cos(t * 47) * 14 * sh}px) scale(${1 + drift + z}) rotate(${rot}deg)`;
+  const fl = Math.max(seg(t, TOTAL - .28, TOTAL - .02), ...INI.map(a => t >= a && t < a + .12 ? .22 * (1 - seg(t, a, a + .12)) : 0));  // flash final emenda no começo (loop)
+  $('flash').style.opacity = fl;
+  $('prog').style.width = `${1080 * clamp(t / TOTAL)}px`;
+}
+/* ---------- abertura relâmpago (0 a 1,1 s): BUM! → 14 s → prêmio da NASA ---------- */
+function abertura(t) {
+  const o = $('open'); o.style.opacity = t < OPEN ? 1 : 0; if (t >= OPEN) return;
+  const f = Math.min(2, Math.floor(t / (OPEN / 3)));
+  [0, 1, 2].forEach(i => { $('op' + i).style.opacity = i === f ? 1 : 0; });
+  const lt = t - f * OPEN / 3, s = lerp(1.25, 1, eOut(seg(lt, 0, .2)));
+  $('op' + f).style.transform = `scale(${s}) translate(${Math.sin(t * 70) * 10}px, 0)`;
+  const qd = $('op0').querySelectorAll('.qd'), qi = Math.min(9, Math.floor(seg(t, 0, OPEN / 3) * 10 * 1.4)); qd.forEach((q, j) => q.style.opacity = j === qi ? 1 : 0);
+}
+
+/* ---------- efeitos sonoros (para o sfx.py) ---------- */
+window.SFX = [];
+C.forEach((c, k) => { if (k) SFX.push({ t: INI[k] - .12, s: 'whoosh', v: 1.1 }); SFX.push({ t: INI[k], s: 'hit', v: 1 }); c.els.forEach(e => { if (e.sfx) SFX.push({ t: INI[k] + e.at, s: e.sfx, v: 1 }); }); });
+VOOS.forEach(v => SFX.push({ t: INI[v.cena] + v.a + .3, s: 'voo', v: 1 }));
+EMO.forEach(m => SFX.push({ t: m.t, s: 'pop', v: .45 }));
+SFX.push({ t: INI[5] + LEAD + 3.84 / SPEED - 1.8, s: 'riser', v: 1 }, { t: TOTAL - .3, s: 'whoosh', v: 1.6 });
+SFX.push({ t: 0, s: 'hit', v: 1.2 }, { t: OPEN / 3 - .08, s: 'whoosh', v: 1.6 }, { t: OPEN / 3, s: 'hit', v: 1.2 }, { t: 2 * OPEN / 3, s: 'stamp', v: 1.2 }, { t: OPEN - .1, s: 'whoosh', v: 1.6 });
+window.NARRA = INI.map(t => t + LEAD);
+
+/* ---------- quadro ---------- */
+const WHIP = new Set([3, 4, 6, 7]);
+window.render = t => {
+  TIT = t < OPEN || C.some((c, k) => { const lt = t - INI[k], b = k < C.length - 1 ? INI[k + 1] : TOTAL; return t >= INI[k] && t < b && c.els.some(e => e.tit && lt >= e.at && lt < (e.out !== undefined ? e.out + .1 : 99)); });
+  voo(t); abertura(t); legenda(t); emojis(t); camera(t);
+  let leg = '', legO = 0;
+  C.forEach((c, k) => {
+    const a = INI[k], b = k < C.length - 1 ? INI[k + 1] : TOTAL, cena = $('s' + k), vis = t >= a - .01 && t <= b + .01;
+    cena.style.opacity = vis ? Math.min(k === 0 ? 1 : seg(t, a, a + .18), k === C.length - 1 ? 1 : 1 - seg(t, b - .18, b)) : 0;
+    if (!vis) return;
+    const lt = t - a;
+    const wk = WHIP.has(k) ? 1 - eOut(seg(lt, 0, .2)) : 0;
+    cena.style.transform = `translateX(${-1400 * wk}px) scale(${1 + .12 * (1 - eOut(seg(lt, 0, .25)))})`;
+    cena.style.filter = wk > .02 ? `blur(${(18 * wk).toFixed(1)}px)` : 'none';
+    c.els.forEach((e, j) => { const el = $(`s${k}e${j}`); entrada(el, e, lt); if (e.fn && lt >= e.at) FN[e.fn](el, e, lt); });
+    (c.leg || []).forEach(([ts, tx], i) => { const te = i < c.leg.length - 1 ? c.leg[i + 1][0] : b - a; if (lt >= ts && lt < te) { leg = tx; legO = Math.min(seg(lt, ts, ts + .15), 1 - seg(lt, te - .12, te)); } });
+  });
+  const L = $('leg'); if (L.textContent !== leg && leg) L.textContent = leg; L.style.opacity = leg ? legO : 0;
+  const f = Math.round(t * 30); document.querySelector('.grain').style.backgroundPosition = `${(f * 71) % 300}px ${(f * 137) % 300}px`;
+  return Promise.all((window._pend || []).splice(0));
+};
+window.DUR_TOTAL = TOTAL;
+window.render(0);
+</script>

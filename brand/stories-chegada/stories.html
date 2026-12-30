@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&family=Martian+Mono:wght@400;500&display=block">
+<style>
+/* Stories da chegada de 12/12/2026 (5 relógios novos) — versão "respirável" (skills cartaz-cinco-estilos: Minimal/Editorial; escala-e-texturas:
+   áurea 115 · 71 · 44 · 27, fundo aço com grão de papel). Nada nos 220 px de cima nem nos 300 px de baixo.
+   ?s=1..6 · &vazio=1 desenha só a moldura (o vídeo entra por cima no ffmpeg). */
+:root { --ink:#111214; --aco:#e9eae6; --red:#cc2744; --mute:#77776f; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; }
+#s { position:relative; width:1080px; height:1920px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 50% 38%, #f3f3f0 0%, var(--aco) 62%, #dddeda 100%); color:var(--ink); font-family:Archivo,sans-serif; }
+.a { position:absolute; }
+.mono { font:400 27px "Martian Mono",monospace; letter-spacing:.16em; text-transform:uppercase; }
+.serif { font-family:"Bodoni Moda",serif; font-style:italic; font-weight:500; letter-spacing:-.01em; line-height:1; }
+.marca { font:800 27px Archivo; font-stretch:125%; letter-spacing:.02em; } .marca i { display:inline-block; width:8px; height:8px; background:var(--red); margin:0 4px 3px; }
+.moldura { position:absolute; background:#fff; padding:14px; box-shadow:0 30px 60px rgba(17,18,20,.16), 0 4px 10px rgba(17,18,20,.08); }
+.moldura img { display:block; width:100%; height:100%; object-fit:cover; }
+.linha { position:absolute; height:1px; background:#b9b9b3; }
+.n { color:var(--red); }
+</style>
+<div id="s"></div>
+<script>
+const q = new URLSearchParams(location.search), S = +(q.get('s') || 1), vazio = q.get('vazio');
+const topo = (i) => `<div class="a marca" style="left:110px;top:236px">LU<i></i>RICOS</div><div class="a mono" style="right:110px;top:238px;font-size:24px"><span class="n">0${i}</span> / 07</div><div class="linha" style="left:110px;right:110px;top:292px"></div>`;
+const titulo = (rot, nome, top = 340, tam = 115) => `<div class="a mono" style="left:110px;top:${top}px;color:var(--mute)">${rot}</div><div class="a serif" style="left:104px;top:${top + 52}px;font-size:${tam}px">${nome}</div>`;
+const moldura = (src, x, y, w, h, r = 0) => `<div class="moldura" style="left:${x - 14}px;top:${y - 14}px;width:${w}px;height:${h}px;transform:rotate(${r}deg)">${src && !vazio ? `<img src="${src}">` : '<div style="width:100%;height:100%;background:#ddd"></div>'}</div>`;
+const rodape = (txt, top = 1540) => `<div class="linha" style="left:110px;width:60px;top:${top + 14}px;background:var(--red);height:2px"></div><div class="a mono" style="left:190px;top:${top}px;font-size:24px;color:#3b3b38">${txt}</div>`;
+// moldura de vídeo (9:16): interna 560 × 996 em (260, 520) → o ffmpeg põe o vídeo exatamente aí
+window.VIDEO = { x: 260, y: 566, w: 560, h: 996 };
+const V = window.VIDEO;
+const R = '../../assets/img/relogios/';
+const T = {
+  1: topo(1) + titulo('Chegaram hoje', 'Cinco novos.') +
+     [['barril-real-02', 130, 560], ['raios-real-02', 420, 560], ['cronografo-real-03', 710, 560], ['rose-real-03', 275, 1000], ['design21-real-02', 565, 1000]].map(([f, x, y]) => moldura(R + f + '-600.jpg', x + 14, y, 240, 320)).join('') +
+     rodape('3 pra ele · 2 pra ela', 1440),
+  2: topo(2) + titulo('Pablo Raez', 'Barril.') + moldura(R + 'barril-real-02.jpg', 225, 586, 630, 840) + rodape('Romanos · caixa em barril', 1484),
+  3: topo(3) + titulo('Pablo Raez', 'Presage.') + moldura(R + 'raios-real-02.jpg', 225, 586, 630, 840) + rodape('Mostrador em raios · data', 1484),
+  4: topo(4) + titulo('Pablo Raez', 'Cronógrafo.') + moldura(R + 'cronografo-real-03.jpg', 225, 586, 630, 840) + rodape('Cronômetro funcional · aço', 1484),
+  5: topo(5) + titulo('Pra ela · Ciloa', 'Rosé.') + moldura(R + 'rose-real-03.jpg', 225, 586, 630, 840) + rodape('Quadrado · couro caramelo', 1484),
+  6: topo(6) + titulo('Pra ela · 21 Design', 'Retangular.') + moldura(R + 'design21-real-02.jpg', 225, 586, 630, 840) + rodape('Prata · pulseira de aço', 1484),
+  7: topo(7) + titulo('Vídeo novo no perfil', 'Nasceu de um<br>tanque?', 340, 115) + moldura('capa-reels.jpg', 330, 680, 420, 747, -1.5) + rodape('Toca no perfil pra assistir', 1500),
+};
+document.getElementById('s').innerHTML = T[S];
+</script>

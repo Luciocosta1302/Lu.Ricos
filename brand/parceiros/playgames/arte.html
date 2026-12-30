@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Play Games — Natal artístico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,800;1,900&display=block">
+<style>
+/* Série de Natal artística da Play Games: ilustrações geradas por IA (ia/*.jpg) dentro de uma moldura amarela da marca,
+   como um rótulo de cartucho, com o logo original deles (logo/logo-play-games.png) e o contato. arte.html?a=noel|pixel|bola|festas, 1080×1350. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(160deg,#ffd84a 0%,#f7b500 45%,#ee9a00 100%)}
+svg{position:absolute;left:0;top:0}
+#arte{position:absolute;left:96px;top:30px;width:888px;height:1110px;border-radius:26px;overflow:hidden;
+  box-shadow:0 0 0 8px #d8141c,0 0 0 14px #fff3c4,0 24px 40px rgba(110,40,0,.45)}
+#arte img{width:100%;height:100%;object-fit:cover;display:block}
+#faixa{position:absolute;left:0;right:0;top:1160px;height:190px;display:flex;align-items:center;justify-content:space-between;padding:0 70px 0 56px}
+#selo{background:#fff;border-radius:22px;padding:10px 18px;box-shadow:0 0 0 6px #d8141c,8px 10px 0 6px rgba(110,30,0,.35);transform:rotate(-3deg)}
+#selo img{display:block;height:150px}
+#contato{text-align:right;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;color:#7a0d0d;line-height:1.12}
+#contato .a{font-size:40px}
+#contato .w{font-size:34px;color:#1d1b18}
+#contato .w b{color:#d8141c}
+</style></head><body><div id="p">
+<svg width="1080" height="1350" id="deco"></svg>
+<div id="arte"><img id="img"></div>
+<div id="faixa"><div id="selo"><img src="logo/logo-play-games.png"></div>
+ <div id="contato"><div class="a">@playgamesdigital</div><div class="w"><b>WhatsApp</b> (94) 99114-9412</div></div></div>
+</div>
+<script>
+const a=new URLSearchParams(location.search).get('a')||'noel';
+document.getElementById('img').src='ia/'+a+'.jpg';
+// moldura: grade de pontos e linhas finas douradas (identidade da Play Games), botões de controle nos cantos
+let s='<defs><pattern id="pts" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3.4" fill="#c97800" opacity=".45"/></pattern></defs>';
+s+='<rect x="0" y="0" width="88" height="1350" fill="url(#pts)"/><rect x="992" y="0" width="88" height="1350" fill="url(#pts)"/>';
+for(let i=0;i<10;i++)s+=`<path d="M-40 ${1180+i*9} C300 ${1120+i*7} 700 ${1260+i*6} 1120 ${1150+i*8}" fill="none" stroke="#fff6c8" stroke-width="1.6" opacity="${.25+i*.05}"/>`;
+const bt=(x,y,c,t)=>`<circle cx="${x}" cy="${y}" r="20" fill="${c}" stroke="#7a0d0d" stroke-width="4"/><text x="${x}" y="${y+8}" text-anchor="middle" font-family="Exo 2" font-weight="900" font-size="22" fill="#fff">${t}</text>`;
+s+=bt(44,60,'#d8141c','A')+bt(1036,60,'#1d1b18','B')+bt(44,1110,'#1d1b18','X')+bt(1036,1110,'#d8141c','Y');
+document.getElementById('deco').innerHTML=s;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>

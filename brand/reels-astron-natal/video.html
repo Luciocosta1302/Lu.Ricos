@@ -1,0 +1,193 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O presente de Natal que quase quebrou a Suíça</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Anton&family=Caveat+Brush&family=Martian+Mono:wght@500;700&family=Archivo:wdth,wght@75..100,800..900&display=block">
+<style>
+/* "O presente de Natal que quase quebrou a Suíça" (1080×1920, 30 fps, 80 s). Narração Nassif, ilustrações planas com granulado (IA),
+   fotos reais dos relógios da LU.RICOS no fim. window.render(t). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+:root{--navy:#101c33;--cr:#f1ebdd;--v:#cc2744;--vv:#8e1428;--ouro:#e9b53b;--teal:#4fb3b0;--g:#1d1b18}
+#tela{position:relative;width:1080px;height:1920px;overflow:hidden}
+.cena{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.abs{position:absolute}
+.cover{position:absolute;left:-4%;top:-3%;width:108%;height:106%;object-fit:cover}
+.serif{font-family:Fraunces,serif;font-weight:900;line-height:.95}
+.anton{font-family:Anton,sans-serif;text-transform:uppercase;line-height:.9;white-space:nowrap}
+.mono{font-family:'Martian Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+.mao{font-family:'Caveat Brush',cursive;line-height:1}
+.pol{position:absolute;background:#fbf8f1;padding:16px 16px 62px;box-shadow:0 22px 40px rgba(0,0,0,.45);transform-origin:50% 50%}
+.pol img{display:block;width:100%;height:100%;object-fit:cover}
+.fita{position:absolute;left:50%;top:-24px;width:170px;height:52px;margin-left:-85px;background:rgba(238,230,205,.82);transform:rotate(-3deg)}
+.carimbo{position:absolute;font-family:Anton,sans-serif;text-transform:uppercase;border:10px solid currentColor;padding:14px 34px 8px;line-height:1;white-space:nowrap;border-radius:10px;mix-blend-mode:multiply}
+.tag{position:absolute;font-family:Archivo,sans-serif;font-weight:900;font-stretch:80%;line-height:.95;padding:16px 30px 10px;white-space:nowrap;
+  box-shadow:7px 9px 0 rgba(0,0,0,.3);clip-path:polygon(0 5%,6% 0,40% 4%,70% 0,100% 3%,98% 50%,100% 96%,60% 100%,30% 96%,0 100%,2% 50%);transform-origin:50% 50%}
+.am{background:var(--ouro);color:var(--vv)} .vm{background:var(--v);color:var(--cr)}
+#leg{position:absolute;left:50px;right:50px;top:1560px;text-align:center;font-family:Fraunces,serif;font-weight:700;font-size:72px;line-height:1.05;color:#fff;
+  text-shadow:0 4px 20px rgba(0,0,0,.85),0 2px 2px rgba(0,0,0,.7);z-index:35}
+#leg b{color:var(--ouro);font-weight:900}
+#fx{position:absolute;inset:0;z-index:40;pointer-events:none}
+#grao{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.32;z-index:50;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.4'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#vinheta{position:absolute;inset:0;z-index:45;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(0,0,0,.28))}
+</style></head><body>
+<div id="tela">
+ <!-- 1: gancho -->
+ <div class="cena" id="s1" style="background:radial-gradient(ellipse at 50% 55%,#1d2f52,#0a1222 80%)">
+  <div class="serif abs" id="h1" style="left:60px;right:60px;top:170px;text-align:center;font-size:120px;color:var(--cr)">Um presente de Natal que causou uma</div>
+  <div class="serif abs" id="crise" style="left:0;right:0;top:560px;text-align:center;font-size:250px;color:var(--ouro);text-shadow:0 10px 40px rgba(233,181,59,.35)">crise?</div>
+  <img class="abs" id="pres1" src="ia/presente.png" style="left:240px;top:900px;width:600px">
+ </div>
+ <!-- 2: Tóquio 1969 -->
+ <div class="cena" id="s2"><img class="cover" id="bg2" src="ia/toquio.jpg">
+  <div class="carimbo" id="c69" style="left:120px;top:150px;font-size:110px;color:var(--ouro);mix-blend-mode:normal;transform:rotate(-6deg)">Natal · 1969</div>
+  <div class="anton abs" id="tq" style="left:0;right:0;top:390px;text-align:center;font-size:170px;color:var(--cr);text-shadow:0 6px 30px rgba(0,0,0,.6)">Tóquio</div>
+  <div class="tag am" id="astTag" style="left:50%;top:1300px;font-size:76px">Seiko Astron</div>
+ </div>
+ <!-- 3: o relógio e o quartzo -->
+ <div class="cena" id="s3" style="background:radial-gradient(circle at 50% 45%,#24365c,#0a1222 75%)">
+  <canvas id="raios3" width="1080" height="1920" class="abs" style="left:0;top:0"></canvas>
+  <img class="abs" id="ast" src="ia/astron.png" style="left:190px;top:420px;width:700px">
+  <img class="abs" id="qz" src="ia/quartzo.png" style="left:190px;top:470px;width:700px">
+  <div class="anton abs" id="hz" style="left:0;right:0;top:170px;text-align:center;font-size:190px;color:var(--ouro)">8.192</div>
+  <div class="mono abs" id="hz2" style="left:0;right:0;top:370px;text-align:center;font-size:30px;color:var(--cr)">vibrações por segundo</div>
+ </div>
+ <!-- 4: preço -->
+ <div class="cena" id="s4"><img class="cover" src="ia/fundo-creme.jpg">
+  <img class="abs" id="ast4" src="ia/astron.png" style="left:290px;top:560px;width:500px">
+  <div class="carimbo" id="yen" style="left:50%;top:300px;font-size:150px;color:var(--v)">¥ 450.000</div>
+  <div class="tag vm" id="carro" style="left:50%;top:1170px;font-size:84px">= o preço de um carro 🚗</div>
+ </div>
+ <!-- 5: precisão -->
+ <div class="cena" id="s5" style="background:#0f1a30">
+  <svg class="abs" width="1080" height="1920" id="dials"></svg>
+  <div class="anton abs" id="abs5" style="left:0;right:0;top:120px;text-align:center;font-size:150px;color:var(--ouro)">PRECISÃO</div>
+ </div>
+ <!-- 6: suíços -->
+ <div class="cena" id="s6"><img class="cover" id="bg6" src="ia/relojoeiro.jpg">
+  <div class="tag am" id="suicos" style="left:60px;top:150px;font-size:76px">enquanto isso, na Suíça…</div>
+  <img class="abs" id="pilha" src="ia/quartzo.png" style="left:270px;top:620px;width:540px">
+  <div class="serif abs" id="pilhaT" style="left:0;right:0;top:420px;text-align:center;font-size:130px;color:var(--cr);text-shadow:0 6px 24px rgba(0,0,0,.8)">por uma <span style="color:var(--ouro)">pilha?</span></div>
+ </div>
+ <!-- 7: crise -->
+ <div class="cena" id="s7"><img class="cover" id="bg7" src="ia/vila.jpg">
+  <div class="abs" id="escuro" style="inset:0;background:#050912;opacity:0"></div>
+  <div class="anton abs" id="cont" style="left:0;right:0;top:160px;text-align:center;font-size:220px;color:var(--cr);text-shadow:0 8px 30px rgba(0,0,0,.7)">90.000</div>
+  <div class="mono abs" id="cont2" style="left:0;right:0;top:400px;text-align:center;font-size:32px;color:var(--cr);text-shadow:0 2px 10px #000">empregos na relojoaria suíça</div>
+  <div class="carimbo" id="cq" style="left:50%;top:820px;font-size:120px;color:var(--v);mix-blend-mode:normal;background:rgba(241,235,221,.92)">Crise do Quartzo</div>
+ </div>
+ <!-- 8: história, beleza, significado -->
+ <div class="cena" id="s8" style="background:radial-gradient(circle at 50% 50%,#3a2410,#0d0805 75%)">
+  <img class="abs" id="maq" src="ia/maquina.png" style="left:90px;top:460px;width:900px">
+  <div class="serif abs" id="w1" style="left:0;right:0;top:170px;text-align:center;font-size:130px;color:var(--cr)">história</div>
+  <div class="serif abs" id="w2" style="left:0;right:0;top:1420px;text-align:center;font-size:130px;color:var(--ouro)">beleza</div>
+  <div class="serif abs" id="w3" style="left:0;right:0;top:860px;text-align:center;font-size:150px;color:#fff;text-shadow:0 0 40px rgba(233,181,59,.8),0 6px 0 rgba(0,0,0,.4)">significado</div>
+ </div>
+ <!-- 9: marcar um momento -->
+ <div class="cena" id="s9"><img class="cover" src="ia/fundo-creme.jpg">
+  <canvas id="luz9" width="1080" height="1920" class="abs" style="left:0;top:0"></canvas>
+  <img class="abs" id="hou" src="ia/sg-houston-01.jpg" style="left:330px;top:640px;width:420px;height:520px;object-fit:cover;border:14px solid #fbf8f1;box-shadow:0 22px 40px rgba(0,0,0,.4)">
+  <img class="abs" id="pres9" src="ia/presente.png" style="left:200px;top:1000px;width:680px">
+  <div class="serif abs" id="nh" style="left:60px;right:60px;top:160px;text-align:center;font-size:96px;color:var(--g)">ninguém compra um relógio só pra ver a hora</div>
+  <div class="mao abs" id="mm" style="left:0;right:0;top:440px;text-align:center;font-size:110px;color:var(--v)">pra marcar um momento</div>
+ </div>
+ <!-- 10: LU.RICOS -->
+ <div class="cena" id="s10"><img class="cover" src="ia/fundo-creme.jpg">
+  <img class="abs" id="logo" src="ia/logo-lu-ricos-grafite.png" style="left:50%;top:150px;width:620px">
+  <div class="pol" id="p1" style="left:60px;top:470px;width:330px;height:420px"><img src="ia/sg-houston-01.jpg"><i class="fita"></i></div>
+  <div class="pol" id="p2" style="left:375px;top:430px;width:330px;height:420px"><img src="ia/prata-real-01.jpg"><i class="fita"></i></div>
+  <div class="pol" id="p3" style="left:690px;top:470px;width:330px;height:420px"><img src="ia/retangular-real-01.jpg"><i class="fita"></i></div>
+  <div class="serif abs" id="fn" style="left:0;right:0;top:1040px;text-align:center;font-size:170px;color:var(--v)">Feliz Natal</div>
+  <div class="tag vm" id="cmt" style="left:50%;top:1290px;font-size:66px">conhecia essa história? 👇</div>
+  <div class="mono abs" id="ass" style="left:0;right:0;top:1460px;text-align:center;font-size:26px;color:#6b4a2a">@lu.ricos · Marabá</div>
+ </div>
+ <div id="leg"></div>
+ <canvas id="fx" width="1080" height="1920"></canvas>
+ <div id="vinheta"></div><div id="grao"></div>
+</div>
+<script>
+const DUR=80; window.DUR_TOTAL=DUR;
+const a=t=>0.1+t/1.07, b=t=>56.5+t/1.07;
+const CUT=[0,a(4.4),a(12.0),a(22.5),a(26.6),a(35.8),a(44.8),56.5,b(9.0),b(15.3),DUR];
+const $=s=>document.querySelector(s);
+const clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)), lerp=(p,q,u)=>p+(q-p)*u;
+const eo=x=>1-Math.pow(1-clamp(x),3), ei=x=>Math.pow(clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=(x,c=1.7)=>{x=clamp(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const vis=(el,on)=>{el.style.visibility=on?'visible':'hidden'};
+function pop(el,t,t0,rot=0,s0=0,extra=''){const q=back((t-t0)/.3,2.2);el.style.opacity=t>=t0?1:0;el.style.transform=`${extra} rotate(${rot}deg) scale(${lerp(s0,1,clamp(q,0,1.4))})`}
+function carimbo(el,t,t0,rot=-5,extra=''){const u=(t-t0)/.22;el.style.opacity=t>=t0?1:0;el.style.transform=`${extra} rotate(${rot}deg) scale(${lerp(2.4,1,eo(u))})`}
+function revela(el,t,t0,d){const u=eio((t-t0)/d);el.style.clipPath=`inset(-20% ${100-u*100}% -20% -5%)`;el.style.opacity=t>=t0?1:0}
+function sobe(el,t,t0){const u=eo((t-t0)/.4);el.style.opacity=t>=t0?u:0;el.style.transform=`translateY(${(1-u)*70}px)`}
+const fx=$('#fx').getContext('2d');
+/* legenda em blocos de até 3 palavras */
+const PAL=[["Você", 0.175], ["já", 0.399], ["imaginou", 0.661], ["que", 1.072], ["um", 1.147], ["presente", 1.408], ["de", 1.707], ["Natal", 1.82], ["podia", 2.268], ["causar", 2.53], ["uma", 2.866], ["crise?", 3.165], ["Natal", 4.362], ["de", 4.81], ["1969.", 4.96], ["Tóquio.", 7.016], ["A", 7.913], ["Seiko", 8.1], ["coloca", 8.474], ["na", 8.81], ["vitrine", 8.922], ["um", 9.371], ["relógio", 9.558], ["chamado", 9.932], ["Astron.", 10.418], ["Parece", 11.364], ["um", 11.651], ["relógio", 11.801], ["dourado", 12.137], ["comum...", 12.511], ["mas", 13.408], ["lá", 13.558], ["dentro", 13.82], ["tinha", 14.306], ["uma", 14.455], ["coisa", 14.642], ["que", 14.941], ["ninguém", 15.053], ["nunca", 15.651], ["tinha", 16.1], ["vendido:", 16.287], ["um", 17.221], ["cristal", 17.334], ["de", 17.82], ["quartzo,", 18.044], ["vibrando", 18.692], ["milhares", 19.203], ["de", 19.689], ["vezes", 19.838], ["por", 20.212], ["segundo.", 20.362], ["E", 21.184], ["ele", 21.371], ["não", 21.508], ["era", 21.633], ["nada", 21.932], ["barato,", 22.231], ["não.", 22.605], ["Custava", 23.128], ["o", 23.502], ["preço", 23.651], ["de", 23.913], ["um", 24.063], ["carro.", 24.287], ["Só", 24.997], ["que", 25.147], ["a", 25.221], ["precisão", 25.408], ["era", 25.894], ["absurda.", 26.193], ["Um", 27.464], ["bom", 27.577], ["relógio", 27.764], ["mecânico", 28.1], ["errava", 28.586], ["uns", 28.997], ["cinco", 29.184], ["segundos", 29.483], ["por", 29.932], ["dia.", 30.081], ["O", 30.679], ["Astron?", 30.829], ["Cinco", 31.577], ["segundos", 31.95], ["por", 32.586], ["mês.", 32.773], ["E", 33.595], ["o", 33.745], ["mais", 33.857], ["engraçado", 34.044], ["é", 34.866], ["que", 34.941], ["os", 35.016], ["suíços", 35.165], ["também", 35.577], ["estavam", 35.988], ["criando", 36.436], ["o", 36.686], ["quartzo...", 36.736], ["só", 37.408], ["que", 37.558], ["não", 37.658], ["acreditaram", 37.782], ["nele.", 38.38], ["Afinal,", 38.979], ["quem", 39.577], ["ia", 39.801], ["trocar", 40.025], ["a", 40.25], ["tradição", 40.362], ["por", 40.922], ["uma", 41.147], ["pilha?", 41.334], ["Foi", 42.044], ["um", 42.231], ["erro", 42.343], ["caro.", 42.866], ["Em", 43.539], ["poucos", 43.726], ["anos,", 44.137], ["o", 44.611], ["quartzo", 44.698], ["ficou", 45.109], ["barato,", 45.446], ["invadiu", 46.007], ["o", 46.555], ["mundo,", 46.642], ["e", 47.203], ["a", 47.278], ["Suíça", 47.427], ["viu", 47.801], ["fábrica", 48.1], ["atrás", 48.549], ["de", 48.885], ["fábrica", 49.035], ["fechar.", 49.446], ["De", 50.268], ["noventa", 50.455], ["mil", 50.866], ["empregos,", 51.128], ["sobraram", 51.738], ["menos", 52.324], ["de", 52.586], ["trinta", 52.848], ["mil.", 53.184], ["Ficou", 53.857], ["conhecido", 54.156], ["como", 54.904], ["a", 55.091], ["Crise", 55.278], ["do", 55.577], ["Quartzo.", 55.726], ["E", 56.628], ["sabe", 56.687], ["como", 57.023], ["eles", 57.297], ["se", 57.472], ["salvaram?", 57.621], ["Parando", 58.556], ["de", 58.93], ["competir", 59.042], ["pra", 59.491], ["ver", 59.64], ["quem", 59.864], ["era", 60.089], ["mais", 60.276], ["preciso...", 60.612], ["e", 61.385], ["passando", 61.509], ["a", 61.771], ["vender", 61.883], ["história,", 62.257], ["beleza,", 62.93], ["significado.", 63.79], ["Porque", 64.949], ["no", 65.173], ["fim,", 65.322], ["ninguém", 65.846], ["compra", 66.369], ["um", 66.556], ["relógio", 66.706], ["só", 67.154], ["pra", 67.341], ["ver", 67.491], ["a", 67.603], ["hora.", 67.715], ["A", 68.35], ["gente", 68.463], ["compra", 68.762], ["pra", 69.136], ["marcar", 69.322], ["um", 69.659], ["momento.", 69.995], ["Aqui", 70.855], ["na", 71.079], ["LU.RICOS,", 71.192], ["é", 71.902], ["assim", 71.977], ["que", 72.35], ["a", 72.45], ["gente", 72.5], ["escolhe", 72.724], ["cada", 73.248], ["um.", 73.472], ["Feliz", 74.145], ["Natal.", 74.369], ["E", 75.182], ["aí,", 75.266], ["você", 75.678], ["conhecia", 75.902], ["essa", 76.313], ["história?", 76.5], ["Conta", 77.248], ["aqui", 77.385], ["nos", 77.509], ["comentários.", 77.659]];
+const BLOCOS=[];{let cur=[];PAL.forEach(([w,s],i)=>{cur.push([w,s]);const fim=/[.,?!:…]$/.test(w)||w.endsWith('...');if(cur.length>=3||fim||i===PAL.length-1){BLOCOS.push(cur);cur=[]}})}
+const CHAVE=['presente','Natal','crise?','1969.','Tóquio.','Astron.','quartzo,','milhares','carro.','absurda.','dia.','mês.','suíços','pilha?','caro.','fechar.','noventa','trinta','Crise','Quartzo.','salvaram?','história,','beleza,','significado.','hora.','momento.','LU.RICOS,','Natal.','história?'];
+const SEM_LEG=[[0,a(4.4)],[b(6.0),b(9.0)],[b(15.3)-.1,DUR]];
+function legenda(t){const el=$('#leg');if(SEM_LEG.some(([p,q])=>t>=p&&t<q)){el.innerHTML='';return}
+ let bl=null;for(const B of BLOCOS){if(B[0][1]<=t+.02)bl=B}
+ if(!bl){el.innerHTML='';return} const fimB=bl[bl.length-1][1]+.9; if(t>fimB){el.innerHTML='';return}
+ el.innerHTML=bl.filter(([w,s])=>s<=t+.02).map(([w])=>CHAVE.includes(w)?`<b>${w}</b>`:w).join(' ');
+ const u=eo((t-bl[0][1])/.18);el.style.transform=`translateY(${(1-u)*24}px)`;el.style.opacity=u}
+/* mostradores da cena 5 */
+function mostrador(cx,cy,r,cor,rot){return `<g transform="translate(${cx} ${cy})"><circle r="${r}" fill="#f1ebdd" stroke="${cor}" stroke-width="14"/>${[...Array(12)].map((_,k)=>`<line x1="0" y1="${-r+18}" x2="0" y2="${-r+(k%3?34:50)}" stroke="#1d1b18" stroke-width="${k%3?4:8}" transform="rotate(${k*30})"/>`).join('')}
+ <line class="pt" x1="0" y1="12" x2="0" y2="${-r+40}" stroke="#cc2744" stroke-width="5" stroke-linecap="round" transform="rotate(${rot})"/><circle r="10" fill="#1d1b18"/></g>`}
+$('#dials').innerHTML=`<g id="dA">${mostrador(300,720,190,'#8a8070',0)}<text x="560" y="660" font-family="Anton" font-size="56" fill="#f1ebdd">MECÂNICO</text><text x="560" y="760" font-family="Anton" font-size="96" fill="#e9b53b">±5 s</text><text x="560" y="830" font-family="Martian Mono" font-size="30" fill="#f1ebdd" letter-spacing="4">POR DIA</text></g>
+ <g id="dB">${mostrador(300,1260,190,'#e9b53b',0)}<text x="560" y="1200" font-family="Anton" font-size="56" fill="#f1ebdd">ASTRON</text><text x="560" y="1300" font-family="Anton" font-size="96" fill="#4fb3b0">±5 s</text><text x="560" y="1370" font-family="Martian Mono" font-size="30" fill="#f1ebdd" letter-spacing="4">POR MÊS</text></g>`;
+/* partículas */
+const NEVE=[...Array(80)].map((_,k)=>({x:(k*397)%1080,y:(k*733)%1920,r:2+(k%4)*1.5,v:40+(k%5)*20,f:k*.7}));
+function neve(t,cor){fx.fillStyle=cor;NEVE.forEach(n=>{const y=(n.y+t*n.v)%1960-20,x=n.x+Math.sin(t*.8+n.f)*18;fx.beginPath();fx.arc(x,y,n.r,0,6.29);fx.fill()})}
+function brilhos(t,n=12,cor='255,236,190'){for(let k=0;k<n;k++){const x=(k*331)%1040+20,y=(k*577)%1800+60,al=.5+.5*Math.sin(t*3+k*1.7);fx.fillStyle=`rgba(${cor},${al})`;const r=3+al*5;fx.beginPath();fx.moveTo(x,y-r*3);fx.quadraticCurveTo(x,y,x+r*3,y);fx.quadraticCurveTo(x,y,x,y+r*3);fx.quadraticCurveTo(x,y,x-r*3,y);fx.quadraticCurveTo(x,y,x,y-r*3);fx.fill()}}
+function ondas(cx,cy,t,cor,n=5,max=420){for(let k=0;k<n;k++){const r=((t*1.4+k/n)%1);fx.strokeStyle=`rgba(${cor},${(1-r)*.8})`;fx.lineWidth=6;fx.beginPath();fx.arc(cx,cy,60+r*max,0,6.29);fx.stroke()}}
+function transicao(t){CUT.slice(1,-1).forEach((c,k)=>{const p=(t-c+.16)/.32;if(p<0||p>1)return;const al=1-Math.abs(2*p-1);
+ if(k%2){fx.fillStyle=`rgba(255,248,232,${al*.85})`;fx.fillRect(0,0,1080,1920)}else{const h=1920*al;fx.fillStyle='#0a0a0a';fx.fillRect(0,0,1080,h/2);fx.fillRect(0,1920-h/2,1080,h/2)}})}
+
+window.render=t=>{
+ fx.clearRect(0,0,1080,1920);
+ let c=CUT.findIndex((x,k)=>t>=x&&t<CUT[k+1]); if(c<0)c=9;
+ for(let k=0;k<10;k++)vis($('#s'+(k+1)),k===c);
+ $('#tela').style.transform=`scale(${1+.004*Math.sin(t*2)})`;
+ if(c===0){ // título já no 1º quadro
+  const h=$('#h1');h.style.opacity=1;h.style.transform=`scale(${lerp(1.06,1,eo(t/.6))})`;
+  pop($('#crise'),t,a(3.28),-3,2.4);
+  const p=$('#pres1');const sh=t>1.2?Math.sin(t*38)*lerp(2,10,clamp((t-1.2)/2)):0;p.style.transform=`translateY(${(1-eo(t/.5))*300}px) rotate(${sh}deg) scale(${1+.03*Math.sin(t*6)})`;
+  if(t>a(3.28)&&t<a(3.28)+.3){$('#tela').style.transform+=` translate(${Math.sin(t*90)*14}px,${Math.cos(t*80)*10}px)`}
+  brilhos(t,10); neve(t,'rgba(255,255,255,.5)');}
+ if(c===1){const u=t-CUT[1];$('#bg2').style.transform=`scale(${1.12-u*.012}) translateY(${u*-6}px)`;
+  carimbo($('#c69'),t,a(4.56),-6); sobe($('#tq'),t,a(7.4)); pop($('#astTag'),t,a(11.04),-3,1.6,'translateX(-50%)'); neve(t,'rgba(255,255,255,.7)');}
+ if(c===2){const u=t-CUT[2];const R=$('#raios3').getContext('2d');R.clearRect(0,0,1080,1920);R.save();R.translate(540,800);R.rotate(u*.25);for(let k=0;k<16;k++){R.rotate(Math.PI/8);R.fillStyle=k%2?'rgba(233,181,59,.08)':'rgba(255,255,255,.04)';R.beginPath();R.moveTo(0,0);R.lineTo(-140,-1300);R.lineTo(140,-1300);R.fill()}R.restore();
+  const tq=a(14.4); const ast=$('#ast'),qz=$('#qz');
+  if(t<tq){ast.style.opacity=1;ast.style.transform=`scale(${lerp(.7,1,back(u/.6,1.4))}) rotate(${Math.sin(t*1.5)*3}deg)`;qz.style.opacity=0}
+  else{const k=clamp((t-tq)/.5);ast.style.opacity=1-k;ast.style.transform=`scale(${1+k*1.6})`;qz.style.opacity=k;qz.style.transform=`scale(${lerp(.4,1,back(k,1.5))}) translateX(${Math.sin(t*60)*3*clamp((t-a(19.9))/.3)}px)`;
+   if(t>a(18.4))ondas(500,780,t,'79,179,176')}
+  const th=a(20.44);const hz=$('#hz');hz.style.opacity=t>=th?1:0;hz.textContent=Math.round(lerp(0,8192,eo((t-th)/1.2))).toLocaleString('pt-BR');sobe($('#hz2'),t,th+.3);
+  brilhos(t,8);}
+ if(c===3){pop($('#ast4'),t,CUT[3],-6,.6);carimbo($('#yen'),t,a(24.64),-5,'translateX(-50%)');pop($('#carro'),t,a(25.88),-3,1.6,'translateX(-50%)');}
+ if(c===4){const u=t-CUT[4];revela($('#abs5'),t,a(27.08),.6);
+  const dA=$('#dA'),dB=$('#dB');dA.style.opacity=t>=a(29.28)?1:0;dB.style.opacity=t>=a(32.72)?1:0;
+  dA.style.transform=`translateX(${(1-eo((t-a(29.28))/.4))*-700}px)`;dB.style.transform=`translateX(${(1-eo((t-a(32.72))/.4))*700}px)`;
+  const pts=document.querySelectorAll('.pt');pts[0].setAttribute('transform',`rotate(${Math.floor(t*1)*6+Math.sin(t*40)*4})`);pts[1].setAttribute('transform',`rotate(${Math.floor(t*1)*6})`);
+  if(t>a(33.68)){const k=clamp((t-a(33.68))/.3);fx.strokeStyle=`rgba(79,179,176,${k})`;fx.lineWidth=8;fx.beginPath();fx.arc(300,1260,230+Math.sin(t*6)*8,0,6.29);fx.stroke()}}
+ if(c===5){const u=t-CUT[5];$('#bg6').style.transform=`scale(${1.04+u*.012})`;sobe($('#suicos'),t,a(37.52));
+  pop($('#pilha'),t,a(43.92),-8,0);revela($('#pilhaT'),t,a(42.24),1.2);}
+ if(c===6){const u=t-CUT[6];$('#bg7').style.transform=`scale(${1.04+u*.008})`;
+  $('#escuro').style.opacity=lerp(0,.62,clamp((t-a(50.6))/5));
+  // janelas apagando: piscadas escuras
+  if(t>a(51.36)&&t<a(53.6)&&Math.floor(t*8)%3===0){fx.fillStyle='rgba(0,0,0,.18)';fx.fillRect(0,0,1080,1920)}
+  const k0=a(53.68);const cn=$('#cont');cn.style.opacity=t>=k0?1:0;cn.textContent=Math.round(lerp(90000,28000,eio((t-a(55.25))/1.5))).toLocaleString('pt-BR');sobe($('#cont2'),t,k0+.2);
+  cn.style.color=t>a(55.25)?'#ff8a8a':'#f1ebdd';
+  carimbo($('#cq'),t,a(59.04),-6,'translateX(-50%)'); neve(t,'rgba(255,255,255,.55)');}
+ if(c===7){const u=t-CUT[7];const m=$('#maq');m.style.transform=`rotate(${u*8}deg) scale(${lerp(.6,1,eo(u/.8))})`;m.style.filter=`brightness(${lerp(.5,1.15,clamp((t-b(5.2))/1.5))})`;
+  pop($('#w1'),t,b(6.16),-3,1.6);pop($('#w2'),t,b(6.88),2,1.6);pop($('#w3'),t,b(7.8),0,2);brilhos(t,16);}
+ if(c===8){const u=t-CUT[8];revela($('#nh'),t,CUT[8]+.05,1.6);
+  const p=$('#pres9');p.style.transform=`translateY(${(1-eo(u/.5))*400}px)`;
+  const L=$('#luz9').getContext('2d');L.clearRect(0,0,1080,1920);const k=clamp((t-b(12.5))/.8);if(k>0){const g=L.createRadialGradient(540,1050,20,540,1050,700);g.addColorStop(0,`rgba(255,220,140,${.7*k})`);g.addColorStop(1,'rgba(255,220,140,0)');L.fillStyle=g;L.fillRect(0,0,1080,1920)}
+  const h=$('#hou');const q=back((t-b(13.4))/.7,1.3);h.style.opacity=t>=b(13.4)?1:0;h.style.transform=`translateY(${(1-clamp(q,0,1.1))*520}px) rotate(${lerp(8,-3,eo((t-b(13.4))/.7))}deg)`;
+  revela($('#mm'),t,b(13.6),.9); if(k>0)brilhos(t,14);}
+ if(c===9){const u=t-CUT[9];const l=$('#logo');l.style.opacity=1;l.style.transform=`translateX(-50%) scale(${lerp(.8,1,back(u/.5,1.5))})`;
+  [['#p1',-7,0],['#p2',2,1],['#p3',7,2]].forEach(([id,r,k])=>{const el=$(id);const q=back((u-.2-k*.18)/.45,1.4);el.style.opacity=u>.2+k*.18?1:0;el.style.transform=`translateY(${(1-clamp(q,0,1.1))*600}px) rotate(${r}deg)`});
+  revela($('#fn'),t,b(18.88),.9);pop($('#cmt'),t,b(20.08),-3,1.6,'translateX(-50%)');sobe($('#ass'),t,b(20.6));
+  neve(t,'rgba(204,39,68,.25)');}
+ legenda(t); transicao(t);
+ if(t>DUR-.6){fx.fillStyle=`rgba(0,0,0,${ei((t-(DUR-.6))/.6)})`;fx.fillRect(0,0,1080,1920)}
+};
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{window.render(0);document.body.dataset.ok=1});
+</script></body></html>

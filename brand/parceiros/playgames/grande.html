@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Play Games — Feliz Natal 8-bit (título grande)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,800;1,900&family=Press+Start+2P&display=block">
+<style>
+/* Natal 8-bit com "FELIZ NATAL" gigante: céu amarelo em cima com o logo original e o título em pixel; embaixo o mundo em pixel da ilustração
+   (ia/pixel2.jpg, cortado logo abaixo do título original, a partir da estrela da árvore). grande.html?f=post (1080×1350) ou ?f=story (1080×1920). */
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden}
+#p{position:relative;overflow:hidden;background:#f5be4a}
+.abs{position:absolute}
+svg{position:absolute;left:0;top:0}
+#logo{position:absolute;left:50%;transform:translateX(-50%) rotate(-2deg);filter:drop-shadow(0 14px 18px rgba(90,30,0,.4)) drop-shadow(8px 10px 0 rgba(90,10,10,.28))}
+#arte{position:absolute;left:0;width:1080px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 70px)}
+#arte img{position:absolute;left:0;width:1080px}
+.tit{position:absolute;left:0;right:0;text-align:center;text-transform:uppercase;font-family:'Press Start 2P',monospace;color:#d8141c;line-height:1.12}
+.tag{position:absolute;font-family:'Exo 2',sans-serif;font-weight:900;font-style:italic;white-space:nowrap;line-height:1;padding:14px 28px 12px;background:#d8141c;color:#fff;
+  box-shadow:7px 9px 0 rgba(60,0,0,.35);clip-path:polygon(0 6%,7% 0,45% 5%,72% 0,100% 5%,98% 50%,100% 95%,62% 100%,28% 94%,0 100%,2% 52%)}
+#rod{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:center;gap:40px;
+  font-family:'Exo 2',sans-serif;font-weight:800;color:#fff;background:linear-gradient(transparent,rgba(30,6,6,.85) 40%)}
+#rod b{color:#ffc400}
+</style></head><body><div id="p">
+<svg id="ceu"></svg>
+<div id="arte"><img src="ia/pixel2.jpg"></div>
+<img id="logo" src="logo/logo-adesivo.png">
+<div class="tag" id="tag">a Play Games deseja</div>
+<div class="tit" id="tit">Feliz<br>Natal</div>
+<div class="tit" id="sub" style="color:#7a0d0d">e um feliz 2027!</div>
+<div id="rod"><span>@playgamesdigital</span><span><b>WhatsApp</b> (94) 99114-9412</span></div>
+</div>
+<script>
+const st=new URLSearchParams(location.search).get('f')==='story', W=1080, H=st?1920:1350, $=s=>document.querySelector(s);
+document.body.style.cssText=`width:${W}px;height:${H}px`; $('#p').style.cssText=`width:${W}px;height:${H}px`;
+// arte: recorte a partir da linha 930 da ilustração (2272 px de altura → 1080 de largura = fator 0,5944)
+const K=1080/1817, CORTE=930;
+const L=st?{logo:[96,640],tag:[452,330,46],tit:[540,184],sub:[1010,40],arte:1110,rod:[110,34]}
+          :{logo:[14,450],tag:[262,350,38],tit:[318,152],sub:null,arte:670,rod:[78,27]};
+Object.assign($('#logo').style,{top:L.logo[0]+'px',width:L.logo[1]+'px'});
+Object.assign($('#tag').style,{top:L.tag[0]+'px',left:L.tag[1]+'px',fontSize:L.tag[2]+'px',transform:'rotate(-3deg)'});
+// título com sombra em degraus (3D de fliperama): vermelho escuro e creme
+const f=L.tit[1]; let sh='';const n=Math.round(f/14);for(let i=1;i<=n;i++)sh+=`${i}px ${i}px 0 #7a0d0d,`;sh+=`${n+4}px ${n+5}px 0 #fff3c4,${n+8}px ${n+10}px 0 rgba(90,30,0,.25)`;
+Object.assign($('#tit').style,{top:L.tit[0]+'px',fontSize:f+'px',textShadow:sh});
+if(L.sub)Object.assign($('#sub').style,{top:L.sub[0]+'px',fontSize:L.sub[1]+'px',textShadow:'3px 3px 0 #fff3c4'}); else $('#sub').remove();
+$('#arte').style.top=L.arte+'px'; $('#arte').style.height=(H-L.arte)+'px'; $('#arte img').style.top=(-CORTE*K)+'px';
+Object.assign($('#rod').style,{height:L.rod[0]+'px',fontSize:L.rod[1]+'px',paddingBottom:(st?40:16)+'px'});
+// céu: flocos e estrelinhas em pixel
+let s='';for(let k=0;k<(st?46:30);k++){const x=20+(k*397)%1040,y=20+(k*733)%(L.arte),c=k%3?5:7,o=k%2?'#fff6d6':'#ffe08a';
+ s+=`<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${o}"/><rect x="${x-c}" y="${y}" width="${c}" height="${c}" fill="${o}" opacity=".6"/><rect x="${x+c}" y="${y}" width="${c}" height="${c}" fill="${o}" opacity=".6"/><rect x="${x}" y="${y-c}" width="${c}" height="${c}" fill="${o}" opacity=".6"/><rect x="${x}" y="${y+c}" width="${c}" height="${c}" fill="${o}" opacity=".6"/>`}
+$('#ceu').setAttribute('width',W);$('#ceu').setAttribute('height',H);$('#ceu').innerHTML=s;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>

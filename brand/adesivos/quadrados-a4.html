@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adesivos LU.RICOS quadrados — folha A4</title>
+<style>
+/* Folhas A4 de adesivos quadrados: LU.RICOS em branco (ponto vermelho, como no Instagram e nos vídeos) sobre fundo preto.
+   Página 1: 20 quadrados de 5 × 5 cm · Página 2: 35 quadrados de 4 × 4 cm.
+   Imprima em "Tamanho real / 100%", sem "ajustar à página". A linha cinza fina é a linha de corte.
+   A folha inteira é preta, então um corte um pouco fora da linha não deixa borda branca. */
+@page { size: A4; margin: 0; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.folha { width: 210mm; height: 297mm; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; page-break-after: always; position: relative; }
+.grade { display: grid; }
+.q { box-sizing: border-box; outline: .2mm solid #3a3a3d; outline-offset: -.1mm; display: flex; align-items: center; justify-content: center; background: #000; }
+.q img { display: block; width: 78%; height: auto; }
+.g50 { grid-template-columns: repeat(4, 50mm); grid-auto-rows: 50mm; }
+.g40 { grid-template-columns: repeat(5, 40mm); grid-auto-rows: 40mm; }
+.rodape { position: absolute; left: 0; right: 0; bottom: 4mm; text-align: center; font: 6pt/1 Helvetica, Arial, sans-serif; letter-spacing: .12em; color: #444; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="folha"><div class="grade g50" id="g50"></div><div class="rodape">LU.RICOS · 20 adesivos 5 × 5 cm · imprimir em tamanho real (100%) · cortar na linha cinza</div></div>
+<div class="folha"><div class="grade g40" id="g40"></div><div class="rodape">LU.RICOS · 35 adesivos 4 × 4 cm · imprimir em tamanho real (100%) · cortar na linha cinza</div></div>
+<script>
+const q = '<div class="q"><img src="../logo-lu-ricos-branca.png" alt="LU.RICOS"></div>';
+document.getElementById('g50').innerHTML = q.repeat(20);
+document.getElementById('g40').innerHTML = q.repeat(35);
+</script>
+</body>
+</html>

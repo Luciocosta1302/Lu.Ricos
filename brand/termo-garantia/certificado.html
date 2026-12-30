@@ -1,0 +1,94 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Certificado de garantia — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@500&display=block">
+<style>
+/* Certificado simples (no estilo do cartão da Technos): A5 deitado, dois lados.
+   Produto e resistência à água já impressos; só nome do cliente e data da compra para preencher.
+   Parâmetros na URL: ?produto=...&resist=...&meses=12  (padrão: Pablo Raez Cronógrafo, 12 meses). */
+@page{size:210mm 148mm;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--v:#cc2744;--g:#1d1b18;--c:#6b655b;--l:#d9d2c3}
+html,body{width:210mm;background:#fff}
+body{font-family:Archivo,sans-serif;color:var(--g);font-size:8.6pt;line-height:1.32}
+.pg{position:relative;width:210mm;height:148mm;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.lado{position:relative;padding:9mm 9mm 8mm}
+.esq{border-right:1pt dashed var(--l)}
+.faixa{position:absolute;left:0;right:0;top:0;height:3.5mm;background:repeating-linear-gradient(-45deg,var(--v) 0 8px,#fff 8px 11px,var(--g) 11px 19px,#fff 19px 22px)}
+.mono{font-family:'Martian Mono',monospace;font-size:6.2pt;letter-spacing:.13em;text-transform:uppercase;color:var(--c)}
+.logo{width:34mm;display:block;margin:1.5mm 0 3mm}
+h1{font-weight:900;font-size:17pt;line-height:.95}
+h1 span{color:var(--v)}
+.box{background:#faf8f3;border:1pt solid var(--l);padding:2.6mm 3.2mm;margin-top:3.2mm}
+.box b.v{font-weight:900;font-size:10.5pt}
+.campo{display:block;height:6.5mm;border-bottom:1pt solid var(--g);margin-bottom:2.6mm}
+.agua{margin-top:3mm;border-left:2.5pt solid var(--v);padding-left:2.6mm}
+.agua b{font-weight:900}
+.contato{position:absolute;left:9mm;right:9mm;bottom:7mm;display:flex;justify-content:space-between;align-items:flex-end;border-top:1pt solid var(--l);padding-top:2mm}
+.contato b{font-weight:900;font-size:9pt}
+h2{font-weight:900;font-size:11.5pt;margin-bottom:1.6mm}
+h2 span{color:var(--v)}
+p{margin:0 0 1.5mm;text-align:justify}
+.dir h3{font-weight:800;font-size:8.8pt;margin:2mm 0 .6mm}
+.peq{font-size:7pt;color:var(--c)}
+</style></head><body><div class="pg">
+<!-- LADO ESQUERDO: dados -->
+<div class="lado esq">
+ <div class="faixa"></div>
+ <img class="logo" src="../logo-lu-ricos-grafite.png" alt="LU.RICOS">
+ <h1>Certificado de<br><span>garantia</span></h1>
+
+ <div class="box">
+  <div class="mono">Produto</div>
+  <b class="v" id="produto"></b>
+ </div>
+
+ <div style="margin-top:3.4mm">
+  <div class="mono">Nome do cliente</div><span class="campo" data-campo="cliente"></span>
+  <div class="mono">Data da compra</div><span class="campo" data-campo="data_compra" style="width:45mm"></span>
+ </div>
+
+ <div class="agua">
+  <div class="mono" style="color:var(--v)">Resistência à água</div>
+  <b id="resist"></b>
+  <div id="resistTxt"></div>
+ </div>
+
+ <div class="contato">
+  <div><b>LU.RICOS</b> <span class="mono">· Marabá – PA</span></div>
+  <div style="text-align:right"><div class="mono">WhatsApp</div><b>(94) 98137-1647</b></div>
+ </div>
+</div>
+
+<!-- LADO DIREITO: termo -->
+<div class="lado dir">
+ <div class="faixa"></div>
+ <h2>Termo de garantia <span>(<span id="meses"></span> meses)</span></h2>
+ <p>A LU.RICOS garante o funcionamento deste relógio por <b><span class="m2"></span> meses</b>, sendo 3 meses de garantia legal e <span class="m3"></span> meses de garantia contratual, a contar da data da compra, contra defeitos de fabricação, <b>sem nenhum custo para o cliente</b> (Código de Defesa do Consumidor, art. 50: “a garantia contratual é complementar à legal e será conferida mediante termo escrito”).</p>
+
+ <h3>Como usar</h3>
+ <p>Chame a LU.RICOS no WhatsApp, apresente este certificado preenchido e entregue o relógio em Marabá – PA, no local combinado. O conserto é feito em até 30 dias. Se não for possível, você escolhe: troca por um igual, devolução do valor pago ou abatimento no preço.</p>
+
+ <h3>Não cobre</h3>
+ <p>Vidro, caixa, pulseira, fecho, coroa, botões, luneta e bateria; danos por queda, batida ou uso inadequado; entrada de água além da resistência indicada; ação de suor ou produtos químicos. A garantia não vale se o relógio for aberto ou consertado por pessoas não autorizadas pela LU.RICOS.</p>
+
+ <p class="peq">Essas exclusões não retiram os direitos garantidos por lei ao consumidor. Guarde este certificado.</p>
+
+ <div style="position:absolute;left:9mm;right:9mm;bottom:8mm">
+  <span class="campo" style="margin-bottom:1mm"></span>
+  <div class="mono" style="text-align:center">LU.RICOS · assinatura</div>
+ </div>
+</div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+const produto=q.get('produto')||'Pablo Raez Cronógrafo';
+const meses=+(q.get('meses')||12);
+const resist=q.get('resist')||'50 m (5 ATM)';
+const txt=q.get('resistTxt')||'Não é à prova d’água. Aguenta respingos, chuva e lavar as mãos. Não use no banho, na piscina ou no mar, e não aperte os botões molhado.';
+document.getElementById('produto').textContent=produto;
+document.getElementById('resist').textContent=resist;
+document.getElementById('resistTxt').textContent=txt;
+document.getElementById('meses').textContent=meses;
+document.querySelectorAll('.m2').forEach(e=>e.textContent=meses);
+document.querySelectorAll('.m3').forEach(e=>e.textContent=meses-3);
+document.fonts.ready.then(()=>document.body.dataset.ok=1);
+</script></body></html>
