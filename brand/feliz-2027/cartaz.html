@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cartaz Feliz 2027 — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Martian+Mono:wght@500;700&family=Caveat:wght@700&display=block">
+<style>
+/* Cartaz de Ano Novo (31/12/2026): o relógio real (recorte do Technos Riviera) no lugar do "0" de 2027 — ideia guardada no repertório do dono
+   (anúncio "FS 50P"). Linguagem dos pôsteres: vermelho com meio-tom, tags de papel rasgado, estrelas, fogos e confete desenhados.
+   ?f=feed (1080×1350) | story (1080×1920) */
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden}
+:root{--v:#cc2744;--vv:#8e1428;--p:#f1ebdd;--g:#1d1b18;--am:#f2c230}
+.s{position:relative;width:1080px;overflow:hidden;background:radial-gradient(circle,rgba(110,10,25,.45) 2.6px,transparent 3.2px) 0 0/13px 13px,radial-gradient(ellipse at 50% 45%,#d83152,#a81a36 80%)}
+.abs{position:absolute}
+.tit{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;line-height:.82;text-transform:uppercase;white-space:nowrap}
+.mono{font-family:'Martian Mono',monospace;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tag{position:absolute;background:var(--am);color:var(--vv);font-family:Archivo,sans-serif;font-weight:900;font-stretch:82%;line-height:.92;padding:16px 30px 10px;text-transform:uppercase;white-space:nowrap;
+  box-shadow:8px 10px 0 rgba(60,0,10,.35);clip-path:polygon(0 5%,6% 0,40% 4%,70% 0,100% 3%,98% 50%,100% 96%,60% 100%,30% 96%,0 100%,2% 50%)}
+.tag.cr{background:var(--p);color:var(--g)}
+.dig{position:absolute;font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;line-height:1;color:var(--p);text-shadow:12px 12px 0 var(--vv)}
+.adesivo{position:absolute;filter:drop-shadow(12px 0 0 #f1ebdd) drop-shadow(-12px 0 0 #f1ebdd) drop-shadow(0 12px 0 #f1ebdd) drop-shadow(0 -12px 0 #f1ebdd) drop-shadow(16px 22px 0 rgba(60,0,10,.45))}
+.grao{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.32;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.4'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+</style></head><body><div id="out"></div>
+<script>
+const f=new URLSearchParams(location.search).get('f')||'feed', H=f==='feed'?1350:1920, oy=f==='feed'?0:390; // story: tudo desce 260 px
+const NS='http://www.w3.org/2000/svg';
+function fogos(lista){return lista.map(([x,y,r,c,n])=>Array.from({length:n},(_,k)=>{const a=k/n*6.283,r0=r*.3;return `<line x1="${x+Math.cos(a)*r0}" y1="${y+Math.sin(a)*r0}" x2="${x+Math.cos(a)*r}" y2="${y+Math.sin(a)*r}" stroke="${c}" stroke-width="${r*.07}" stroke-linecap="round"/><circle cx="${x+Math.cos(a)*(r+r*.14)}" cy="${y+Math.sin(a)*(r+r*.14)}" r="${r*.035}" fill="${c}"/>`}).join('')).join('')}
+function estrela(x,y,r,c){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="${c}"/>`}
+function brilho(x,y,r,c){let d='';for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,rr=i%2?r*.2:r;d+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="${c}"/>`}
+function confete(n,h){let s='';for(let k=0;k<n;k++){const r=((k*9301+49297)%233280)/233280,r2=((k*7919+12345)%104729)/104729,x=r*1080,y=r2*h,c=['#f2c230','#f1ebdd','#1d1b18'][k%3],a=(k*47)%180;s+=`<rect x="${x}" y="${y}" width="18" height="8" fill="${c}" transform="rotate(${a} ${x} ${y})" opacity=".9"/>`}return s}
+const Y=v=>v+oy;
+document.getElementById('out').innerHTML=`<div class="s" style="height:${H}px">
+ <svg class="abs" width="1080" height="${H}" style="left:0;top:0">
+  ${confete(f==='feed'?70:100,H)}
+  ${fogos([[170,Y(250),120,'#f2c230',16],[900,Y(210),95,'#f1ebdd',14],[930,Y(1060),80,'#f2c230',12],[120,Y(1030),70,'#f1ebdd',12]])}
+  ${estrela(820,Y(420),40,'#f2c230')}${estrela(250,Y(1180),30,'#f2c230')}${brilho(980,Y(560),30,'#f1ebdd')}${brilho(90,Y(600),24,'#f1ebdd')}
+ </svg>
+ <div class="tag" style="left:60px;top:${Y(70)}px;font-size:64px;transform:rotate(-4deg)">Feliz</div>
+ <div class="tit abs" style="left:60px;top:${Y(170)}px;font-size:150px;color:#f1ebdd;text-shadow:9px 9px 0 #8e1428">Ano Novo!</div>
+ <!-- 2 [relógio] 2 7 -->
+ <div class="dig" style="left:30px;top:${Y(420)}px;font-size:480px">2</div>
+ <img class="adesivo" src="../recortes-png/riviera.png" style="left:290px;top:${Y(420)}px;height:560px;transform:rotate(-6deg)">
+ <div class="dig" style="left:600px;top:${Y(420)}px;font-size:480px">2</div>
+ <div class="dig" style="left:830px;top:${Y(420)}px;font-size:480px">7</div>
+ <div class="tag cr" style="left:620px;top:${Y(1010)}px;font-size:46px;transform:rotate(3deg)">a hora é agora ⌚</div>
+ <div class="abs" style="left:60px;right:60px;top:${Y(1110)}px;font-family:Caveat,cursive;font-weight:700;font-size:58px;line-height:1.05;color:#f1ebdd;transform:rotate(-2deg)">obrigado por cada momento<br>que vocês viveram com a gente em 2026 ❤</div>
+ ${f==='story'?`<div class="abs" style="left:50%;transform:translateX(-50%);top:150px;background:#1d1b18;padding:20px 34px 16px;box-shadow:8px 10px 0 rgba(60,0,10,.35)"><img src="../logo-lu-ricos-branca.png" style="display:block;width:400px"></div>`:`<div class="abs" style="right:60px;top:70px;background:#1d1b18;padding:14px 24px 11px;box-shadow:7px 9px 0 rgba(60,0,10,.35)"><img src="../logo-lu-ricos-branca.png" style="display:block;width:230px"></div>`}
+ <div class="mono abs" style="left:60px;bottom:${f==='feed'?34:120}px;font-size:16px;color:#f1ebdd;opacity:.85">@lu.ricos · Marabá</div>
+ <div class="mono abs" style="right:60px;bottom:${f==='feed'?34:120}px;font-size:13px;color:#f1ebdd;opacity:.7">relógio em foto real · Technos Riviera</div>
+ <div class="grao"></div></div>`;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>
