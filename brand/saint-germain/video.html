@@ -1,0 +1,86 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Reels "Me diz sua vibe que eu te digo seu relógio" — Saint Germain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Martian+Mono:wght@500;700&family=Caveat:wght@700&display=block">
+<style>
+/* Reels quiz (1º/jan/2027): 5 vibes × 5 relógios da coleção Saint Germain. Sem narração (formato quiz): texto na tela + música.
+   Cenas por IA a partir da foto real de cada relógio ("imagem ilustrativa"); polaroide com a foto real. window.render(t). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#tela{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0b0c;font-family:Archivo,sans-serif;color:#fff}
+.cena{position:absolute;inset:0;overflow:hidden}
+.cena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#veu{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0))}
+#veuB{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55))}
+.tit{font-weight:900;font-stretch:72%;line-height:.86;text-transform:uppercase;white-space:nowrap}
+.mono{font-family:'Martian Mono',monospace;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tag{position:absolute;background:#f2c230;color:#8e1428;font-weight:900;font-stretch:82%;line-height:.92;padding:16px 30px 10px;text-transform:uppercase;white-space:nowrap;
+  box-shadow:7px 9px 0 rgba(0,0,0,.35);clip-path:polygon(0 5%,6% 0,40% 4%,70% 0,100% 3%,98% 50%,100% 96%,60% 100%,30% 96%,0 100%,2% 50%)}
+.tag.vm{background:#cc2744;color:#f1ebdd}.tag.cr{background:#f1ebdd;color:#1d1b18}
+.pol{position:absolute;background:#fbf8f1;padding:14px 14px 64px;box-shadow:0 26px 50px rgba(0,0,0,.5)}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol p{position:absolute;left:16px;right:16px;bottom:18px;font-family:'Martian Mono';font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:#1d1b18}
+.pol .fita{position:absolute;left:50%;top:-22px;width:150px;height:44px;margin-left:-75px;background:rgba(238,230,205,.85);transform:rotate(-3deg)}
+.pol em{position:absolute;right:-12px;top:-16px;font-style:normal;font-family:'Martian Mono';font-weight:700;font-size:16px;letter-spacing:.1em;background:#cc2744;color:#fff;padding:7px 12px;transform:rotate(4deg)}
+#ilus{position:absolute;right:28px;bottom:24px;font-family:'Martian Mono';font-size:15px;letter-spacing:.08em;color:#fffa}
+#fx{position:absolute;inset:0;pointer-events:none}
+#grao{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.25;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.4'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+</style></head><body>
+<div id="tela"><div id="palco"></div><div id="veu"></div><div id="veuB"></div><div id="camada"></div><canvas id="fx" width="1080" height="1920"></canvas><div id="ilus">imagem ilustrativa · relógios reais da loja</div><div id="grao"></div></div>
+<script>
+const DUR=26; window.DUR_TOTAL=DUR;
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const eo=x=>1-Math.pow(1-clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=(x,c=1.8)=>{x=clamp(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const V=[ // [cena, vibe, traços, foto real, nome, cor da vibe]
+ ['clean','Clean girl','minimalista · prata · matcha gelado','sg-mini-belle-silver-02','Mini Belle Silver','#cfe3d6'],
+ ['oldmoney','Old money','clássica · dourado · pérolas','sg-mini-belle-gold-02','Mini Belle Gold','#f2c230'],
+ ['vintage','Vintage girl','nostálgica · couro croco · anos 70','sg-vintage-amber-02','Vintage Amber','#e0a86a'],
+ ['itgirl','It-girl','ousada · bicolor · flash na cara','sg-boxy-bicolor-02','Boxy Bicolor','#f1ebdd'],
+ ['boyfriend','Boyfriend watch','despojada · 40 mm · pegou emprestado','sg-houston-02','Houston','#9fb7d9']];
+const T0=2.2, PASSO=4, FIM=T0+PASSO*5;
+const letras=(txt)=>[...txt].map(c=>`<span style="display:inline-block">${c===' '?'&nbsp;':c}</span>`).join('');
+function cai(html,u,st=.04){let k=0;return html.replace(/<span style="display:inline-block">/g,()=>{const q=back((u-(k++)*st)/.26,2);return `<span style="display:inline-block;transform:translateY(${(1-clamp(q,0,1.3))*-260}px) rotate(${(1-clamp(q))*(k%2?12:-12)}deg);opacity:${u>(k-1)*st?1:0}">`})}
+function listras(fx,t,ts,cor,d=.36){const p=(t-ts+d/2)/d;if(p<0||p>1)return;const n=12,h=1920/n;for(let k=0;k<n;k++){const dir=k%2?1:-1,q=eio(p<.5?p*2:(1-p)*2),w=1080*q;fx.fillStyle=k%2?cor:'#1d1b18';fx.fillRect(dir>0?0:1080-w,k*h,w,h+1)}}
+function brilhos(fx,t,n,cor){for(let k=0;k<n;k++){const x=(k*331)%1040+20,y=(k*577)%1700+120,al=.5+.5*Math.sin(t*4+k*1.7);fx.fillStyle=cor.replace('A',al);const r=4+al*7;fx.beginPath();fx.moveTo(x,y-r*3);fx.quadraticCurveTo(x,y,x+r*3,y);fx.quadraticCurveTo(x,y,x,y+r*3);fx.quadraticCurveTo(x,y,x-r*3,y);fx.quadraticCurveTo(x,y,x,y-r*3);fx.fill()}}
+window.render=t=>{
+ const fx=$('#fx').getContext('2d');fx.clearRect(0,0,1080,1920);
+ let palco='',cam='';$('#tela').style.transform='';
+ if(t<T0){ // gancho: flashes das 5 vibes + texto
+  const k=Math.floor(t/.36)%5,u=(t%.36)/.36;
+  palco=`<div class="cena"><img src="cenas/${V[k][0]}.jpg" style="transform:scale(${1.2-.12*eo(u*1.4)});filter:brightness(.55)"></div>`;
+  const a=eo(t/.25),b=t-.9;
+  cam=`<div class="mono" style="position:absolute;left:0;right:0;top:330px;text-align:center;font-size:30px;color:#f2c230;opacity:${a}">quiz · coleção saint germain</div>
+   <div class="tit" style="position:absolute;left:0;right:0;top:420px;text-align:center;font-size:190px;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.6);transform:scale(${lerp(1.4,1,a)})">Me diz<br>sua vibe</div>
+   ${b>0?`<div class="tag" style="left:50%;top:860px;font-size:70px;transform:translateX(-50%) rotate(-3deg) scale(${clamp(back(b/.3,2.2),0,1.3)})">que eu te digo seu relógio ⌚</div>`:''}`;
+  if(u<.15){fx.fillStyle=`rgba(255,255,255,${.35*(1-u/.15)})`;fx.fillRect(0,0,1080,1920)}
+ } else if(t<FIM){
+  const i=Math.floor((t-T0)/PASSO),u=t-T0-i*PASSO,[c,vibe,tr,foto,nome,cor]=V[i];
+  palco=`<div class="cena"><img src="cenas/${c}.jpg" style="transform:scale(${1.14-u*.025}) translateY(${u*-6}px)"></div>`;
+  const nt=eo((u-.15)/.3),ntr=tr.slice(0,Math.round(clamp((u-.55)/.8)*tr.length));
+  const pp=back((u-1.25)/.42,1.5);
+  cam=`<div class="mono" style="position:absolute;left:70px;top:150px;font-size:28px;color:${cor};opacity:${nt}">vibe ${i+1}/5</div>
+   <div class="tit" style="position:absolute;left:62px;top:205px;font-size:${vibe.length>12?122:176}px;color:#fff;text-shadow:7px 7px 0 rgba(0,0,0,.45)">${cai(letras(vibe),u-.15)}</div>
+   <div class="mono" style="position:absolute;left:70px;top:${vibe.length>12?330:395}px;font-size:26px;color:#f1ebdd;text-shadow:0 2px 8px #000">${ntr}${u>.55&&u<1.5&&Math.floor(u*5)%2?'_':''}</div>
+   ${u>1.25?`<div class="pol" style="left:${i===1?60:600}px;top:1180px;width:400px;height:470px;transform:translateY(${(1-clamp(pp,0,1.1))*900}px) rotate(${lerp(16,5,clamp(pp))}deg)"><img src="fotos/${foto}.jpg"><p>${nome}</p><i class="fita"></i><em>foto real</em></div>`:''}
+   ${u>1.7?`<div class="tag" style="left:${i===1?520:70}px;top:${i===1?1700:1500}px;font-size:58px;transform:rotate(-3deg) scale(${clamp(back((u-1.7)/.28,2.2),0,1.3)})">seu relógio:<br>${nome}</div>`:''}`;
+  listras(fx,t,T0+i*PASSO,cor);
+  if(i===1||i===3)brilhos(fx,t,10,'rgba(255,236,190,A)');
+  if(Math.abs(u-1.25)<.1)$('#tela').style.transform=`scale(${1+.02*(1-Math.abs(u-1.25)/.1)})`;
+ } else { // final
+  const u=t-FIM;
+  palco=`<div class="cena" style="background:#f1ebdd"></div>`;
+  const fotos=V.map(([,v,,f,n],k)=>{const q=back((u-.25-k*.13)/.4,1.5),x=[60,380,700,220,540][k],y=[560,520,560,930,930][k];return u>.25+k*.13?`<div class="pol" style="left:${x}px;top:${y}px;width:300px;height:340px;transform:translateY(${(1-clamp(q,0,1.1))*-1100}px) rotate(${[-6,3,6,-4,4][k]}deg)"><img src="fotos/${f}.jpg"><p>${k+1} · ${n}</p><i class="fita"></i></div>`:''}).join('');
+  cam=`<div class="tit" style="position:absolute;left:0;right:0;top:180px;text-align:center;font-size:150px;color:#1d1b18">E aí, qual<br><span style="color:#cc2744">é você?</span></div>${fotos}
+   ${u>1.2?`<div class="tag vm" style="left:50%;top:1390px;font-size:66px;transform:translateX(-50%) rotate(-2deg) scale(${clamp(back((u-1.2)/.3,2.2),0,1.3)})">comenta o número 👇</div>`:''}
+   <img src="../logo-lu-ricos-grafite.png" style="position:absolute;left:50%;transform:translateX(-50%);top:1560px;width:380px;opacity:${eo((u-1.6)/.4)}">
+   <div class="mono" style="position:absolute;left:0;right:0;top:1680px;text-align:center;font-size:24px;color:#6b5a44;opacity:${eo((u-1.8)/.4)}">coleção saint germain · @lu.ricos · marabá</div>`;
+  listras(fx,t,FIM,'#cc2744');
+ }
+ $('#palco').innerHTML=palco;$('#camada').innerHTML=cam;
+ $('#ilus').style.opacity=t<FIM?1:0;$('#veu').style.opacity=$('#veuB').style.opacity=t<FIM?1:0;
+ if(t>DUR-.35){fx.fillStyle=`rgba(0,0,0,${(t-(DUR-.35))/.35})`;fx.fillRect(0,0,1080,1920)}
+};
+const PRE=[...V.map(v=>`cenas/${v[0]}.jpg`),...V.map(v=>`fotos/${v[3]}.jpg`),'../logo-lu-ricos-grafite.png'].map(s=>{const i=new Image();i.src=s;return i});
+Promise.all([document.fonts.ready,...PRE.map(i=>i.decode().catch(()=>{}))]).then(()=>{window.render(0);document.body.dataset.ok=1});
+</script></body></html>
