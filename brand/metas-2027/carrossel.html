@@ -1,0 +1,62 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Carrossel "6 metas pra 2027" — LU.RICOS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Martian+Mono:wght@500;700&display=block">
+<style>
+/* 1º/jan/2027 — editorial escuro (referência: carrossel de metas com macro do relógio), sem serifa fina: Archivo + Martian Mono.
+   Fotos: Romano e Riviera = fotos reais; Retangular, Houston, Mini Belle Gold e Prata = macro por IA a partir da foto real (mostrador conferido).
+   ?s=1..8 */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:#0b0b0c}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0b0b0c;color:#f1ebdd;font-family:Archivo,sans-serif}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sombra{position:absolute;left:0;right:0;bottom:0;height:720px;background:linear-gradient(rgba(8,8,9,0),rgba(8,8,9,.72) 45%,rgba(8,8,9,.94))}
+.topo{position:absolute;left:0;right:0;top:0;height:240px;background:linear-gradient(rgba(8,8,9,.55),rgba(8,8,9,0))}
+.pag{position:absolute;right:56px;top:56px;font-family:'Martian Mono';font-weight:700;font-size:20px;letter-spacing:.08em;background:rgba(10,10,12,.55);padding:10px 16px;border-radius:30px}
+.txt{position:absolute;left:76px;right:76px;bottom:150px}
+.fio{width:70px;height:5px;background:#c9a24a;margin-bottom:22px}
+.rot{font-family:'Martian Mono';font-weight:700;font-size:26px;letter-spacing:.14em;color:#c9a24a;text-transform:uppercase}
+.tit{font-weight:900;font-stretch:100%;font-size:96px;line-height:.98;letter-spacing:-.015em;margin-top:18px}
+.sub{font-weight:600;font-stretch:92%;font-size:42px;line-height:1.2;margin-top:22px;color:rgba(241,235,221,.92)}
+.peca{position:absolute;left:76px;bottom:72px;font-family:'Martian Mono';font-weight:700;font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:rgba(241,235,221,.75)}
+.peca b{color:#c9a24a}
+.nota{position:absolute;right:56px;bottom:74px;font-family:'Martian Mono';font-size:14px;letter-spacing:.06em;color:rgba(241,235,221,.55)}
+.logo{position:absolute;left:76px;top:62px;width:200px;opacity:.95}
+.grao{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.16;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.4'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.grade{position:absolute;left:76px;right:76px;top:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grade div{position:relative;height:250px;overflow:hidden;border:2px solid rgba(201,162,74,.45)}
+.grade img{width:100%;height:100%;object-fit:cover;display:block}
+.grade span{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;font-family:'Martian Mono';font-weight:700;font-size:13px;letter-spacing:.08em;background:rgba(8,8,9,.75);text-transform:uppercase}
+</style></head><body><div id="out"></div>
+<script>
+const R='../../assets/img/relogios/', F='fotos/';
+const s=+(new URLSearchParams(location.search).get('s')||1);
+const M=[ // [imagem, posição, meta, frase, relógio, real?]
+ ['cenas/retangular.jpg','50% 40%','Chegar no horário','Pontualidade também é um jeito de dizer: eu me importo.','Pablo Raez Retangular',0],
+ ['cenas/houston.jpg','50% 40%','Largar um pouco o celular','Pra saber a hora, basta olhar pro pulso. O resto pode esperar.','Saint Germain Houston',0],
+ ['cenas/minibelle.jpg','50% 40%','Cuidar mais de você','Começa pelos detalhes que só você repara.','Saint Germain Mini Belle Gold',0],
+ ['cenas/prata.jpg','50% 40%','Organizar a vida','Agenda em dia, pulso também.','Pablo Raez Prata',0],
+ [F+'riviera-02.jpg','50% 45%','Comemorar as pequenas vitórias','Nem toda conquista precisa esperar o fim do ano.','Technos Riviera',1],
+ [R+'romano-01.jpg','50% 52%','Fazer o tempo valer a pena','O relógio conta as horas. Você decide o que fazer com elas.','Pablo Raez Romano',1]];
+let h='';
+if(s===1)h=`<div class="s"><img class="foto" src="${R}romano-01.jpg" style="object-position:50% 70%;transform:scale(1.02)"><div class="topo"></div><div class="sombra"></div>
+ <img class="logo" src="../logo-lu-ricos-branca.png"><div class="pag">01/08</div>
+ <div class="txt"><div class="fio"></div><div class="rot">Ano novo · 2027</div>
+  <div class="tit" style="font-size:124px">6 metas<br>pra 2027</div>
+  <div class="sub">e o relógio que combina com cada uma.</div></div>
+ <div class="peca">arrasta →</div><div class="nota">foto real</div><div class="grao"></div></div>`;
+if(s>=2&&s<=7){const [img,pos,meta,frase,rel,real]=M[s-2];
+ h=`<div class="s"><img class="foto" src="${img}" style="object-position:${pos}"><div class="topo"></div><div class="sombra"></div>
+ <div class="pag">0${s}/08</div>
+ <div class="txt"><div class="fio"></div><div class="rot">Meta 0${s-1}</div>
+  <div class="tit">${meta}</div><div class="sub">${frase}</div></div>
+ <div class="peca"><b>⌚</b> ${rel}</div><div class="nota">${real?'foto real':'imagem ilustrativa · relógio real da loja'}</div><div class="grao"></div></div>`}
+if(s===8)h=`<div class="s" style="background:radial-gradient(ellipse at 50% 30%,#1d1a16,#0b0b0c 70%)">
+ <img class="logo" src="../logo-lu-ricos-branca.png"><div class="pag">08/08</div>
+ <div style="position:absolute;left:76px;right:76px;top:190px"><div class="fio"></div><div class="rot">Agora é com você</div>
+  <div class="tit" style="font-size:104px">Qual é a sua<br>meta nº 1?</div></div>
+ <div class="grade">${[[R+'retangular-real-01.jpg','Retangular'],[R+'sg-houston-01.jpg','Houston'],[R+'sg-mini-belle-gold-01.jpg','Mini Belle Gold'],[F+'prata-real-02.jpg','Prata'],[F+'riviera-02.jpg','Riviera'],[R+'romano-01.jpg','Romano']].map(([i,n])=>`<div><img src="${i}"><span>${n}</span></div>`).join('')}</div>
+ <div style="position:absolute;left:76px;right:76px;top:1080px;font-weight:700;font-stretch:92%;font-size:44px;line-height:1.2">Comenta aqui 👇 e, se quiser começar 2027 com um desses, <span style="color:#c9a24a">chama no direct.</span></div>
+ <div class="peca">@lu.ricos · Marabá</div><div class="nota">fotos reais da loja</div><div class="grao"></div></div>`;
+document.getElementById('out').innerHTML=h;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ok=1);
+</script></body></html>
